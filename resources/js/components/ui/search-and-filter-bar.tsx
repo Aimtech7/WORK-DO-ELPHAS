@@ -1,0 +1,305 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { DatePicker } from '@/components/ui/date-picker';
+import { Filter, Search, List, LayoutGrid, Grid3X3, Columns, RefreshCcw, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useEffect, useRef } from 'react';
+import { useLayout } from '@/contexts/LayoutContext';
+import { cn } from '@/lib/utils';
+
+interface ViewOption {
+    value: string;
+    label: string;
+    icon: string;
+    text?: string;
+}
+
+interface FilterOption {
+    name: string;
+    label: string;
+    type: 'select' | 'date';
+    searchable?: boolean;
+    options?: { value: string; label: string }[];
+    value: string | Date | undefined;
+    onChange: (value: any) => void;
+}
+
+interface CustomAction {
+    label: string;
+    icon: React.ReactNode;
+    onClick: () => void;
+}
+
+interface SearchAndFilterBarProps {
+    searchTerm: string;
+    onSearchChange: (value: string) => void;
+    onSearch: (e: React.FormEvent) => void;
+    searchPlaceholder?: string;
+    filters?: FilterOption[];
+    
+    // Legacy props for backward compatibility
+    showFilters?: boolean;
+    setShowFilters?: (show: boolean) => void;
+    onApplyFilters?: () => void;
+    perPageOptions?: number[];
+    currentPerPage?: string;
+    onPerPageChange?: (value: string) => void;
+    
+    hasActiveFilters: () => boolean;
+    activeFilterCount: () => number;
+    onResetFilters: () => void;
+    
+    // View toggle props
+    showViewToggle?: boolean;
+    activeView?: string;
+    onViewChange?: (view: any) => void;
+    viewOptions?: ViewOption[];
+    
+    // Custom actions
+    customActions?: CustomAction[];
+}
+
+export function SearchAndFilterBar({
+    searchTerm,
+    onSearchChange,
+    onSearch,
+    searchPlaceholder,
+    filters = [],
+    hasActiveFilters,
+    activeFilterCount,
+    onResetFilters,
+    
+    // Legacy props
+    showFilters,
+    setShowFilters,
+    onApplyFilters,
+    perPageOptions = [10, 25, 50, 100],
+    currentPerPage,
+    onPerPageChange,
+    
+    // View toggle props
+    showViewToggle = false,
+    activeView = 'list',
+    onViewChange,
+    viewOptions = [
+        { value: 'list', label: 'List View', icon: 'List' },
+        { value: 'grid', label: 'Grid View', icon: 'Grid3X3' }
+    ],
+    
+    // Custom actions
+    customActions = [],
+}: SearchAndFilterBarProps) {
+    const { t } = useTranslation();
+    const { position } = useLayout();
+    const isRtl = position === 'right';
+
+    // Build active filter pills from non-empty filter values
+    const activeFilters = filters.filter(f => {
+        if (!f.value) return false;
+        if (typeof f.value === 'string' && (f.value === '_empty_' || f.value === 'all' || f.value === '')) return false;
+        return true;
+    });
+
+    const getFilterLabel = (filter: FilterOption) => {
+        if (filter.type === 'select' && filter.options) {
+            const opt = filter.options.find(o => o.value === filter.value);
+            return opt?.label ?? String(filter.value);
+        }
+        if (filter.value instanceof Date) {
+            return window?.appSettings?.formatDateTime ? window.appSettings.formatDateTime(filter.value,false) : filter.value.toLocaleDateString();
+        }
+        return String(filter.value);
+    };
+
+    const removeFilter = (filter: FilterOption) => {
+        filter.onChange(filter.type === 'select' ? 'all' : undefined);
+    };
+
+    const formRef = useRef<HTMLFormElement>(null);
+    const isInitialSearchMount = useRef(true);
+
+    useEffect(() => {
+        if (isInitialSearchMount.current) {
+            isInitialSearchMount.current = false;
+            return;
+        }
+
+        const timer = setTimeout(() => {
+            formRef.current?.requestSubmit();
+        }, 300);
+
+        return () => clearTimeout(timer);
+    }, [searchTerm]);
+
+    return (
+        <div className="w-full p-3" dir={isRtl ? "rtl" : "ltr"}>
+            <div className="flex flex-wrap gap-2 items-center justify-between">
+                <div className="flex flex-wrap items-center gap-2">
+                    <form ref={formRef} onSubmit={onSearch} className="flex gap-2">
+                        <div className="relative w-64">
+                            <Search className={cn(
+                                "absolute top-2 h-4 w-4 text-muted-foreground pointer-events-none",
+                                isRtl ? "right-2.5" : "left-2.5"
+                            )} />
+                            <Input
+                                placeholder={searchPlaceholder || t("Search...")}
+                                value={searchTerm}
+                                onChange={(e) => onSearchChange(e.target.value)}
+                                dir={isRtl ? "rtl" : "ltr"}
+                                className={cn(
+                                    "w-full h-8 text-start",
+                                    isRtl ? "pr-9 pl-9" : "px-9"
+                                )}
+                            />
+                            {searchTerm && (
+                                <X
+                                    className={cn(
+                                        "absolute top-2 h-4 w-4 text-muted-foreground cursor-pointer",
+                                        isRtl ? "left-2.5" : "right-2.5"
+                                    )}
+                                    onClick={(e) => onSearchChange('')}
+                                />
+                            )}
+                        </div>
+                    </form>
+
+                    {filters.map((filter) => (
+                        <div key={filter.name} className="space-y-2">
+                            {filter.type === 'select' && filter.options && (
+                                <Select
+                                    value={filter.value as string}
+                                    onValueChange={(value) => filter.onChange(value)}
+                                >
+                                    <SelectTrigger className="w-auto h-8 gap-2 text-start">
+                                        <SelectValue placeholder={t(`All ${filter.label}`)} />
+                                    </SelectTrigger>
+                                    <SelectContent searchable={filter.searchable}>
+                                        {filter.options.map((option) => (
+                                            <SelectItem key={option.value} value={option.value}>
+                                                {option.label}
+                                            </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
+                            )}
+                            {filter.type === 'date' && (
+                                <div className="h-8 flex items-center">
+                                    <DatePicker
+                                        selected={filter.value as Date | undefined}
+                                        onSelect={(date) => filter.onChange(date)}
+                                        onChange={(date) => filter.onChange(date)}
+                                    />
+                                </div>
+                            )}
+                        </div>
+                    ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                    {filters.length > 0 && <>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-8 gap-1.5 text-gray-500 bg-transparent hover:bg-transparent hover:text-gray-500 dark:text-gray-400 dark:hover:text-gray-300"
+                            onClick={onResetFilters}
+                            hidden={!hasActiveFilters()}
+                        >
+                            <RefreshCcw className="h-4 w-4 shrink-0" />
+                            {t("Clear Filters")}
+                        </Button>
+                        <Button
+                            variant={hasActiveFilters() ? "default" : "outline"}
+                            size="sm"
+                            className="h-8 px-2 py-1 gap-1.5 !cursor-default"
+                        >
+                            <Filter className="h-4 w-4 shrink-0" />
+                            {t('Filters')}
+                            {hasActiveFilters() && (
+                                <span className="ms-1 bg-primary-foreground text-primary rounded-full w-5 h-5 flex items-center justify-center text-xs">
+                                    {activeFilterCount()}
+                                </span>
+                            )}
+                        </Button>
+                    </>}
+
+                    {customActions.map((action, index) => (
+                        <Button
+                            key={index}
+                            variant="outline"
+                            size="sm"
+                            onClick={action.onClick}
+                            className="h-8"
+                        >
+                            {action.icon}
+                            <span className="ml-1.5">{action.label}</span>
+                        </Button>
+                    ))}
+
+                    {showViewToggle && onViewChange && (
+                        <div className="border rounded-md p-0.5 mr-2">
+                            {viewOptions.map((option) => {
+                                const IconComponent = option.icon === 'List' ? List :
+                                    option.icon === 'Grid3X3' ? Grid3X3 :
+                                        option.icon === 'Columns' ? Columns : LayoutGrid;
+                                return (
+                                    <Button
+                                        key={option.value}
+                                        size="sm"
+                                        variant={activeView === option.value ? "default" : "ghost"}
+                                        className="h-7 px-2"
+                                        onClick={() => onViewChange(option.value)}
+                                        title={option.label}
+                                    >
+                                        {option.text ? option.text : <IconComponent className="h-4 w-4" />}
+                                    </Button>
+                                );
+                            })}
+                        </div>
+                    )}
+
+                    {onPerPageChange && (
+                        <div className="flex items-center gap-1">
+                            <Label className="text-xs text-muted-foreground hidden sm:block">{t("Per Page:")}</Label>
+                            <Select
+                                value={currentPerPage}
+                                onValueChange={onPerPageChange}
+                            >
+                                <SelectTrigger className="w-16 h-8">
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {perPageOptions.map(option => (
+                                        <SelectItem key={option} value={option.toString()}>{option}</SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            {/* ── Active filter pills (always visible when filters applied) ── */}
+            {activeFilters.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-3">
+                    {activeFilters.map((filter) => (
+                        <span
+                            key={filter.name}
+                            className="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset bg-gray-50 text-gray-700 ring-gray-600/20"
+                        >
+                            <span>{filter.label}: {getFilterLabel(filter)}</span>
+                            <button
+                                type="button"
+                                onClick={() => removeFilter(filter)}
+                                className="ml-0.5 rounded-full p-0.5 cursor-pointer"
+                            >
+                                <X className="h-2.5 w-2.5" />
+                            </button>
+                        </span>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}

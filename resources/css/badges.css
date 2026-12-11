@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Global Dark Mode Support for Badges, Tags, and Status Indicators
+   ========================================================================== */
+
+/* Green / Success / Active */
+.dark .bg-green-50.text-green-700:not([class*="dark:bg-"]),
+.dark .bg-green-50.text-green-600:not([class*="dark:bg-"]),
+.dark .bg-green-50.text-green-800:not([class*="dark:bg-"]),
+.dark .bg-green-100.text-green-700:not([class*="dark:bg-"]),
+.dark .bg-green-100.text-green-800:not([class*="dark:bg-"]) {
+  background-color: rgba(20, 83, 45, 0.3) !important;
+}
+
+.dark .bg-green-50.text-green-700:not([class*="dark:text-"]),
+.dark .bg-green-50.text-green-600:not([class*="dark:text-"]),
+.dark .bg-green-50.text-green-800:not([class*="dark:text-"]),
+.dark .bg-green-100.text-green-700:not([class*="dark:text-"]),
+.dark .bg-green-100.text-green-800:not([class*="dark:text-"]) {
+  color: #4ade80 !important;
+}
+
+.dark .bg-green-50.text-green-700:not([class*="dark:ring-"]),
+.dark .bg-green-100.text-green-800:not([class*="dark:ring-"]) {
+  --tw-ring-color: rgba(74, 222, 128, 0.3) !important;
+  --ring-color: rgba(74, 222, 128, 0.3) !important;
+}
+
+/* Red / Danger / Inactive / Rejected */
+.dark .bg-red-50.text-red-700:not([class*="dark:bg-"]),
+.dark .bg-red-50.text-red-600:not([class*="dark:bg-"]),
+.dark .bg-red-50.text-red-800:not([class*="dark:bg-"]),
+.dark .bg-red-100.text-red-700:not([class*="dark:bg-"]),
+.dark .bg-red-100.text-red-800:not([class*="dark:bg-"]) {
+  background-color: rgba(127, 29, 29, 0.3) !important;
+}
+
+.dark .bg-red-50.text-red-700:not([class*="dark:text-"]),
+.dark .bg-red-50.text-red-600:not([class*="dark:text-"]),
+.dark .bg-red-50.text-red-800:not([class*="dark:text-"]),
+.dark .bg-red-100.text-red-700:not([class*="dark:text-"]),
+.dark .bg-red-100.text-red-800:not([class*="dark:text-"]) {
+  color: #f87171 !important;
+}
+
+.dark .bg-red-50.text-red-700:not([class*="dark:ring-"]),
+.dark .bg-red-100.text-red-800:not([class*="dark:ring-"]) {
+  --tw-ring-color: rgba(248, 113, 113, 0.3) !important;
+  --ring-color: rgba(248, 113, 113, 0.3) !important;
+}
+
+/* Blue / Info / Completed */
+.dark .bg-blue-50.text-blue-700:not([class*="dark:bg-"]),
+.dark .bg-blue-50.text-blue-600:not([class*="dark:bg-"]),
+.dark .bg-blue-50.text-blue-800:not([class*="dark:bg-"]),
+.dark .bg-blue-100.text-blue-700:not([class*="dark:bg-"]),
+.dark .bg-blue-100.text-blue-800:not([class*="dark:bg-"]) {
+  background-color: rgba(30, 58, 138, 0.3) !important;
+}
+
+.dark .bg-blue-50.text-blue-700:not([class*="dark:text-"]),
+.dark .bg-blue-50.text-blue-600:not([class*="dark:text-"]),
+.dark .bg-blue-50.text-blue-800:not([class*="dark:text-"]),
+.dark .bg-blue-100.text-blue-700:not([class*="dark:text-"]),
+.dark .bg-blue-100.text-blue-800:not([class*="dark:text-"]) {
+  color: #60a5fa !important;
+}
+
+.dark .bg-blue-50.text-blue-700:not([class*="dark:ring-"]),
+.dark .bg-blue-100.text-blue-800:not([class*="dark:ring-"]) {
+  --tw-ring-color: rgba(96, 165, 250, 0.3) !important;
+  --ring-color: rgba(96, 165, 250, 0.3) !important;
+}
+
+/* Yellow / Amber / Warning / Pending */
+.dark .bg-yellow-50.text-yellow-700:not([class*="dark:bg-"]),
+.dark .bg-yellow-50.text-yellow-800:not([class*="dark:bg-"]),
+.dark .bg-yellow-100.text-yellow-700:not([class*="dark:bg-"]),
+.dark .bg-yellow-100.text-yellow-800:not([class*="dark:bg-"]),
+.dark .bg-amber-50.text-amber-700:not([class*="dark:bg-"]),
+.dark .bg-amber-100.text-amber-800:not([class*="dark:bg-"]) {
+  background-color: rgba(113, 63, 18, 0.3) !important;
+}
+
+.dark .bg-yellow-50.text-yellow-700:not([class*="dark:text-"]),
+.dark .bg-yellow-50.text-yellow-800:not([class*="dark:text-"]),
+.dark .bg-yellow-100.text-yellow-700:not([class*="dark:text-"]),
+.dark .bg-yellow-100.text-yellow-800:not([class*="dark:text-"]),
+.dark .bg-amber-50.text-amber-700:not([class*="dark:text-"]),
+.dark .bg-amber-100.text-amber-800:not([class*="dark:text-"]) {
+  color: #facc15 !important;
+}
+
+.dark .bg-yellow-50.text-yellow-700:not([class*="dark:ring-"]),
+.dark .bg-yellow-100.text-yellow-800:not([class*="dark:ring-"]) {
+  --tw-ring-color: rgba(250, 204, 21, 0.3) !important;
+  --ring-color: rgba(250, 204, 21, 0.3) !important;
+}
+
+/* Orange */
+.dark .bg-orange-50.text-orange-700:not([class*="dark:bg-"]),
+.dark .bg-orange-100.text-orange-800:not([class*="dark:bg-"]) {
+  background-color: rgba(124, 45, 18, 0.3) !important;
+}
+
+.dark .bg-orange-50.text-orange-700:not([class*="dark:text-"]),
+.dark .bg-orange-100.text-orange-800:not([class*="dark:text-"]) {
+  color: #fb923c !important;
+}
+
+.dark .bg-orange-50.text-orange-700:not([class*="dark:ring-"]),
+.dark .bg-orange-100.text-orange-800:not([class*="dark:ring-"]) {
+  --tw-ring-color: rgba(251, 146, 60, 0.3) !important;
+  --ring-color: rgba(251, 146, 60, 0.3) !important;
+}
+
+/* Purple / Violet */
+.dark .bg-purple-50.text-purple-700:not([class*="dark:bg-"]),
+.dark .bg-purple-100.text-purple-800:not([class*="dark:bg-"]),
+.dark .bg-violet-50.text-violet-700:not([class*="dark:bg-"]),
+.dark .bg-violet-100.text-violet-800:not([class*="dark:bg-"]) {
+  background-color: rgba(88, 28, 135, 0.3) !important;
+}
+
+.dark .bg-purple-50.text-purple-700:not([class*="dark:text-"]),
+.dark .bg-purple-100.text-purple-800:not([class*="dark:text-"]),
+.dark .bg-violet-50.text-violet-700:not([class*="dark:text-"]),
+.dark .bg-violet-100.text-violet-800:not([class*="dark:text-"]) {
+  color: #c084fc !important;
+}
+
+.dark .bg-purple-50.text-purple-700:not([class*="dark:ring-"]),
+.dark .bg-purple-100.text-purple-800:not([class*="dark:ring-"]) {
+  --tw-ring-color: rgba(192, 132, 252, 0.3) !important;
+  --ring-color: rgba(192, 132, 252, 0.3) !important;
+}
+
+/* Indigo */
+.dark .bg-indigo-50.text-indigo-700:not([class*="dark:bg-"]),
+.dark .bg-indigo-100.text-indigo-800:not([class*="dark:bg-"]) {
+  background-color: rgba(49, 46, 129, 0.3) !important;
+}
+
+.dark .bg-indigo-50.text-indigo-700:not([class*="dark:text-"]),
+.dark .bg-indigo-100.text-indigo-800:not([class*="dark:text-"]) {
+  color: #818cf8 !important;
+}
+
+/* Gray / Status Tab Count Badges / Neutral */
+.dark .bg-gray-100.text-gray-600:not([class*="dark:bg-"]),
+.dark .bg-gray-100.text-gray-700:not([class*="dark:bg-"]),
+.dark .bg-gray-100.text-gray-800:not([class*="dark:bg-"]),
+.dark .bg-gray-50.text-gray-700:not([class*="dark:bg-"]) {
+  background-color: rgba(31, 41, 55, 0.8) !important;
+}
+
+.dark .bg-gray-100.text-gray-600:not([class*="dark:text-"]),
+.dark .bg-gray-100.text-gray-700:not([class*="dark:text-"]),
+.dark .bg-gray-100.text-gray-800:not([class*="dark:text-"]),
+.dark .bg-gray-50.text-gray-700:not([class*="dark:text-"]) {
+  color: #9ca3af !important;
+}
