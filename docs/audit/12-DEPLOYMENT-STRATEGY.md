@@ -1,0 +1,16 @@
+# Deployment strategy
+
+Use the current compatible database for the first isolated and merchant pilot environments. The target SaaS deployment is a Laravel web tier, dedicated queue workers and scheduler, a managed PostgreSQL primary after migration parity, private object storage, and Redis where measured cache, queue or session workloads warrant it. Publish only public/. Build immutable assets and run migrations as a separately controlled job. Persistent state belongs on managed services or explicit storage volumes.
+
+| Deployment | Relative costs and requirements | Reliability, security and operations |
+|---|---|---|
+| Shared hosting | Lowest cash cost; supported PHP/extensions, MySQL-compatible DB, PHP CLI and cron required | Restricted workers, backups, metrics and deploy rollback. Suitable for a limited pilot only if docroot, scheduler and secrets are controlled. |
+| VPS | Low to medium infra, higher staff cost; initial pilot sizing hypothesis 2-4 vCPU/4-8 GB, measure first | Isolation, queue and root control. Owner must patch OS, configure TLS, monitor, back up and rehearse recovery. |
+| Docker-based | Medium engineering cost for images, CI and persistent services | Repeatable development/staging and deploys. Pin dependencies, run least privilege, scan images, isolate secrets, health-check and run queues separately. |
+| Local Windows | Terminal or branch server with approved drivers and UPS; support cost per site | Good hardware access. Local DB/backup, Windows patching, driver compatibility, secure service autostart and recovery are site responsibilities. |
+| Local Linux | Commodity site server or mini PC with UPS and compatible drivers | Containers/systemd and remote support simplify standardization. Local outage, theft or power-loss recovery still needs encrypted offsite backups. |
+| Cloud SaaS | Medium to high infra/service cost plus predictable ops; managed DB, storage and workers | Strong centralized management, replication and telemetry. Cashier dependency on WAN unless edge support is shipped. |
+| Hybrid cloud and local | Higher initial build and fleet support costs; local app/agent for each branch/device | Cloud authoritative transactions with durable store-and-forward. Pair devices, sign updates, configure local permissions and rehearse extended disconnections. |
+| Offline-first | Highest delivery risk and device QA effort; local encrypted store and reliable storage | Cash remains available through WAN outages when merchant policy allows it. Sync, conflicts, voids, oversell policy and hardware failure recovery become product features. |
+
+Deployment estimates are relative. No current prices or benchmark sizing were verified. Define metrics for checkout latency, sale/stock discrepancies, queue age, payment and fiscal lag, sync backlog and restore time. Use Prometheus/Grafana when the team can own alarms, or a managed equivalent. Configure GitHub Actions after approval for locked installs, unit/integration tests, container checks and evidence-bound release artifacts. Follow tested encrypted backup/PITR and object versioning with tenant-scoped restore procedures. Keep replicated backups isolated from production writer credentials and exercise failover and restore. No deployment configuration was added.

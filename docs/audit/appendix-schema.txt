@@ -1,0 +1,1238 @@
+
+### database/migrations/0001_01_01_000000_create_users_table.php
+14: if(!Schema::hasTable('users')) {
+15: Schema::create('users', function (Blueprint $table) {
+16: $table->id();
+17: $table->string('name');
+18: $table->string('email')->unique();
+19: $table->timestamp('email_verified_at')->nullable();
+20: $table->string('password')->nullable();
+21: $table->rememberToken();
+22: $table->string('lang')->default('en')->nullable();
+23: $table->string('avatar')->nullable();
+24: $table->string('type', 20)->default('company');
+25: $table->unsignedBigInteger('plan_id')->nullable();
+26: $table->date('plan_expire_date')->nullable();
+27: $table->integer('requested_plan')->default(0);
+28: $table->integer('created_by')->default(0);
+29: $table->string('mode')->default('light');
+30: $table->integer('plan_is_active')->default(1);
+31: $table->float('storage_limit', 15, 2)->default(0.00);
+32: $table->integer('is_enable_login')->default(1);
+33: $table->integer('google2fa_enable')->default(0);
+34: $table->text('google2fa_secret')->nullable();
+35: $table->string('status')->default('active');
+36: $table->string('is_trial')->nullable();
+37: $table->integer('trial_day')->default(0);
+38: $table->date('trial_expire_date')->nullable();
+39: $table->text('active_module')->nullable();
+40: $table->integer('referral_code')->default(0);
+41: $table->integer('used_referral_code')->default(0);
+42: $table->integer('commission_amount')->default(0);
+43: $table->unsignedBigInteger('branch_id')->nullable();
+44: $table->timestamps();
+50: if(!Schema::hasTable('password_reset_tokens')) {
+51: Schema::create('password_reset_tokens', function (Blueprint $table) {
+52: $table->string('email')->primary();
+53: $table->string('token');
+54: $table->timestamp('created_at')->nullable();
+58: if(!Schema::hasTable('sessions')) {
+59: Schema::create('sessions', function (Blueprint $table) {
+60: $table->string('id')->primary();
+61: $table->foreignId('user_id')->nullable()->index();
+62: $table->string('ip_address', 45)->nullable();
+63: $table->text('user_agent')->nullable();
+64: $table->longText('payload');
+65: $table->integer('last_activity')->index();
+69: if (Schema::hasColumn('users', 'referral_code')){
+85: Schema::dropIfExists('users');
+86: Schema::dropIfExists('password_reset_tokens');
+87: Schema::dropIfExists('sessions');
+
+### database/migrations/0001_01_01_000001_create_cache_table.php
+14: if(!Schema::hasTable('cache')) {
+15: Schema::create('cache', function (Blueprint $table) {
+16: $table->string('key')->primary();
+17: $table->mediumText('value');
+18: $table->integer('expiration');
+22: if(!Schema::hasTable('cache_locks')) {
+23: Schema::create('cache_locks', function (Blueprint $table) {
+24: $table->string('key')->primary();
+25: $table->string('owner');
+26: $table->integer('expiration');
+36: Schema::dropIfExists('cache');
+37: Schema::dropIfExists('cache_locks');
+
+### database/migrations/0001_01_01_000002_create_jobs_table.php
+14: if(!Schema::hasTable('jobs')) {
+15: Schema::create('jobs', function (Blueprint $table) {
+16: $table->id();
+17: $table->string('queue')->index();
+18: $table->longText('payload');
+19: $table->unsignedTinyInteger('attempts');
+20: $table->unsignedInteger('reserved_at')->nullable();
+21: $table->unsignedInteger('available_at');
+22: $table->unsignedInteger('created_at');
+26: if(!Schema::hasTable('job_batches')) {
+27: Schema::create('job_batches', function (Blueprint $table) {
+28: $table->string('id')->primary();
+29: $table->string('name');
+30: $table->integer('total_jobs');
+31: $table->integer('pending_jobs');
+32: $table->integer('failed_jobs');
+33: $table->longText('failed_job_ids');
+34: $table->mediumText('options')->nullable();
+35: $table->integer('cancelled_at')->nullable();
+36: $table->integer('created_at');
+37: $table->integer('finished_at')->nullable();
+41: if(!Schema::hasTable('failed_jobs')) {
+42: Schema::create('failed_jobs', function (Blueprint $table) {
+43: $table->id();
+44: $table->string('uuid')->unique();
+45: $table->text('connection');
+46: $table->text('queue');
+47: $table->longText('payload');
+48: $table->longText('exception');
+49: $table->timestamp('failed_at')->useCurrent();
+59: Schema::dropIfExists('jobs');
+60: Schema::dropIfExists('job_batches');
+61: Schema::dropIfExists('failed_jobs');
+
+### database/migrations/2024_01_01_000001_create_sms_notification_templates_table.php
+11: Schema::create('sms_notification_templates', function (Blueprint $table) {
+12: $table->id();
+13: $table->string('template_name');
+14: $table->string('title');
+15: $table->text('message');
+16: $table->boolean('is_enabled')->default(false);
+17: $table->json('variables')->nullable();
+18: $table->unsignedBigInteger('created_by');
+19: $table->timestamps();
+21: $table->unique(['template_name', 'created_by']);
+27: Schema::dropIfExists('sms_notification_templates');
+
+### database/migrations/2025_01_15_083830_create_login_histories_table.php
+11: if(!Schema::hasTable('login_histories'))
+13: Schema::create('login_histories', function (Blueprint $table) {
+14: $table->id();
+15: $table->foreignId('user_id')->nullable()->index();
+16: $table->string('ip', 45);
+17: $table->date('date');
+18: $table->json('details');
+19: $table->string('type', 50)->default('login');
+20: $table->foreignId('created_by')->nullable()->index();
+21: $table->timestamps();
+23: $table->foreign('user_id')->references('id')->on('users')->onDelete('set null');
+24: $table->foreign('created_by')->references('id')->on('users')->onDelete('cascade');
+31: Schema::dropIfExists('login_histories');
+
+### database/migrations/2025_01_27_000001_create_notifications_table.php
+11: Schema::create('notifications', function (Blueprint $table) {
+12: $table->id();
+13: $table->string('title');
+14: $table->text('description');
+15: $table->date('from_date');
+16: $table->date('to_date');
+17: $table->string('color', 7)->default('#3B82F6'); // Hex color code
+18: $table->enum('status', ['active', 'inactive'])->default('active');
+19: $table->unsignedBigInteger('created_by');
+20: $table->timestamps();
+22: $table->index(['from_date', 'to_date', 'status']);
+23: $table->index('created_by');
+29: Schema::dropIfExists('notifications');
+
+### database/migrations/2025_01_27_000002_create_notification_templates_table.php
+11: Schema::create('notification_templates', function (Blueprint $table) {
+12: $table->id();
+13: $table->string('name');
+14: $table->string('slug')->unique();
+15: $table->text('variables')->nullable();
+16: $table->enum('status', ['active', 'inactive'])->default('active');
+17: $table->unsignedBigInteger('created_by');
+18: $table->timestamps();
+20: $table->index('slug');
+21: $table->index('created_by');
+27: Schema::dropIfExists('notification_templates');
+
+### database/migrations/2025_01_27_000003_create_notification_template_langs_table.php
+11: Schema::create('notification_template_langs', function (Blueprint $table) {
+12: $table->id();
+13: $table->unsignedBigInteger('parent_id');
+14: $table->string('lang', 10);
+15: $table->string('subject');
+16: $table->text('content');
+17: $table->text('variables')->nullable();
+18: $table->unsignedBigInteger('created_by');
+19: $table->timestamps();
+21: $table->foreign('parent_id')->references('id')->on('notification_templates')->onDelete('cascade');
+22: $table->index(['parent_id', 'lang']);
+23: $table->index('created_by');
+29: Schema::dropIfExists('notification_template_langs');
+
+### database/migrations/2025_01_27_084150_create_landing_page_settings_table.php
+11: if(!Schema::hasTable('landing_page_settings')) {
+12: Schema::create('landing_page_settings', function (Blueprint $table) {
+13: $table->id();
+14: $table->string('company_name')->nullable()->default('POS');
+15: $table->string('contact_email')->nullable()->default('support@pos.com');
+16: $table->string('contact_phone')->nullable()->default('+1 (555) 123-4567');
+17: $table->string('contact_address')->nullable()->default('San Francisco, CA');
+18: $table->json('config_sections')->nullable();
+19: $table->timestamps();
+26: Schema::dropIfExists('landing_page_settings');
+
+### database/migrations/2025_01_28_000001_create_newsletter_subscriptions_table.php
+11: Schema::create('newsletter_subscriptions', function (Blueprint $table) {
+12: $table->id();
+13: $table->string('email')->unique();
+14: $table->timestamp('subscribed_at')->nullable();
+15: $table->timestamp('unsubscribed_at')->nullable();
+16: $table->timestamps();
+22: Schema::dropIfExists('newsletter_subscriptions');
+
+### database/migrations/2025_01_30_000001_create_branches_table.php
+11: if(!Schema::hasTable('branches')) {
+12: Schema::create('branches', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+15: $table->string('name');
+16: $table->text('address');
+17: $table->string('phone')->nullable();
+18: $table->string('email')->nullable();
+19: $table->foreignId('manager_id')->nullable()->constrained('users')->onDelete('set null');
+20: $table->enum('status', ['active', 'inactive'])->default('active');
+21: $table->timestamps();
+22: $table->index(['created_by', 'status']);
+29: Schema::dropIfExists('branches');
+
+### database/migrations/2025_01_30_000002_create_cash_registers_table.php
+11: if(!Schema::hasTable('cash_registers')) {
+12: Schema::create('cash_registers', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+15: $table->foreignId('branch_id')->constrained('branches')->onDelete('cascade');
+16: $table->string('name');
+17: $table->string('register_code')->unique();
+18: $table->text('description')->nullable();
+19: $table->decimal('opening_balance', 10, 2)->default(0);
+20: $table->decimal('current_balance', 10, 2)->default(0);
+21: $table->enum('status', ['active', 'inactive', 'maintenance'])->default('active');
+22: $table->json('settings')->nullable();
+23: $table->timestamps();
+24: $table->index(['created_by', 'branch_id', 'status']);
+31: Schema::dropIfExists('cash_registers');
+
+### database/migrations/2025_01_31_000001_create_customers_table.php
+11: if(!Schema::hasTable('customers')) {
+12: Schema::create('customers', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+15: $table->string('name');
+16: $table->string('email')->nullable();
+17: $table->string('phone')->nullable();
+18: $table->date('date_of_birth')->nullable();
+19: $table->enum('gender', ['male', 'female', 'other'])->nullable();
+22: $table->text('billing_address')->nullable();
+23: $table->string('billing_city')->nullable();
+24: $table->string('billing_state')->nullable();
+25: $table->string('billing_postal_code')->nullable();
+26: $table->string('billing_country')->nullable();
+29: $table->text('shipping_address')->nullable();
+30: $table->string('shipping_city')->nullable();
+31: $table->string('shipping_state')->nullable();
+32: $table->string('shipping_postal_code')->nullable();
+33: $table->string('shipping_country')->nullable();
+34: $table->boolean('same_as_billing')->default(false);
+36: $table->enum('status', ['active', 'inactive'])->default('active');
+37: $table->text('notes')->nullable();
+38: $table->timestamps();
+41: $table->index(['created_by', 'status']);
+42: $table->index(['email']);
+43: $table->index(['phone']);
+50: Schema::dropIfExists('customers');
+
+### database/migrations/2025_01_31_000002_create_vendors_table.php
+11: if(!Schema::hasTable('vendors')) {
+12: Schema::create('vendors', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+15: $table->string('name');
+16: $table->string('company_name')->nullable();
+17: $table->string('email')->nullable();
+18: $table->string('phone')->nullable();
+19: $table->string('tax_number')->nullable();
+22: $table->text('billing_address')->nullable();
+23: $table->string('billing_city')->nullable();
+24: $table->string('billing_state')->nullable();
+25: $table->string('billing_postal_code')->nullable();
+26: $table->string('billing_country')->nullable();
+29: $table->text('shipping_address')->nullable();
+30: $table->string('shipping_city')->nullable();
+31: $table->string('shipping_state')->nullable();
+32: $table->string('shipping_postal_code')->nullable();
+33: $table->string('shipping_country')->nullable();
+34: $table->boolean('same_as_billing')->default(false);
+36: $table->enum('status', ['active', 'inactive'])->default('active');
+37: $table->text('notes')->nullable();
+38: $table->timestamps();
+41: $table->index(['created_by', 'status']);
+42: $table->index(['email']);
+43: $table->index(['phone']);
+50: Schema::dropIfExists('vendors');
+
+### database/migrations/2025_01_31_000003_create_brands_table.php
+11: if(!Schema::hasTable('brands')) {
+12: Schema::create('brands', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+15: $table->string('name');
+16: $table->string('slug')->unique();
+17: $table->text('description')->nullable();
+18: $table->string('logo')->nullable();
+19: $table->string('website')->nullable();
+20: $table->enum('status', ['active', 'inactive'])->default('active');
+21: $table->timestamps();
+24: $table->index(['created_by', 'status']);
+25: $table->index(['slug']);
+32: Schema::dropIfExists('brands');
+
+### database/migrations/2025_01_31_000004_create_categories_table.php
+11: if(!Schema::hasTable('categories')) {
+12: Schema::create('categories', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+15: $table->string('name');
+16: $table->string('slug')->unique();
+17: $table->text('description')->nullable();
+18: $table->string('image')->nullable();
+19: $table->enum('status', ['active', 'inactive'])->default('active');
+20: $table->timestamps();
+23: $table->index(['created_by', 'status']);
+24: $table->index(['slug']);
+31: Schema::dropIfExists('categories');
+
+### database/migrations/2025_01_31_000005_create_taxes_table.php
+11: if(!Schema::hasTable('taxes')) {
+12: Schema::create('taxes', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+15: $table->string('name');
+16: $table->decimal('rate', 5, 2);
+17: $table->enum('type', ['percentage', 'fixed'])->default('percentage');
+18: $table->text('description')->nullable();
+19: $table->enum('status', ['active', 'inactive'])->default('active');
+20: $table->timestamps();
+23: $table->index(['created_by', 'status']);
+30: Schema::dropIfExists('taxes');
+
+### database/migrations/2025_01_31_000006_create_units_table.php
+11: if(!Schema::hasTable('units')) {
+12: Schema::create('units', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+15: $table->string('name');
+16: $table->string('short_name');
+17: $table->text('description')->nullable();
+18: $table->enum('status', ['active', 'inactive'])->default('active');
+19: $table->timestamps();
+22: $table->index(['created_by', 'status']);
+29: Schema::dropIfExists('units');
+
+### database/migrations/2025_01_31_000007_create_products_table.php
+11: if(!Schema::hasTable('products')) {
+12: Schema::create('products', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+15: $table->string('name');
+16: $table->string('sku')->unique();
+17: $table->text('description')->nullable();
+18: $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
+19: $table->foreignId('brand_id')->nullable()->constrained('brands')->onDelete('set null');
+20: $table->foreignId('unit_id')->constrained('units')->onDelete('cascade');
+21: $table->decimal('purchase_price', 10, 2)->default(0);
+22: $table->decimal('selling_price', 10, 2)->default(0);
+23: $table->integer('stock_quantity')->default(0);
+24: $table->integer('min_stock_level')->default(0);
+25: $table->string('image')->nullable();
+26: $table->enum('status', ['active', 'inactive'])->default('active');
+27: $table->timestamps();
+28: $table->index(['created_by', 'status']);
+29: $table->index(['sku']);
+36: Schema::dropIfExists('products');
+
+### database/migrations/2025_01_31_000008_create_product_taxes_table.php
+11: if(!Schema::hasTable('product_taxes')) {
+12: Schema::create('product_taxes', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
+15: $table->foreignId('tax_id')->constrained('taxes')->onDelete('cascade');
+16: $table->timestamps();
+17: $table->unique(['product_id', 'tax_id']);
+24: Schema::dropIfExists('product_taxes');
+
+### database/migrations/2025_01_31_000009_create_expense_categories_table.php
+11: if(!Schema::hasTable('expense_categories')) {
+12: Schema::create('expense_categories', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+15: $table->string('name');
+16: $table->string('slug')->unique();
+17: $table->text('description')->nullable();
+18: $table->enum('status', ['active', 'inactive'])->default('active');
+19: $table->timestamps();
+22: $table->index(['created_by', 'status']);
+23: $table->index(['slug']);
+30: Schema::dropIfExists('expense_categories');
+
+### database/migrations/2025_01_31_000010_create_expenses_table.php
+11: if(!Schema::hasTable('expenses')) {
+12: Schema::create('expenses', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+15: $table->foreignId('branch_id')->constrained('branches')->onDelete('cascade');
+16: $table->foreignId('expense_category_id')->constrained('expense_categories')->onDelete('cascade');
+17: $table->string('title');
+18: $table->text('description')->nullable();
+19: $table->decimal('amount', 10, 2);
+20: $table->date('expense_date');
+21: $table->string('receipt')->nullable();
+22: $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
+23: $table->timestamps();
+24: $table->index(['created_by', 'branch_id']);
+25: $table->index(['expense_date']);
+32: Schema::dropIfExists('expenses');
+
+### database/migrations/2025_02_01_000001_create_sales_table.php
+11: if(!Schema::hasTable('sales')) {
+12: Schema::create('sales', function (Blueprint $table) {
+13: $table->id();
+14: $table->string('sale_number')->unique();
+15: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+16: $table->foreignId('branch_id')->constrained('branches')->onDelete('cascade');
+17: $table->foreignId('cash_register_id')->constrained('cash_registers')->onDelete('cascade');
+18: $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
+19: $table->decimal('subtotal', 10, 2);
+20: $table->decimal('tax_amount', 10, 2)->default(0);
+21: $table->decimal('discount_amount', 10, 2)->default(0);
+22: $table->decimal('total_amount', 10, 2);
+23: $table->decimal('paid_amount', 10, 2);
+24: $table->decimal('change_amount', 10, 2)->default(0);
+25: $table->enum('payment_method', ['cash', 'card', 'digital_wallet', 'bank_transfer', 'mixed']);
+26: $table->enum('status', ['completed', 'pending', 'cancelled', 'refunded'])->default('completed');
+27: $table->text('notes')->nullable();
+28: $table->json('payment_details')->nullable();
+29: $table->timestamp('sale_date');
+30: $table->timestamps();
+32: $table->index(['created_by', 'sale_date']);
+33: $table->index(['branch_id', 'sale_date']);
+34: $table->index(['cash_register_id', 'sale_date']);
+35: $table->index(['customer_id']);
+42: Schema::dropIfExists('sales');
+
+### database/migrations/2025_02_01_000002_create_sale_items_table.php
+11: if(!Schema::hasTable('sale_items')) {
+12: Schema::create('sale_items', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('sale_id')->constrained('sales')->onDelete('cascade');
+15: $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
+16: $table->string('product_name'); // Store product name at time of sale
+17: $table->string('product_sku'); // Store SKU at time of sale
+18: $table->integer('quantity');
+19: $table->decimal('unit_price', 10, 2); // Price at time of sale
+20: $table->decimal('tax_rate', 5, 2)->default(0);
+21: $table->decimal('tax_amount', 10, 2)->default(0);
+22: $table->decimal('discount_amount', 10, 2)->default(0);
+23: $table->decimal('line_total', 10, 2); // (quantity * unit_price) - discount + tax
+24: $table->timestamps();
+26: $table->index(['sale_id']);
+27: $table->index(['product_id']);
+34: Schema::dropIfExists('sale_items');
+
+### database/migrations/2025_02_01_000003_create_pos_sessions_table.php
+11: if(!Schema::hasTable('pos_sessions')) {
+12: Schema::create('pos_sessions', function (Blueprint $table) {
+13: $table->id();
+14: $table->string('session_number')->unique();
+15: $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+16: $table->foreignId('branch_id')->constrained('branches')->onDelete('cascade');
+17: $table->foreignId('cash_register_id')->constrained('cash_registers')->onDelete('cascade');
+18: $table->decimal('opening_balance', 10, 2);
+19: $table->decimal('closing_balance', 10, 2)->nullable();
+20: $table->decimal('expected_balance', 10, 2)->nullable();
+21: $table->decimal('difference', 10, 2)->nullable();
+22: $table->integer('total_sales')->default(0);
+23: $table->decimal('total_sales_amount', 10, 2)->default(0);
+24: $table->enum('status', ['active', 'closed'])->default('active');
+25: $table->timestamp('opened_at');
+26: $table->timestamp('closed_at')->nullable();
+27: $table->text('notes')->nullable();
+28: $table->timestamps();
+30: $table->index(['user_id', 'status']);
+31: $table->index(['cash_register_id', 'status']);
+32: $table->index(['opened_at']);
+39: Schema::dropIfExists('pos_sessions');
+
+### database/migrations/2025_02_02_000001_create_purchases_table.php
+11: if(!Schema::hasTable('purchases')) {
+12: Schema::create('purchases', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+15: $table->string('purchase_number')->unique();
+16: $table->foreignId('vendor_id')->constrained('vendors')->onDelete('cascade');
+17: $table->date('purchase_date');
+18: $table->decimal('total_amount', 10, 2)->default(0);
+19: $table->enum('status', ['active', 'inactive'])->default('active');
+20: $table->text('notes')->nullable();
+21: $table->timestamps();
+22: $table->index(['created_by', 'status']);
+23: $table->index(['purchase_date']);
+30: Schema::dropIfExists('purchases');
+
+### database/migrations/2025_02_02_000002_create_purchase_items_table.php
+11: if(!Schema::hasTable('purchase_items')) {
+12: Schema::create('purchase_items', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('purchase_id')->constrained('purchases')->onDelete('cascade');
+15: $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
+16: $table->integer('quantity');
+17: $table->decimal('unit_price', 10, 2);
+18: $table->decimal('total_price', 10, 2);
+19: $table->timestamps();
+20: $table->index(['purchase_id']);
+27: Schema::dropIfExists('purchase_items');
+
+### database/migrations/2025_02_03_000001_create_purchase_returns_table.php
+11: Schema::create('purchase_returns', function (Blueprint $table) {
+12: $table->id();
+13: $table->string('return_number')->unique();
+14: $table->foreignId('purchase_id')->constrained()->onDelete('cascade');
+15: $table->foreignId('vendor_id')->constrained()->onDelete('cascade');
+16: $table->foreignId('branch_id')->constrained()->onDelete('cascade');
+17: $table->date('return_date');
+18: $table->text('reason')->nullable();
+19: $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
+20: $table->decimal('total_amount', 15, 2)->default(0);
+21: $table->decimal('tax_amount', 15, 2)->default(0);
+22: $table->decimal('grand_total', 15, 2)->default(0);
+23: $table->text('notes')->nullable();
+24: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+25: $table->timestamps();
+31: Schema::dropIfExists('purchase_returns');
+
+### database/migrations/2025_02_03_000002_create_purchase_return_items_table.php
+11: Schema::create('purchase_return_items', function (Blueprint $table) {
+12: $table->id();
+13: $table->foreignId('purchase_return_id')->constrained()->onDelete('cascade');
+14: $table->foreignId('product_id')->constrained()->onDelete('cascade');
+15: $table->foreignId('purchase_item_id')->constrained()->onDelete('cascade');
+16: $table->integer('quantity');
+17: $table->decimal('unit_price', 15, 2);
+18: $table->decimal('total_price', 15, 2);
+19: $table->decimal('tax_rate', 5, 2)->default(0);
+20: $table->decimal('tax_amount', 15, 2)->default(0);
+21: $table->timestamps();
+27: Schema::dropIfExists('purchase_return_items');
+
+### database/migrations/2025_02_04_000001_create_sale_returns_table.php
+11: Schema::create('sale_returns', function (Blueprint $table) {
+12: $table->id();
+13: $table->string('return_number')->unique();
+14: $table->foreignId('sale_id')->constrained('sales')->onDelete('cascade');
+15: $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
+16: $table->foreignId('branch_id')->constrained('branches')->onDelete('cascade');
+17: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+18: $table->decimal('subtotal', 10, 2)->default(0);
+19: $table->decimal('tax_amount', 10, 2)->default(0);
+20: $table->decimal('total_amount', 10, 2)->default(0);
+21: $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
+22: $table->text('reason')->nullable();
+23: $table->text('notes')->nullable();
+24: $table->timestamp('return_date')->useCurrent();
+25: $table->timestamps();
+27: $table->index(['created_by', 'status']);
+28: $table->index(['sale_id', 'status']);
+29: $table->index('return_date');
+35: Schema::dropIfExists('sale_returns');
+
+### database/migrations/2025_02_04_000002_create_sale_return_items_table.php
+11: Schema::create('sale_return_items', function (Blueprint $table) {
+12: $table->id();
+13: $table->foreignId('sale_return_id')->constrained('sale_returns')->onDelete('cascade');
+14: $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
+15: $table->foreignId('sale_item_id')->constrained('sale_items')->onDelete('cascade');
+16: $table->string('product_name');
+17: $table->string('product_sku')->nullable();
+18: $table->integer('quantity');
+19: $table->decimal('unit_price', 10, 2);
+20: $table->decimal('tax_rate', 5, 2)->default(0);
+21: $table->decimal('tax_amount', 10, 2)->default(0);
+22: $table->decimal('line_total', 10, 2);
+23: $table->timestamps();
+25: $table->index(['sale_return_id', 'product_id']);
+31: Schema::dropIfExists('sale_return_items');
+
+### database/migrations/2025_05_25_000000_create_permission_tables.php
+27: if(!Schema::hasTable($tableNames['permissions'])) {
+28: Schema::create($tableNames['permissions'], function (Blueprint $table) {
+29: $table->bigIncrements('id'); // permission id
+30: $table->string('module')->nullable();
+31: $table->string('name');       // For MySQL 8.0 use string('name', 125);
+32: $table->string('guard_name'); // For MySQL 8.0 use string('guard_name', 125);
+33: $table->string('label')->nullable();
+34: $table->text('description')->nullable();
+35: $table->timestamps();
+37: $table->unique(['name', 'guard_name']);
+41: if(!Schema::hasTable($tableNames['roles'])) {
+42: Schema::create($tableNames['roles'], function (Blueprint $table) use ($teams, $columnNames) {
+43: $table->bigIncrements('id'); // role id
+45: $table->unsignedBigInteger($columnNames['team_foreign_key'])->nullable();
+46: $table->index($columnNames['team_foreign_key'], 'roles_team_foreign_key_index');
+48: $table->string('name');       // For MySQL 8.0 use string('name', 125);
+49: $table->string('guard_name'); // For MySQL 8.0 use string('guard_name', 125);
+50: $table->string('label')->nullable();
+51: $table->text('description')->nullable();
+52: $table->unsignedBigInteger('created_by')->nullable();
+53: $table->timestamps();
+55: $table->unique([$columnNames['team_foreign_key'], 'name', 'guard_name']);
+57: //$table->unique(['guard_name']);
+60: $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
+64: if(!Schema::hasTable($tableNames['model_has_permissions'])) {
+65: Schema::create($tableNames['model_has_permissions'], function (Blueprint $table) use ($tableNames, $columnNames, $pivotPermission, $teams) {
+66: $table->unsignedBigInteger($pivotPermission);
+68: $table->string('model_type');
+69: $table->unsignedBigInteger($columnNames['model_morph_key']);
+70: $table->index([$columnNames['model_morph_key'], 'model_type'], 'model_has_permissions_model_id_model_type_index');
+72: $table->foreign($pivotPermission)
+77: $table->unsignedBigInteger($columnNames['team_foreign_key']);
+78: $table->index($columnNames['team_foreign_key'], 'model_has_permissions_team_foreign_key_index');
+80: $table->primary([$columnNames['team_foreign_key'], $pivotPermission, $columnNames['model_morph_key'], 'model_type'],
+83: $table->primary([$pivotPermission, $columnNames['model_morph_key'], 'model_type'],
+89: if(!Schema::hasTable($tableNames['model_has_roles'])) {
+90: Schema::create($tableNames['model_has_roles'], function (Blueprint $table) use ($tableNames, $columnNames, $pivotRole, $teams) {
+91: $table->unsignedBigInteger($pivotRole);
+93: $table->string('model_type');
+94: $table->unsignedBigInteger($columnNames['model_morph_key']);
+95: $table->index([$columnNames['model_morph_key'], 'model_type'], 'model_has_roles_model_id_model_type_index');
+97: $table->foreign($pivotRole)
+102: $table->unsignedBigInteger($columnNames['team_foreign_key']);
+103: $table->index($columnNames['team_foreign_key'], 'model_has_roles_team_foreign_key_index');
+105: $table->primary([$columnNames['team_foreign_key'], $pivotRole, $columnNames['model_morph_key'], 'model_type'],
+108: $table->primary([$pivotRole, $columnNames['model_morph_key'], 'model_type'],
+114: if(!Schema::hasTable($tableNames['role_has_permissions'])) {
+115: Schema::create($tableNames['role_has_permissions'], function (Blueprint $table) use ($tableNames, $pivotRole, $pivotPermission) {
+116: $table->unsignedBigInteger($pivotPermission);
+117: $table->unsignedBigInteger($pivotRole);
+119: $table->foreign($pivotPermission)
+124: $table->foreign($pivotRole)
+129: $table->primary([$pivotPermission, $pivotRole], 'role_has_permissions_permission_id_role_id_primary');
+149: Schema::drop($tableNames['role_has_permissions']);
+150: Schema::drop($tableNames['model_has_roles']);
+151: Schema::drop($tableNames['model_has_permissions']);
+152: Schema::drop($tableNames['roles']);
+153: Schema::drop($tableNames['permissions']);
+
+### database/migrations/2025_06_18_000001_create_plans_table.php
+14: if(!Schema::hasTable('plans')) {
+15: Schema::create('plans', function (Blueprint $table) {
+16: $table->id();
+17: $table->string('name',100)->unique();
+18: $table->float('price',30, 2)->default(0); // Monthly price
+19: $table->float('yearly_price',30, 2)->nullable(); // Yearly price
+20: $table->string('duration',100);
+21: $table->integer('total_customers')->default(0);
+22: $table->integer('total_vendors')->default(0);
+23: $table->integer('max_users')->default(0);
+24: $table->text('description')->nullable();
+25: $table->string('enable_chatgpt',255)->default('on');
+26: $table->float('storage_limit',15, 2)->default('0.00');
+27: $table->string('is_trial')->nullable();
+28: $table->integer('trial_day')->default(0);
+29: $table->string('is_plan_enable')->default('on');
+30: $table->boolean('is_default')->default(false);
+31: $table->text('module')->nullable();
+32: $table->timestamps();
+42: Schema::dropIfExists('plans');
+
+### database/migrations/2025_06_18_000004_add_plan_id_and_current_business_foreign_key.php
+14: Schema::table('users', function (Blueprint $table) {
+16: $table->foreign('plan_id')->references('id')->on('plans')->nullOnDelete();
+25: Schema::table('users', function (Blueprint $table) {
+26: $table->dropForeign(['plan_id']);
+
+### database/migrations/2025_06_18_105755_create_settings_table.php
+14: if(!Schema::hasTable('settings')) {
+15: Schema::create('settings', function (Blueprint $table) {
+16: $table->id();
+17: $table->foreignId('user_id')->constrained()->onDelete('cascade');
+18: $table->string('key');
+19: $table->text('value')->nullable();
+20: $table->timestamps();
+23: $table->unique(['user_id', 'key']);
+33: Schema::dropIfExists('settings');
+
+### database/migrations/2025_06_19_051735_create_coupons_table.php
+14: if(!Schema::hasTable('coupons')) {
+15: Schema::create('coupons', function (Blueprint $table) {
+16: $table->id();
+17: $table->string('name');
+18: $table->enum('type', ['percentage', 'flat']);
+19: $table->decimal('minimum_spend', 10, 2)->nullable();
+20: $table->decimal('maximum_spend', 10, 2)->nullable();
+21: $table->decimal('discount_amount', 10, 2);
+22: $table->integer('use_limit_per_coupon')->nullable();
+23: $table->integer('use_limit_per_user')->nullable();
+24: $table->date('expiry_date')->nullable();
+25: $table->string('code')->unique();
+26: $table->enum('code_type', ['manual', 'auto'])->default('manual');
+27: $table->boolean('status')->default(true);
+28: $table->unsignedBigInteger('created_by');
+29: $table->timestamps();
+31: $table->foreign('created_by')->references('id')->on('users')->onDelete('cascade');
+41: Schema::dropIfExists('coupons');
+
+### database/migrations/2025_06_19_084856_create_plan_requests_table.php
+14: if(!Schema::hasTable('plan_requests')) {
+15: Schema::create('plan_requests', function (Blueprint $table) {
+16: $table->id();
+17: $table->foreignId('user_id')->constrained()->onDelete('cascade');
+18: $table->foreignId('plan_id')->constrained()->onDelete('cascade');
+19: $table->string('status')->default('pending'); // pending, approved, rejected
+20: $table->text('message')->nullable();
+21: $table->text('duration')->nullable();
+22: $table->timestamp('approved_at')->nullable();
+23: $table->timestamp('rejected_at')->nullable();
+24: $table->foreignId('approved_by')->nullable()->constrained('users')->onDelete('set null');
+25: $table->foreignId('rejected_by')->nullable()->constrained('users')->onDelete('set null');
+26: $table->timestamps();
+36: Schema::dropIfExists('plan_requests');
+
+### database/migrations/2025_06_19_085023_create_plan_orders_table.php
+14: if(!Schema::hasTable('plan_orders')) {
+15: Schema::create('plan_orders', function (Blueprint $table) {
+16: $table->id();
+17: $table->foreignId('user_id')->constrained()->onDelete('cascade');
+18: $table->foreignId('plan_id')->constrained()->onDelete('cascade');
+19: $table->foreignId('coupon_id')->nullable()->constrained()->onDelete('set null');
+20: $table->string('billing_cycle')->nullable();
+21: $table->string('order_number')->unique();
+22: $table->decimal('original_price', 10, 2);
+23: $table->decimal('discount_amount', 10, 2)->default(0);
+24: $table->decimal('final_price', 10, 2);
+25: $table->string('coupon_code')->nullable();
+26: $table->string('payment_method')->nullable();
+27: $table->text('payment_id')->nullable();
+28: $table->enum('status', ['pending', 'approved', 'rejected', 'cancelled'])->default('pending');
+29: $table->timestamp('ordered_at');
+30: $table->timestamp('processed_at')->nullable();
+31: $table->foreignId('processed_by')->nullable()->constrained('users')->onDelete('set null');
+32: $table->text('notes')->nullable();
+33: $table->timestamps();
+43: Schema::dropIfExists('plan_orders');
+
+### database/migrations/2025_06_20_044143_create_referral_settings_table.php
+11: if(!Schema::hasTable('referral_settings')) {
+12: Schema::create('referral_settings', function (Blueprint $table) {
+13: $table->id();
+14: $table->boolean('is_enabled')->default(true);
+15: $table->decimal('commission_percentage', 5, 2)->default(10.00);
+16: $table->decimal('threshold_amount', 10, 2)->default(50.00);
+17: $table->text('guidelines')->nullable();
+18: $table->timestamps();
+25: Schema::dropIfExists('referral_settings');
+
+### database/migrations/2025_06_20_044158_create_referrals_table.php
+11: if(!Schema::hasTable('referrals')) {
+12: Schema::create('referrals', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('user_id')->constrained()->onDelete('cascade');
+15: $table->foreignId('company_id')->constrained('users')->onDelete('cascade');
+16: $table->decimal('commission_percentage', 5, 2);
+17: $table->decimal('amount', 10, 2);
+18: $table->foreignId('plan_id')->nullable()->constrained()->onDelete('set null');
+19: $table->timestamps();
+26: Schema::dropIfExists('referrals');
+
+### database/migrations/2025_06_20_044206_create_payout_requests_table.php
+11: if(!Schema::hasTable('payout_requests')) {
+12: Schema::create('payout_requests', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('company_id')->constrained('users')->onDelete('cascade');
+15: $table->decimal('amount', 10, 2);
+16: $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
+17: $table->text('notes')->nullable();
+18: $table->timestamps();
+25: Schema::dropIfExists('payout_requests');
+
+### database/migrations/2025_06_24_044208_create_currencies_table.php
+14: if(!Schema::hasTable('currencies')) {
+15: Schema::create('currencies', function (Blueprint $table) {
+16: $table->id();
+17: $table->string('name');
+18: $table->string('code', 10)->unique();
+19: $table->string('symbol', 10)->nullable();
+20: $table->text('description')->nullable();
+21: $table->boolean('is_default')->default(false);
+22: $table->timestamps();
+32: Schema::dropIfExists('currencies');
+
+### database/migrations/2025_06_26_100501_create_payment_settings_table.php
+11: if(!Schema::hasTable('payment_settings')) {
+12: Schema::create('payment_settings', function (Blueprint $table) {
+13: $table->id();
+14: $table->unsignedBigInteger('user_id');
+15: $table->string('key');
+16: $table->text('value')->nullable();
+17: $table->timestamps();
+19: $table->unique(['user_id', 'key']);
+20: $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+21: $table->index(['user_id', 'key']);
+28: Schema::dropIfExists('payment_settings');
+
+### database/migrations/2025_06_27_053245_create_media_table.php
+11: if(!Schema::hasTable('media')) {
+12: Schema::create('media', function (Blueprint $table) {
+13: $table->id();
+15: $table->morphs('model');
+16: $table->uuid()->nullable()->unique();
+17: $table->string('collection_name');
+18: $table->string('name');
+19: $table->string('file_name');
+20: $table->string('mime_type')->nullable();
+21: $table->string('disk');
+22: $table->string('conversions_disk')->nullable();
+23: $table->unsignedBigInteger('size');
+24: $table->json('manipulations');
+25: $table->json('custom_properties');
+26: $table->json('generated_conversions');
+27: $table->json('responsive_images');
+28: $table->unsignedInteger('order_column')->nullable()->index();
+29: $table->unsignedBigInteger('user_id')->nullable();
+31: $table->foreign('user_id')->references('id')->on('users')->onDelete('set null');
+33: $table->nullableTimestamps();
+43: Schema::dropIfExists('media');
+
+### database/migrations/2025_06_27_060535_create_media_items_table.php
+14: if(!Schema::hasTable('media_items')) {
+15: Schema::create('media_items', function (Blueprint $table) {
+16: $table->id();
+17: $table->string('name');
+18: $table->text('description')->nullable();
+19: $table->timestamps();
+29: Schema::dropIfExists('media_items');
+
+### database/migrations/2025_06_27_115807_create_email_templates_table.php
+14: if(!Schema::hasTable('email_templates')) {
+15: Schema::create('email_templates', function (Blueprint $table) {
+16: $table->id();
+17: $table->string('name');
+18: $table->string('from')->nullable();
+19: $table->unsignedBigInteger('user_id')->default(1);
+20: $table->timestamps();
+30: Schema::dropIfExists('email_templates');
+
+### database/migrations/2025_06_27_115820_create_email_template_langs_table.php
+14: if(!Schema::hasTable('email_template_langs')) {
+15: Schema::create('email_template_langs', function (Blueprint $table) {
+16: $table->id();
+17: $table->unsignedBigInteger('parent_id');
+18: $table->string('lang');
+19: $table->string('subject');
+20: $table->longText('content');
+21: $table->timestamps();
+23: $table->foreign('parent_id')->references('id')->on('email_templates')->onDelete('cascade');
+33: Schema::dropIfExists('email_template_langs');
+
+### database/migrations/2025_06_27_115828_create_user_email_templates_table.php
+14: if(!Schema::hasTable('user_email_templates')) {
+15: Schema::create('user_email_templates', function (Blueprint $table) {
+16: $table->id();
+17: $table->unsignedBigInteger('template_id');
+18: $table->unsignedBigInteger('user_id');
+19: $table->boolean('is_active')->default(1);
+20: $table->timestamps();
+22: $table->foreign('template_id')->references('id')->on('email_templates')->onDelete('cascade');
+32: Schema::dropIfExists('user_email_templates');
+
+### database/migrations/2025_07_02_094334_create_landing_page_custom_pages_table.php
+11: if(!Schema::hasTable('landing_page_custom_pages')) {
+12: Schema::create('landing_page_custom_pages', function (Blueprint $table) {
+13: $table->id();
+14: $table->string('title');
+15: $table->string('slug')->unique();
+16: $table->longText('content');
+17: $table->string('meta_title')->nullable();
+18: $table->text('meta_description')->nullable();
+19: $table->boolean('is_active')->default(true);
+20: $table->integer('sort_order')->default(0);
+21: $table->timestamps();
+28: Schema::dropIfExists('landing_page_custom_pages');
+
+### database/migrations/2025_07_22_055549_create_contacts_table.php
+14: if (!Schema::hasTable('contacts')) {
+15: Schema::create('contacts', function (Blueprint $table) {
+16: $table->id();
+17: $table->string('name');
+18: $table->string('email');
+19: $table->string('subject');
+20: $table->text('message');
+21: $table->timestamps();
+31: Schema::dropIfExists('contacts');
+
+### database/migrations/2025_08_26_000001_create_quotations_table.php
+11: Schema::create('quotations', function (Blueprint $table) {
+12: $table->id();
+13: $table->string('quotation_number')->unique();
+14: $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
+15: $table->foreignId('branch_id')->constrained('branches')->onDelete('cascade');
+16: $table->date('quotation_date');
+17: $table->date('valid_until');
+18: $table->enum('status', ['draft', 'sent', 'approved', 'rejected', 'converted'])->default('draft');
+19: $table->decimal('subtotal', 15, 2)->default(0);
+20: $table->decimal('discount_amount', 15, 2)->default(0);
+21: $table->decimal('tax_amount', 15, 2)->default(0);
+22: $table->decimal('total_amount', 15, 2)->default(0);
+23: $table->text('notes')->nullable();
+24: $table->text('terms_conditions')->nullable();
+25: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+26: $table->timestamps();
+28: $table->index(['created_by', 'status']);
+29: $table->index(['customer_id', 'status']);
+30: $table->index('quotation_date');
+36: Schema::dropIfExists('quotations');
+
+### database/migrations/2025_08_26_000002_create_quotation_items_table.php
+11: Schema::create('quotation_items', function (Blueprint $table) {
+12: $table->id();
+13: $table->foreignId('quotation_id')->constrained()->onDelete('cascade');
+14: $table->foreignId('product_id')->constrained()->onDelete('cascade');
+15: $table->string('product_name');
+16: $table->string('product_sku');
+17: $table->integer('quantity');
+18: $table->decimal('unit_price', 15, 2);
+19: $table->decimal('discount_amount', 15, 2)->default(0);
+20: $table->decimal('tax_rate', 5, 2)->default(0);
+21: $table->decimal('tax_amount', 15, 2)->default(0);
+22: $table->decimal('line_total', 15, 2);
+23: $table->timestamps();
+29: Schema::dropIfExists('quotation_items');
+
+### database/migrations/2025_08_28_060000_create_webhooks_table.php
+11: Schema::create('webhooks', function (Blueprint $table) {
+12: $table->id();
+13: $table->foreignId('user_id')->constrained()->onDelete('cascade');
+14: $table->enum('module', ['New User', 'New Owner', 'New Customer', 'New Vendor', 'New Quote']);
+15: $table->enum('method', ['GET', 'POST']);
+16: $table->string('url');
+17: $table->timestamps();
+19: $table->index(['user_id', 'module']);
+25: Schema::dropIfExists('webhooks');
+
+### database/migrations/2025_09_03_055731_fix_user_storage_limit_field.php
+20: Schema::table('users', function (Blueprint $table) {
+21: $table->float('storage_limit')->default(0)->comment('Storage usage in bytes (calculated dynamically)')->change();
+31: Schema::table('users', function (Blueprint $table) {
+32: $table->float('storage_limit')->default(0)->change();
+
+### database/migrations/2025_11_25_120000__remove_old_notification_table.php
+15: if (Schema::hasTable('notification_template_langs')) {
+16: Schema::dropIfExists('notification_template_langs');
+18: if (Schema::hasTable('notification_templates')) {
+19: Schema::dropIfExists('notification_templates');
+
+### database/migrations/2025_11_26_120000_update_notification_templates_to_reference_structure.php
+12: Schema::create('notification_templates', function (Blueprint $table) {
+13: $table->id();
+14: $table->string('name');
+15: $table->string('type')->default('slack');
+16: $table->unsignedBigInteger('user_id')->default(1);
+17: $table->timestamps();
+22: Schema::create('notification_template_langs', function (Blueprint $table) {
+23: $table->id();
+24: $table->unsignedBigInteger('parent_id');
+25: $table->string('lang', 10);
+26: $table->string('title');
+27: $table->text('content');
+28: $table->unsignedBigInteger('created_by');
+29: $table->timestamps();
+31: $table->foreign('parent_id')->references('id')->on('notification_templates')->onDelete('cascade');
+32: $table->foreign('created_by')->references('id')->on('users')->onDelete('cascade');
+33: $table->unique(['parent_id', 'lang', 'created_by']);
+39: if (Schema::hasTable('notification_templates')) {
+40: Schema::dropIfExists('notification_templates');
+42: if (Schema::hasTable('notification_template_langs')) {
+43: Schema::dropIfExists('notification_template_langs');
+
+### database/migrations/2025_11_27_071417_remove_user_id_from_notifications.php
+11: if (Schema::hasTable('notification_templates')) {
+12: Schema::table('notification_templates', function (Blueprint $table) {
+13: $table->dropColumn('user_id');
+20: if (Schema::hasTable('notification_templates')) {
+21: Schema::table('notification_templates', function (Blueprint $table) {
+22: $table->unsignedBigInteger('user_id')->nullable();
+
+### database/migrations/2025_11_27_071418_create_user_notification_templates_table.php
+11: Schema::create('user_notification_templates', function (Blueprint $table) {
+12: $table->id();
+13: $table->unsignedBigInteger('template_id');
+14: $table->unsignedBigInteger('user_id');
+15: $table->boolean('is_active')->default(0);
+16: $table->string('type')->default('slack'); // twilio, slack, email
+17: $table->timestamps();
+19: $table->foreign('template_id')->references('id')->on('notification_templates')->onDelete('cascade');
+20: $table->unique(['user_id', 'template_id', 'type']);
+26: Schema::dropIfExists('user_notification_templates');
+
+### database/migrations/2025_12_03_054337_create_calendar_events_table.php
+11: Schema::create('calendar_events', function (Blueprint $table) {
+12: $table->id();
+13: $table->string('title');
+14: $table->text('description')->nullable();
+15: $table->string('location')->nullable();
+16: $table->dateTime('start_date');
+17: $table->dateTime('end_date')->nullable();
+18: $table->boolean('all_day')->default(false);
+19: $table->string('color', 7)->default('#3b82f6');
+20: $table->string('google_event_id')->nullable();
+21: $table->foreignId('user_id')->constrained()->onDelete('cascade');
+22: $table->unsignedBigInteger('created_by')->default(0);
+23: $table->timestamps();
+25: $table->index(['user_id', 'start_date']);
+26: $table->index(['created_by', 'start_date']);
+32: Schema::dropIfExists('calendar_events');
+
+### database/migrations/2025_12_08_072622_add_send_fields_to_quotations_table.php
+14: Schema::table('quotations', function (Blueprint $table) {
+15: $table->timestamp('sent_at')->nullable()->after('status');
+16: $table->integer('send_count')->default(0)->after('sent_at');
+25: Schema::table('quotations', function (Blueprint $table) {
+26: $table->dropColumn(['sent_at', 'send_count']);
+
+### database/migrations/2025_12_19_042909_create_branch_sales_targets_table.php
+11: Schema::create('branch_sales_targets', function (Blueprint $table) {
+12: $table->id();
+13: $table->foreignId('branch_id')->constrained()->onDelete('cascade');
+14: $table->string('month', 7); // Format: YYYY-MM
+15: $table->decimal('target_amount', 15, 2);
+16: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+17: $table->timestamps();
+19: $table->unique(['branch_id', 'month']);
+20: $table->index(['month', 'branch_id']);
+26: Schema::dropIfExists('branch_sales_targets');
+
+### database/migrations/2025_12_29_045756_add_subscribed_at_to_newsletters_table.php
+14: if (Schema::hasTable('newsletter_subscriptions') && !Schema::hasColumn('newsletter_subscriptions', 'subscribed_at')) {
+15: Schema::table('newsletter_subscriptions', function (Blueprint $table) {
+16: $table->timestamp('subscribed_at')->nullable();
+23: if (Schema::hasColumn('newsletter_subscriptions', 'subscribed_at')) {
+24: Schema::table('newsletter_subscriptions', function (Blueprint $table) {
+25: $table->dropColumn('subscribed_at');
+
+### database/migrations/2026_01_15_112548_update_slug_unique_constraints_per_user.php
+12: if (Schema::hasTable('categories') && Schema::hasColumn('categories', 'slug') && Schema::hasColumn('categories', 'created_by')) {
+13: Schema::table('categories', function (Blueprint $table) {
+14: $table->dropUnique(['slug']);
+15: $table->unique(['slug', 'created_by']);
+20: if (Schema::hasTable('brands') && Schema::hasColumn('brands', 'slug') && Schema::hasColumn('brands', 'created_by')) {
+21: Schema::table('brands', function (Blueprint $table) {
+22: $table->dropUnique(['slug']);
+23: $table->unique(['slug', 'created_by']);
+28: if (Schema::hasTable('expense_categories') && Schema::hasColumn('expense_categories', 'slug') && Schema::hasColumn('expense_categories', 'created_by')) {
+29: Schema::table('expense_categories', function (Blueprint $table) {
+30: $table->dropUnique(['slug']);
+31: $table->unique(['slug', 'created_by']);
+39: if (Schema::hasTable('categories') && Schema::hasColumn('categories', 'slug') && Schema::hasColumn('categories', 'created_by')) {
+40: Schema::table('categories', function (Blueprint $table) {
+42: $table->dropUnique(['slug', 'created_by']);
+46: $table->unique('slug');
+51: if (Schema::hasTable('brands') && Schema::hasColumn('brands', 'slug') && Schema::hasColumn('brands', 'created_by')) {
+52: Schema::table('brands', function (Blueprint $table) {
+54: $table->dropUnique(['slug', 'created_by']);
+58: $table->unique('slug');
+63: if (Schema::hasTable('expense_categories') && Schema::hasColumn('expense_categories', 'slug') && Schema::hasColumn('expense_categories', 'created_by')) {
+64: Schema::table('expense_categories', function (Blueprint $table) {
+66: $table->dropUnique(['slug', 'created_by']);
+70: $table->unique('slug');
+
+### database/migrations/2026_05_04_000001_remove_settings_column_from_cash_registers_table.php
+11: if (Schema::hasTable('cash_registers')  && Schema::hasColumn('cash_registers', 'settings')) {
+12: Schema::table('cash_registers', function (Blueprint $table) {
+13: $table->dropColumn('settings');
+20: if (!Schema::hasColumn('cash_registers', 'settings')) {
+21: Schema::table('cash_registers', function (Blueprint $table) {
+22: $table->json('settings')->nullable()->after('status');
+
+### database/migrations/2026_05_25_085024_add_receipt_to_plan_orders_table.php
+11: if (Schema::hasTable('plan_orders') && !Schema::hasColumn('plan_orders', 'receipt')) {
+12: Schema::table('plan_orders', function (Blueprint $table) {
+13: $table->string('receipt')->nullable()->after('notes');
+20: if (Schema::hasColumn('plan_orders', 'receipt')) {
+21: Schema::table('plan_orders', function (Blueprint $table) {
+22: $table->dropColumn('receipt');
+
+### database/migrations/2026_07_01_000001_create_pos_carts_table.php
+11: if (!Schema::hasTable('pos_carts')) {
+12: Schema::create('pos_carts', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('pos_session_id')->constrained('pos_sessions')->onDelete('cascade');
+15: $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+16: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+17: $table->foreignId('customer_id')->nullable()->constrained('customers')->onDelete('set null');
+18: $table->decimal('discount_amount', 10, 2)->default(0);
+19: $table->text('notes')->nullable();
+20: $table->enum('status', ['active', 'completed', 'abandoned'])->default('active');
+21: $table->timestamps();
+23: $table->index(['pos_session_id', 'status']);
+24: $table->index(['user_id', 'status']);
+25: $table->index(['created_by']);
+32: Schema::dropIfExists('pos_carts');
+
+### database/migrations/2026_07_01_000002_create_pos_cart_items_table.php
+11: if (!Schema::hasTable('pos_cart_items')) {
+12: Schema::create('pos_cart_items', function (Blueprint $table) {
+13: $table->id();
+14: $table->foreignId('pos_cart_id')->constrained('pos_carts')->onDelete('cascade');
+15: $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
+16: $table->string('product_name');
+17: $table->string('product_sku');
+18: $table->decimal('unit_price', 10, 2);
+19: $table->integer('quantity');
+20: $table->decimal('line_total', 10, 2);
+21: $table->timestamps();
+23: $table->index(['pos_cart_id']);
+24: $table->index(['product_id']);
+25: $table->unique(['pos_cart_id', 'product_id']);
+32: Schema::dropIfExists('pos_cart_items');
+
+### database/migrations/2026_07_27_090606_add_tax_fields_to_purchase_items_table.php
+11: if (Schema::hasTable('purchase_items') && !Schema::hasColumn('purchase_items', 'tax_amount')) {
+12: Schema::table('purchase_items', function (Blueprint $table) {
+13: $table->decimal('tax_amount', 10, 2)->default(0)->after('total_price');
+14: $table->json('taxes')->nullable()->after('tax_amount');
+18: if (Schema::hasTable('sales') && Schema::hasColumn('sales', 'customer_id')) {
+19: Schema::table('sales', function (Blueprint $table) {
+20: $table->foreignId('customer_id')->nullable()->change();
+24: if (Schema::hasTable('sale_returns') && Schema::hasColumn('sale_returns', 'customer_id')) {
+25: Schema::table('sale_returns', function (Blueprint $table) {
+26: $table->foreignId('customer_id')->nullable()->change();
+33: if (Schema::hasTable('purchase_items') && Schema::hasColumn('purchase_items', 'tax_amount')) {
+34: Schema::table('purchase_items', function (Blueprint $table) {
+35: $table->dropColumn(['tax_amount', 'taxes']);
+39: if (Schema::hasTable('sales') && Schema::hasColumn('sales', 'customer_id')) {
+40: Schema::table('sales', function (Blueprint $table) {
+41: $table->foreignId('customer_id')->nullable(false)->change();
+45: if (Schema::hasTable('sale_returns') && Schema::hasColumn('sale_returns', 'customer_id')) {
+46: Schema::table('sale_returns', function (Blueprint $table) {
+47: $table->foreignId('customer_id')->nullable(false)->change();
+
+### database/migrations/2026_10_27_102038_add_hold_status_to_pos_carts_table.php
+14: if (Schema::hasTable('pos_carts')) {
+15: Schema::table('pos_carts', function (Blueprint $table) {
+16: $table->enum('status', ['active', 'completed', 'abandoned', 'hold'])->default('active')->change();
+17: if (!Schema::hasColumn('pos_carts', 'hold_name')) {
+18: $table->string('hold_name')->nullable()->after('customer_id');
+29: if (Schema::hasTable('pos_carts')) {
+30: Schema::table('pos_carts', function (Blueprint $table) {
+31: if (Schema::hasColumn('pos_carts', 'hold_name')) {
+32: $table->dropColumn('hold_name');
+34: $table->enum('status', ['active', 'completed', 'abandoned'])->default('active')->change();
+
+### database/migrations/2026_10_28_062623_create_loyalty_rules_table.php
+14: if (!Schema::hasTable('loyalty_rules')) {
+15: Schema::create('loyalty_rules', function (Blueprint $table) {
+16: $table->id();
+17: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+18: $table->string('rule_name');
+19: $table->decimal('min_spent', 10, 2);
+20: $table->decimal('max_spent', 10, 2);
+21: $table->decimal('points', 10, 2);
+22: $table->boolean('status')->default(true);
+23: $table->timestamps();
+25: $table->index(['created_by', 'status']);
+35: Schema::dropIfExists('loyalty_rules');
+
+### database/migrations/2026_10_28_062628_add_loyalty_fields_and_transactions_table.php
+14: Schema::table('customers', function (Blueprint $table) {
+15: if (!Schema::hasColumn('customers', 'max_rewards_count')) {
+16: $table->unsignedInteger('max_rewards_count')->default(0)->after('status');
+18: if (!Schema::hasColumn('customers', 'reward_count')) {
+19: $table->unsignedInteger('reward_count')->default(0)->after('max_rewards_count');
+21: if (!Schema::hasColumn('customers', 'loyalty_points_balance')) {
+22: $table->decimal('loyalty_points_balance', 10, 2)->default(0)->after('reward_count');
+26: Schema::table('sales', function (Blueprint $table) {
+27: if (!Schema::hasColumn('sales', 'loyalty_points_earned')) {
+28: $table->decimal('loyalty_points_earned', 10, 2)->default(0)->after('change_amount');
+30: if (!Schema::hasColumn('sales', 'loyalty_points_redeemed')) {
+31: $table->decimal('loyalty_points_redeemed', 10, 2)->default(0)->after('loyalty_points_earned');
+33: if (!Schema::hasColumn('sales', 'loyalty_discount_amount')) {
+34: $table->decimal('loyalty_discount_amount', 10, 2)->default(0)->after('loyalty_points_redeemed');
+36: if (!Schema::hasColumn('sales', 'loyalty_rule_id')) {
+37: $table->foreignId('loyalty_rule_id')->nullable()->after('loyalty_discount_amount')->constrained('loyalty_rules')->nullOnDelete();
+41: if (!Schema::hasTable('loyalty_point_transactions')) {
+42: Schema::create('loyalty_point_transactions', function (Blueprint $table) {
+43: $table->id();
+44: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+45: $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
+46: $table->foreignId('sale_id')->nullable()->constrained('sales')->nullOnDelete();
+47: $table->foreignId('loyalty_rule_id')->nullable()->constrained('loyalty_rules')->nullOnDelete();
+48: $table->enum('type', ['earned', 'redeemed', 'refunded', 'manual_adjustment']);
+49: $table->decimal('points', 10, 2);
+50: $table->decimal('balance_after', 10, 2);
+51: $table->string('notes')->nullable();
+52: $table->timestamps();
+54: $table->index(['created_by', 'customer_id']);
+55: $table->index(['customer_id', 'created_at']);
+65: Schema::dropIfExists('loyalty_point_transactions');
+67: Schema::table('sales', function (Blueprint $table) {
+68: if (Schema::hasColumn('sales', 'loyalty_rule_id')) {
+69: $table->dropForeign(['loyalty_rule_id']);
+70: $table->dropColumn('loyalty_rule_id');
+74: if (Schema::hasColumn('sales', $col)) {
+79: $table->dropColumn($columnsToDrop);
+83: Schema::table('customers', function (Blueprint $table) {
+86: if (Schema::hasColumn('customers', $col)) {
+91: $table->dropColumn($columnsToDrop);
+
+### database/migrations/2026_10_30_000001_add_expiry_date_to_products_table.php
+14: if (Schema::hasTable('products') && !Schema::hasColumn('products', 'expiry_date')) {
+15: Schema::table('products', function (Blueprint $table) {
+16: $table->date('expiry_date')->nullable()->after('min_stock_level');
+17: $table->index(['created_by', 'expiry_date']);
+27: if (Schema::hasTable('products') && Schema::hasColumn('products', 'expiry_date')) {
+28: Schema::table('products', function (Blueprint $table) {
+29: $table->dropIndex(['created_by', 'expiry_date']);
+30: $table->dropColumn('expiry_date');
+
+### database/migrations/2026_10_30_100001_create_asset_categories_table.php
+14: if (!Schema::hasTable('asset_categories')) {
+15: Schema::create('asset_categories', function (Blueprint $table) {
+16: $table->id();
+17: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+18: $table->string('name');
+19: $table->string('slug');
+20: $table->text('description')->nullable();
+21: $table->enum('status', ['active', 'inactive'])->default('active');
+22: $table->timestamps();
+24: $table->index(['created_by', 'status']);
+25: $table->index(['created_by', 'slug']);
+35: Schema::dropIfExists('asset_categories');
+
+### database/migrations/2026_10_30_100002_create_assets_table.php
+14: if (!Schema::hasTable('assets')) {
+15: Schema::create('assets', function (Blueprint $table) {
+16: $table->id();
+17: $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+18: $table->foreignId('asset_category_id')->constrained('asset_categories')->onDelete('cascade');
+19: $table->foreignId('branch_id')->constrained('branches')->onDelete('cascade');
+20: $table->string('name');
+21: $table->string('image')->nullable();
+22: $table->string('serial_number')->nullable();
+23: $table->date('purchase_date')->nullable();
+24: $table->decimal('purchase_price', 10, 2)->default(0.00);
+25: $table->date('warranty_expiry')->nullable();
+26: $table->enum('status', ['working', 'in_repair', 'damaged'])->default('working');
+27: $table->text('description')->nullable();
+28: $table->timestamps();
+30: $table->index(['created_by', 'status']);
+31: $table->index(['created_by', 'branch_id']);
+32: $table->index(['created_by', 'asset_category_id']);
+42: Schema::dropIfExists('assets');

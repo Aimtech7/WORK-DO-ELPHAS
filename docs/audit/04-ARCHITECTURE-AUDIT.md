@@ -1,0 +1,9 @@
+# Architecture audit
+
+public/index.php boots Laravel. Root index.php:17-21 delegates requests to public/. bootstrap/app.php:14-41 registers web routing, middleware and aliases. resources/views/app.blade.php:79-81 starts Vite and resolves the page entry. resources/js/app.tsx:48-55 and ssr.tsx:10-14 resolve Inertia pages with a glob. Artisan starts CLI execution. Browser clients use sessions/Inertia and web-route JSON endpoints. No standalone tracked routes/api.php.
+
+The application is a controller-driven modular monolith with Eloquent relationships, helper-based tenant context, route-level Spatie permissions, request validation, model events, listeners and targeted integration services. Its integration boundary is inconsistent. SaleController.php:23-273 handles items, stock, money, loyalty and session accounting in one controller. EventServiceProvider.php:111-169 registers lifecycle behavior. A queued customer notification exists (SendCustomerCreatedNotifications.php:10), while outbound WebhookService.php:31-50 runs synchronous cURL.
+
+Retain user workflows, Inertia and Eloquent. Introduce explicit tenant and actor context, application services for checkout and document posting, centralized pricing/rounding, adapters for gateways and tax authorities, and an outbox for downstream side effects. Assign one writer for each financial or stock record. Use stable JSON contracts for device sync, portals and integration adapters. Use PostgreSQL only after parity and reconciliation. A data ownership boundary should precede any service extraction.
+
+External integrations identified in code/locks include OpenAI, Google Calendar, Slack, Twilio, Zoom settings, SMTP, AWS S3/Flysystem, LaraBug package, and payment providers (see 08). Configuration or SDK presence does not establish production use. Evaluate egress and payload minimization per provider.

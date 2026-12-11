@@ -1,0 +1,2402 @@
+
+### app/Http/Controllers/AamarpayPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+11: public function processPayment(Request $request)
+46: public function createPayment(Request $request)
+129: private function redirectToMerchant($url)
+137: public function success(Request $request)
+177: public function callback(Request $request)
+
+### app/Http/Controllers/AssetCategoryController.php
+5: use App\Models\AssetCategory;
+12: public function index(Request $request)
+45: return Inertia::render('asset-categories/index', [
+57: public function store(Request $request)
+77: public function update(Request $request, AssetCategory $assetCategory)
+101: public function destroy(AssetCategory $assetCategory)
+112: public function toggleStatus(AssetCategory $assetCategory)
+
+### app/Http/Controllers/AssetController.php
+5: use App\Models\Asset;
+6: use App\Models\AssetCategory;
+7: use App\Models\Branch;
+13: public function index(Request $request)
+119: return Inertia::render('assets/index', [
+140: public function store(Request $request)
+165: public function update(Request $request, Asset $asset)
+193: public function destroy(Asset $asset)
+
+### app/Http/Controllers/Auth/AuthenticatedSessionController.php
+7: use App\Models\LoginHistory;
+21: public function create(Request $request): Response
+24: return Inertia::render('auth/login', [
+25: 'canResetPassword' => Route::has('password.request'),
+34: public function store(LoginRequest $request): RedirectResponse
+54: public function destroy(Request $request): RedirectResponse
+64: private function logLoginHistory(Request $request): void
+90: private function getLocationData(string $ip): array
+
+### app/Http/Controllers/Auth/ConfirmablePasswordController.php
+18: public function show(): Response
+20: return Inertia::render('auth/confirm-password');
+26: public function store(Request $request): RedirectResponse
+
+### app/Http/Controllers/Auth/EmailVerificationNotificationController.php
+14: public function store(Request $request): RedirectResponse
+
+### app/Http/Controllers/Auth/EmailVerificationPromptController.php
+16: public function __invoke(Request $request): Response|RedirectResponse
+20: : Inertia::render('auth/verify-email', ['status' => $request->session()->get('status')]);
+
+### app/Http/Controllers/Auth/NewPasswordController.php
+22: public function create(Request $request): Response
+24: return Inertia::render('auth/reset-password', [
+35: public function store(Request $request): RedirectResponse
+
+### app/Http/Controllers/Auth/PasswordResetLinkController.php
+6: use App\Models\User;
+19: public function create(Request $request): Response
+21: return Inertia::render('auth/forgot-password', [
+32: public function store(Request $request): RedirectResponse
+58: private function configureMail(string $email): void
+
+### app/Http/Controllers/Auth/RegisteredUserController.php
+6: use App\Models\User;
+7: use App\Models\Plan;
+8: use App\Models\Referral;
+9: use App\Models\ReferralSetting;
+10: use App\Services\UserService;
+25: public function create(Request $request)
+49: return Inertia::render('auth/register', [
+62: public function store(Request $request): RedirectResponse
+126: private function decryptPlanId($encryptedPlanId)
+146: private function createReferralRecord(User $user)
+
+### app/Http/Controllers/Auth/VerifyEmailController.php
+15: public function __invoke(EmailVerificationRequest $request): RedirectResponse
+
+### app/Http/Controllers/AuthorizeNetPaymentController.php
+5: use App\Models\Plan;
+16: public function createPaymentForm(Request $request)
+53: public function processPayment(Request $request)
+114: private function createAuthorizeNetTransaction($paymentData, $pricing, $settings)
+189: private function handleAuthorizeNetResponse($response)
+306: private function getFriendlyErrorMessage($errorMessage)
+333: public function testConnection(Request $request)
+
+### app/Http/Controllers/BankPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+7: use App\Models\Setting;
+8: use App\Models\PlanOrder;
+9: use App\Models\PaymentSetting;
+14: public function processPayment(Request $request)
+
+### app/Http/Controllers/BarcodePrintController.php
+5: use App\Models\Product;
+6: use App\Models\Category;
+12: public function index(Request $request)
+39: return Inertia::render('barcode-print/index', [
+
+### app/Http/Controllers/BaseController.php
+
+### app/Http/Controllers/BenefitPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+7: use App\Models\Setting;
+8: use App\Models\PlanOrder;
+9: use App\Models\PaymentSetting;
+15: public function processPayment(Request $request)
+58: public function createPaymentSession(Request $request)
+127: public function callback(Request $request)
+175: public function success(Request $request)
+214: public function webhook(Request $request)
+264: private function verifyBenefitPayment($paymentId, $transactionId, $settings)
+271: private function createBenefitSession($paymentData, $settings)
+285: private function retrieveBenefitPayment($paymentId, $settings)
+297: private function verifyBenefitWebhook($payload, $signature, $settings)
+
+### app/Http/Controllers/BranchController.php
+5: use App\Models\Branch;
+6: use App\Models\User;
+11: use App\Events\BranchCreated;
+16: public function index(Request $request)
+80: return Inertia::render('branches/index', [
+93: public function store(Request $request)
+132: public function update(Request $request, $branchId)
+167: public function destroy($branchId)
+185: public function toggleStatus($branchId)
+
+### app/Http/Controllers/BranchSalesTargetController.php
+5: use App\Models\Branch;
+6: use App\Models\BranchSalesTarget;
+12: public function index(Request $request)
+121: return Inertia::render('BranchSalesTargets/Index', [
+150: public function store(Request $request)
+211: public function update(Request $request, $targetId)
+234: public function destroy($targetId)
+
+### app/Http/Controllers/BrandController.php
+5: use App\Models\Brand;
+11: public function index(Request $request)
+49: return Inertia::render('brands/index', [
+61: public function store(Request $request)
+101: public function update(Request $request, $brandId)
+139: public function destroy($brandId)
+157: public function toggleStatus($brandId)
+
+### app/Http/Controllers/CalendarController.php
+5: use App\Models\CalendarEvent;
+14: public function index(Request $request)
+89: return Inertia::render('calendar/index', [
+104: public function store(Request $request)
+164: public function update(Request $request, CalendarEvent $event)
+194: public function destroy(CalendarEvent $event)
+
+### app/Http/Controllers/CashRegisterController.php
+5: use App\Models\CashRegister;
+6: use App\Models\Branch;
+14: public function index(Request $request)
+56: return Inertia::render('cash-registers/index', [
+69: public function store(Request $request)
+104: public function update(Request $request, $cashRegisterId)
+143: public function destroy($cashRegisterId)
+161: public function toggleStatus($cashRegisterId)
+
+### app/Http/Controllers/CashfreeController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+7: use App\Models\PaymentSetting;
+17: private function getCashfreeCredentials()
+39: private function makeCashfreeApiCall($method, $endpoint, $data = null, $credentials = null)
+73: public function createPaymentSession(Request $request)
+145: public function verifyPayment(Request $request)
+208: public function webhook(Request $request)
+
+### app/Http/Controllers/CategoryController.php
+5: use App\Models\Category;
+11: public function index(Request $request)
+57: return Inertia::render('categories/index', [
+69: public function store(Request $request)
+112: public function update(Request $request, $categoryId)
+158: public function destroy($categoryId)
+176: public function toggleStatus($categoryId)
+199: private function convertToRelativePath(string $url): string
+220: private function convertPathToUrl(string $path): string
+
+### app/Http/Controllers/ChatGptController.php
+7: use App\Models\Setting;
+12: public function generate(Request $request): JsonResponse
+
+### app/Http/Controllers/CinetPayPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+12: public function processPayment(Request $request)
+47: public function createPayment(Request $request)
+143: private function callCinetPayAPI($data)
+177: public function success(Request $request)
+221: public function callback(Request $request)
+
+### app/Http/Controllers/CoinGatePaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\PlanOrder;
+7: use App\Models\PaymentSetting;
+15: public function processPayment(Request $request)
+95: public function callback(Request $request)
+
+### app/Http/Controllers/CompanyController.php
+5: use App\Models\User;
+6: use App\Models\Plan;
+14: public function index(Request $request)
+111: return Inertia::render('companies/index', [
+127: public function store(Request $request)
+184: public function update(Request $request, User $company)
+204: public function destroy(User $company)
+216: public function resetPassword(Request $request, User $company)
+233: public function toggleStatus(User $company)
+249: public function getPlans(User $company)
+314: public function upgradePlan(Request $request, User $company)
+
+### app/Http/Controllers/ContactController.php
+5: use App\Models\Contact;
+11: public function index(Request $request)
+32: return Inertia::render('contacts/index', [
+38: public function show(Contact $contact)
+43: public function destroy(Contact $contact)
+
+### app/Http/Controllers/Controller.php
+
+### app/Http/Controllers/CookieConsentController.php
+10: public function store(Request $request)
+49: public function download()
+
+### app/Http/Controllers/CouponController.php
+5: use App\Models\Coupon;
+17: public function index(Request $request)
+114: return Inertia::render('coupons/index', [
+133: public function show(Request $request, Coupon $coupon)
+167: return Inertia::render('coupons/show', [
+176: public function store(CouponRequest $request)
+203: public function update(CouponRequest $request, Coupon $coupon)
+229: public function validate(Request $request)
+312: public function toggleStatus(Coupon $coupon)
+336: public function destroy(Coupon $coupon)
+
+### app/Http/Controllers/CurrencyController.php
+5: use App\Models\Currency;
+14: public function index(Request $request)
+50: return Inertia::render('currencies/index', [
+64: public function store(Request $request)
+87: public function update(Request $request, Currency $currency)
+112: public function destroy(Currency $currency)
+127: public function getAllCurrencies()
+
+### app/Http/Controllers/CustomerController.php
+5: use App\Models\Customer;
+15: public function index(Request $request)
+133: return Inertia::render('customers/index', [
+151: public function create()
+174: return Inertia::render('customers/create', [
+179: public function store(Request $request)
+253: public function edit($customerId)
+263: return Inertia::render('customers/edit', [
+268: public function update(Request $request, $customerId)
+322: public function destroy($customerId)
+340: public function toggleStatus($customerId)
+360: public function parseFile(Request $request)
+445: public function importData(Request $request)
+499: public function downloadTemplate()
+508: public function export(Request $request)
+520: public function show(Request $request, Customer $customer)
+612: return Inertia::render('customers/show', [
+626: public function loyaltyHistory(Customer $customer)
+
+### app/Http/Controllers/DashboardController.php
+5: use App\Models\Coupon;
+8: use App\Models\User;
+9: use App\Models\Plan;
+10: use App\Models\PlanOrder;
+11: use App\Models\PlanRequest;
+12: use App\Models\Notification;
+17: public function index()
+40: public function redirectToFirstAvailablePage()
+66: private function renderDashboard()
+77: private function renderSuperAdminDashboard()
+202: return Inertia::render('superadmin/dashboard', [
+207: private function getRecentActivity()
+274: private function renderCompanyDashboard()
+885: return Inertia::render('dashboard', [
+
+### app/Http/Controllers/EasebuzzPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+11: public function processPayment(Request $request)
+46: public function createPayment(Request $request)
+113: public function success(Request $request)
+168: public function callback(Request $request)
+
+### app/Http/Controllers/EmailNotificationController.php
+5: use App\Models\EmailNotificationSetting;
+6: use App\Models\EmailTemplate;
+12: public function getSettings()
+29: public function updateSettings(Request $request)
+
+### app/Http/Controllers/EmailTemplateController.php
+5: use App\Models\EmailTemplate;
+11: public function index(Request $request)
+45: return Inertia::render('email-templates/index', [
+56: public function show(EmailTemplate $emailTemplate)
+63: return Inertia::render('email-templates/show', [
+70: private function getTemplateVariables($templateName)
+184: public function updateSettings(EmailTemplate $emailTemplate, Request $request)
+201: public function updateContent(EmailTemplate $emailTemplate, Request $request)
+
+### app/Http/Controllers/ExpenseCategoryController.php
+5: use App\Models\ExpenseCategory;
+13: public function index(Request $request)
+51: return Inertia::render('expense-categories/index', [
+63: public function store(Request $request)
+94: public function update(Request $request, $categoryId)
+129: public function destroy($categoryId)
+147: public function toggleStatus($categoryId)
+
+### app/Http/Controllers/ExpenseController.php
+5: use App\Models\Expense;
+6: use App\Models\Branch;
+7: use App\Models\ExpenseCategory;
+13: use App\Events\ExpenseCreated;
+17: public function index(Request $request)
+176: return Inertia::render('expenses/index', [
+201: public function store(Request $request)
+246: public function update(Request $request, $expenseId)
+287: public function destroy($expenseId)
+305: public function approve($expenseId)
+325: public function reject($expenseId)
+345: public function fileExport(Request $request)
+351: public function import(Request $request)
+384: private function importFromCsv($file)
+429: public function export(Request $request)
+
+### app/Http/Controllers/FedaPayPaymentController.php
+5: use App\Models\Plan;
+12: public function processPayment(Request $request)
+50: public function createPayment(Request $request)
+98: public function callback(Request $request)
+129: private function configureFedaPay($settings)
+
+### app/Http/Controllers/FlutterwavePaymentController.php
+5: use App\Models\Plan;
+10: public function processPayment(Request $request)
+
+### app/Http/Controllers/GoogleCalendarController.php
+5: use App\Models\Setting;
+6: use App\Services\GoogleCalendarService;
+14: public function __construct(GoogleCalendarService $calendarService)
+19: public function syncEvents(Request $request)
+
+### app/Http/Controllers/ImpersonateController.php
+5: use App\Models\User;
+12: public function start(Request $request, $userId)
+31: public function leave(Request $request)
+
+### app/Http/Controllers/IyzipayPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+7: use App\Models\Setting;
+8: use App\Models\PlanOrder;
+9: use App\Models\PaymentSetting;
+27: private function getIyzipayOptions($settings)
+39: public function processPayment(Request $request)
+77: public function createPaymentForm(Request $request)
+169: public function callback(Request $request)
+215: private function retrieveIyzipayPayment($token, $settings)
+
+### app/Http/Controllers/KhaltiPaymentController.php
+5: use App\Models\Plan;
+10: public function processPayment(Request $request)
+48: public function createPayment(Request $request)
+75: private function verifyKhaltiPayment($token, $amount, $settings)
+
+### app/Http/Controllers/LandingPage/CustomPageController.php
+6: use App\Models\LandingPageCustomPage;
+12: public function index(Request $request)
+53: return Inertia::render('landing-page/custom-pages/index', [
+64: public function create()
+66: return Inertia::render('landing-page/custom-pages/create');
+69: public function store(Request $request)
+85: public function edit(LandingPageCustomPage $customPage)
+87: return Inertia::render('landing-page/custom-pages/edit', [
+92: public function update(Request $request, LandingPageCustomPage $customPage)
+108: public function destroy(LandingPageCustomPage $customPage)
+114: public function show($slug)
+126: return Inertia::render('landing-page/custom-page', [
+
+### app/Http/Controllers/LandingPageController.php
+7: use App\Models\Plan;
+8: use App\Models\LandingPageSetting;
+9: use App\Models\LandingPageCustomPage;
+10: use App\Models\Contact;
+11: use App\Models\NewsletterSubscription;
+15: public function show(Request $request)
+97: return Inertia::render('landing-page/index', [
+128: public function submitContact(Request $request)
+147: public function subscribe(Request $request)
+161: public function settings()
+165: return Inertia::render('landing-page/settings', [
+170: public function updateSettings(Request $request)
+
+### app/Http/Controllers/LanguageController.php
+5: use App\Models\Setting;
+6: use App\Models\User;
+16: public function managePage(Request $request, $lang = null)
+49: return Inertia::render('manage-language', [
+59: public function load(Request $request)
+79: public function save(Request $request)
+115: public function createLanguage(Request $request)
+177: public function deleteLanguage($languageCode)
+205: public function toggleLanguageStatus($languageCode)
+238: // public function changeLanguage(Request $request)
+274: public function changeLanguage(Request $request)
+328: private function getCountryFlag(string $countryCode): string
+
+### app/Http/Controllers/LoyaltyRuleController.php
+5: use App\Models\LoyaltyRule;
+15: public function index(Request $request)
+48: return Inertia::render('loyalty-rules/index', [
+63: public function store(Request $request)
+98: public function update(Request $request, $id)
+134: public function destroy($id)
+153: public function toggleStatus($id)
+
+### app/Http/Controllers/MediaController.php
+5: use App\Models\MediaItem;
+6: use App\Models\User;
+7: use App\Services\StorageConfigService;
+14: public function index()
+72: private function getFullUrl($url)
+82: private function getRelativePath($url)
+101: private function getUserFriendlyError(\Exception $e, $fileName): string
+133: public function batchStore(Request $request)
+250: public function download($id)
+277: public function destroy($id)
+308: private function checkStorageLimit($files)
+329: private function getUserStorageLimit($user)
+346: private function getUserStorageUsage($user)
+357: private function updateStorageUsage($user, $size)
+
+### app/Http/Controllers/MercadoPagoController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+7: use App\Models\PlanOrder;
+8: use App\Models\PaymentSetting;
+23: private function getMercadoPagoCredentials()
+41: public function createPreference(Request $request)
+174: public function success(Request $request, $plan_id = null, $coupon_id = null, $flag = null)
+262: public function failure(Request $request)
+277: public function pending(Request $request)
+293: public function webhook(Request $request)
+312: public function processPayment(Request $request)
+
+### app/Http/Controllers/MidtransPaymentController.php
+5: use App\Models\Plan;
+10: public function processPayment(Request $request)
+45: public function createPayment(Request $request)
+108: public function callback(Request $request)
+143: private function createSnapToken($paymentData, $settings)
+
+### app/Http/Controllers/MolliePaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\PlanOrder;
+7: use App\Models\PaymentSetting;
+14: private function getMollieCredentials()
+24: public function processPayment(Request $request)
+95: public function createPayment(Request $request)
+159: public function checkPaymentStatus(Request $request)
+184: public function success(Request $request)
+232: public function callback(Request $request)
+
+### app/Http/Controllers/NepalstePaymentController.php
+5: use App\Models\Plan;
+10: public function processPayment(Request $request)
+45: public function createPayment(Request $request)
+97: public function success(Request $request)
+134: public function callback(Request $request)
+174: private function getAccessToken($settings)
+216: private function initiateNepalstePayment($url, $data, $token)
+
+### app/Http/Controllers/NewsletterSubscriptionController.php
+5: use App\Models\NewsletterSubscription;
+6: use App\Services\EmailTemplateService;
+12: public function subscribe(Request $request)
+26: public function index(Request $request)
+46: return Inertia::render('newsletter-subscribers/index', [
+52: public function send(Request $request)
+90: public function destroy(NewsletterSubscription $newsletterSubscription)
+97: public function unsubscribe($email)
+
+### app/Http/Controllers/NotificationController.php
+5: use App\Models\Notification;
+13: public function index(Request $request)
+68: return Inertia::render('notifications/index', [
+84: public function create()
+86: return Inertia::render('notifications/create');
+89: public function store(Request $request)
+117: public function show(Notification $notification)
+123: return Inertia::render('notifications/view', [
+128: public function edit(Notification $notification)
+134: return Inertia::render('notifications/edit', [
+139: public function update(Request $request, Notification $notification)
+170: public function destroy(Notification $notification)
+184: public function toggleStatus(Notification $notification)
+
+### app/Http/Controllers/NotificationTemplateController.php
+5: use App\Models\NotificationTemplate;
+6: use App\Models\NotificationTemplateLang;
+12: public function index(Request $request)
+48: return Inertia::render('notification-templates/index', [
+58: public function show(NotificationTemplate $notificationTemplate)
+71: return Inertia::render('notification-templates/show', [
+78: private function getVariablesByNameAndType($name, $type)
+173: public function updateContent(NotificationTemplate $notificationTemplate, Request $request)
+
+### app/Http/Controllers/OzowPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+11: public function processPayment(Request $request)
+46: public function createPayment(Request $request)
+126: public function success(Request $request)
+131: public function callback(Request $request)
+
+### app/Http/Controllers/PaiementPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+11: public function processPayment(Request $request)
+46: public function createPayment(Request $request)
+156: public function success(Request $request)
+161: public function callback(Request $request)
+
+### app/Http/Controllers/PayHerePaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+15: private function generatePayHereHash($data, $secret)
+24: private function getPayHereConfig()
+39: public function createPayment(Request $request)
+93: public function success(Request $request)
+133: public function callback(Request $request)
+
+### app/Http/Controllers/PayPalPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+7: use App\Models\Setting;
+8: use App\Models\PlanOrder;
+9: use App\Models\PaymentSetting;
+15: public function processPayment(Request $request)
+
+### app/Http/Controllers/PayTRPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\PaymentSetting;
+13: private function getPayTRCredentials()
+25: public function createPaymentToken(Request $request)
+118: public function success(Request $request)
+123: public function failure(Request $request)
+128: public function callback(Request $request)
+
+### app/Http/Controllers/PayTabsPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+7: use App\Models\PlanOrder;
+14: public function processPayment(Request $request)
+100: public function callback(Request $request)
+144: public function success(Request $request)
+
+### app/Http/Controllers/PayfastPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\PlanOrder;
+11: public function processPayment(Request $request)
+87: public function generateSignature($data, $passPhrase = null)
+103: public function callback(Request $request)
+167: private function verifyPayfastSignature($pfData, $passphrase = '')
+177: private function verifyAmount($pfData, $planOrder)
+186: public function success(Request $request)
+
+### app/Http/Controllers/PaymentWallPaymentController.php
+5: use App\Models\Plan;
+10: public function processPayment(Request $request)
+71: public function createPayment(Request $request)
+111: public function success(Request $request)
+116: public function callback(Request $request)
+169: private function generateSignatureV2($params, $secretKey)
+182: private function getSignatureString($params, $secretKey)
+195: private function validatePingback($params, $secretKey)
+210: private function processCharge($chargeData, $privateKey)
+
+### app/Http/Controllers/PaystackPaymentController.php
+5: use App\Models\Plan;
+10: public function processPayment(Request $request)
+
+### app/Http/Controllers/PermissionController.php
+5: use App\Models\Permission;
+19: public function index()
+22: return Inertia::render('permissions/index', [
+30: public function create()
+38: public function store(PermissionRequest $request)
+57: public function show(string $id)
+65: public function edit(string $id)
+73: public function update(PermissionRequest $request, Permission $permission)
+90: public function destroy(Permission $permission)
+
+### app/Http/Controllers/PlanController.php
+5: use App\Models\Plan;
+11: public function index(Request $request)
+76: return Inertia::render('plans/index', [
+87: public function toggleStatus(Plan $plan)
+98: public function create()
+102: return Inertia::render('plans/create', [
+110: public function store(Request $request)
+154: public function edit(Plan $plan)
+160: return Inertia::render('plans/edit', [
+169: public function update(Request $request, Plan $plan)
+221: public function destroy(Plan $plan)
+238: private function companyPlansView(Request $request)
+316: return Inertia::render('plans/index', [
+325: public function requestPlan(Request $request)
+355: public function cancelRequest(Request $request)
+368: public function startTrial(Request $request)
+392: public function subscribe(Request $request)
+
+### app/Http/Controllers/PlanOrderController.php
+5: use App\Models\PlanOrder;
+24: public function index(Request $request)
+35: private function adminIndex(Request $request)
+172: return Inertia::render('plans/plan-orders', [
+188: private function companyIndex(Request $request)
+311: return Inertia::render('plans/plan-orders', [
+327: public function approve(PlanOrder $planOrder)
+340: public function reject(Request $request, PlanOrder $planOrder)
+
+### app/Http/Controllers/PlanRequestController.php
+5: use App\Models\PlanRequest;
+12: public function index(Request $request)
+23: private function adminIndex(Request $request)
+129: return Inertia::render('plans/plan-request', [
+143: private function companyIndex(Request $request)
+232: return Inertia::render('plans/plan-request', [
+246: public function approve(PlanRequest $planRequest)
+291: public function reject(PlanRequest $planRequest)
+301: public function destroy(PlanRequest $planRequest)
+
+### app/Http/Controllers/PosCartController.php
+5: use App\Models\PosCart;
+6: use App\Models\PosCartItem;
+7: use App\Models\PosSession;
+8: use App\Models\Product;
+9: use App\Models\Customer;
+19: public function getOrCreate(Request $request)
+59: public function upsertItem(Request $request, PosCart $cart)
+92: public function removeItem(PosCart $cart, PosCartItem $item)
+108: public function update(Request $request, PosCart $cart)
+148: public function clearItems(PosCart $cart)
+168: public function hold(Request $request, PosCart $cart)
+214: public function getHeldCarts(Request $request)
+233: public function resume(PosCart $cart)
+273: public function cancelHold(PosCart $cart)
+295: private function authorizeCart(PosCart $cart, array $allowedStatuses = ['active']): void
+
+### app/Http/Controllers/PosController.php
+5: use App\Models\Product;
+6: use App\Models\Customer;
+7: use App\Models\CashRegister;
+8: use App\Models\Branch;
+9: use App\Models\Category;
+10: use App\Models\Brand;
+11: use App\Models\PosSession;
+12: use App\Models\PosCart;
+13: use App\Models\SaleItem;
+14: use App\Models\Sale;
+15: use App\Models\SaleReturn;
+16: use App\Models\Purchase;
+17: use App\Models\PurchaseItem;
+18: use App\Models\PurchaseReturn;
+19: use App\Models\Expense;
+20: use App\Models\LoyaltyRule;
+27: public function index(Request $request)
+135: return Inertia::render('pos/index', [
+159: public function getProducts(Request $request)
+196: public function getCustomers(Request $request)
+215: public function getFilters()
+232: public function getTodaySummary(Request $request)
+
+### app/Http/Controllers/PosSessionController.php
+5: use App\Models\PosSession;
+6: use App\Models\CashRegister;
+7: use App\Models\PosCart;
+8: use App\Models\Product;
+15: public function store(Request $request)
+68: public function close(Request $request, PosSession $session)
+100: public function index(Request $request)
+127: public function show(PosSession $session)
+140: public function destroy(Request $request, PosSession $session)
+
+### app/Http/Controllers/ProductController.php
+5: use App\Models\Product;
+6: use App\Models\Category;
+7: use App\Models\Brand;
+8: use App\Models\Unit;
+9: use App\Models\Tax;
+18: public function index(Request $request)
+108: return Inertia::render('products/index', [
+127: public function create()
+134: return Inertia::render('products/create', compact('categories', 'brands', 'units', 'taxes'));
+137: public function show($productId)
+228: return Inertia::render('products/show', [
+235: public function store(Request $request)
+289: public function edit($productId)
+297: return Inertia::render('products/edit', compact('product', 'categories', 'brands', 'units', 'taxes'));
+300: public function update(Request $request, $productId)
+364: public function destroy($productId)
+383: public function toggleStatus($productId)
+406: private function convertToRelativePath(string $url): string
+424: public function fileExport()
+430: public function import(Request $request)
+463: private function importFromCsv($file)
+504: private function checkDuplicateProduct($data)
+527: public function export(Request $request)
+
+### app/Http/Controllers/PublicFormController.php
+
+### app/Http/Controllers/PublicQuotationController.php
+5: use App\Models\Quotation;
+12: public function show(Request $request, $id)
+32: return Inertia::render('PublicQuotation/Show', [
+45: public function approve(Request $request, $id)
+58: public function reject(Request $request, $id)
+
+### app/Http/Controllers/PurchaseController.php
+5: use App\Models\Purchase;
+6: use App\Models\PurchaseItem;
+7: use App\Models\Vendor;
+8: use App\Models\Product;
+9: use App\Services\NotificationService;
+13: use App\Events\PurchaseCreated;
+17: public function index(Request $request)
+117: return Inertia::render('purchases/index', [
+135: public function show(Purchase $purchase)
+160: return Inertia::render('purchases/show', [
+166: public function create()
+171: return Inertia::render('purchases/create', [
+177: public function edit(Purchase $purchase)
+188: return Inertia::render('purchases/edit', [
+195: public function store(Request $request)
+271: public function update(Request $request, $purchaseId)
+345: public function destroy($purchaseId)
+370: public function toggleStatus(Purchase $purchase)
+386: public function fileExport()
+397: public function export(Request $request)
+
+### app/Http/Controllers/PurchaseReturnController.php
+5: use App\Models\PurchaseReturn;
+6: use App\Models\Purchase;
+7: use App\Models\PurchaseItem;
+8: use App\Models\Vendor;
+9: use App\Models\Branch;
+13: use App\Events\PurchaseReturnCreated;
+17: public function index(Request $request)
+134: return Inertia::render('purchase-returns/index', [
+156: public function store(Request $request)
+247: public function create()
+265: return Inertia::render('purchase-returns/create', [
+271: public function show(PurchaseReturn $purchaseReturn)
+295: return Inertia::render('purchase-returns/show', [
+301: public function edit(PurchaseReturn $purchaseReturn)
+326: return Inertia::render('purchase-returns/edit', [
+333: public function update(Request $request, PurchaseReturn $purchaseReturn)
+436: public function destroy(PurchaseReturn $purchaseReturn)
+447: public function approve(PurchaseReturn $purchaseReturn)
+475: public function reject(PurchaseReturn $purchaseReturn)
+
+### app/Http/Controllers/QuotationController.php
+5: use App\Models\Quotation;
+6: use App\Models\QuotationItem;
+7: use App\Models\Customer;
+8: use App\Models\Branch;
+9: use App\Models\Product;
+10: use App\Models\Sale;
+11: use App\Models\SaleItem;
+12: use App\Models\CashRegister;
+17: use App\Events\QuotationCreated;
+18: use App\Events\SendQuotation;
+22: public function index(Request $request)
+125: return Inertia::render('quotations/index', [
+144: public function create()
+158: return Inertia::render('quotations/create', [
+165: public function store(Request $request)
+263: public function show(Quotation $quotation)
+283: return Inertia::render('quotations/view', [
+292: public function edit(Quotation $quotation)
+313: return Inertia::render('quotations/edit', [
+321: public function update(Request $request, Quotation $quotation)
+403: public function destroy(Quotation $quotation)
+421: public function approve(Quotation $quotation)
+435: public function reject(Quotation $quotation)
+449: public function send(Quotation $quotation)
+478: public function convertToSale(Request $request, Quotation $quotation)
+546: public function share(Quotation $quotation)
+560: public function sendEmail(Quotation $quotation)
+583: public function fileExport(Request $request)
+
+### app/Http/Controllers/RazorpayController.php
+5: use App\Models\Plan;
+6: use App\Models\PlanOrder;
+7: use App\Models\PaymentSetting;
+19: private function getRazorpayCredentials()
+36: public function createOrder(Request $request)
+82: public function verifyPayment(Request $request)
+
+### app/Http/Controllers/ReferralController.php
+5: use App\Models\Referral;
+6: use App\Models\PayoutRequest;
+7: use App\Models\ReferralSetting;
+8: use App\Models\User;
+16: public function index()
+28: private function superAdminView($settings)
+113: return Inertia::render('referral/index', [
+128: private function companyView($user, $settings)
+191: return Inertia::render('referral/index', [
+208: public function updateSettings(Request $request)
+223: public function createPayoutRequest(Request $request)
+255: public function approvePayoutRequest(PayoutRequest $payoutRequest)
+261: public function rejectPayoutRequest(PayoutRequest $payoutRequest, Request $request)
+270: public function getReferredUsers()
+298: return Inertia::render('referral/referred-users', [
+307: public static function createReferralRecord(User $user)
+
+### app/Http/Controllers/ReportController.php
+5: use App\Models\Sale;
+6: use App\Models\Product;
+7: use App\Models\Customer;
+8: use App\Models\Purchase;
+9: use App\Models\Expense;
+10: use App\Models\Tax;
+11: use App\Models\SaleItem;
+12: use App\Models\PurchaseItem;
+13: use App\Models\Category;
+14: use App\Models\Brand;
+15: use App\Models\ExpenseCategory;
+16: use App\Models\Branch;
+17: use App\Models\CashRegister;
+35: public function salesReport(Request $request)
+124: return Inertia::render('reports/sales', [
+240: return Inertia::render('reports/sales', [
+262: public function financialReport(Request $request)
+341: return Inertia::render('reports/financial', [
+421: return Inertia::render('reports/financial', [
+447: public function inventoryReport(Request $request)
+493: return Inertia::render('reports/inventory', [
+564: return Inertia::render('reports/inventory', [
+583: public function customerAnalytics(Request $request)
+616: return Inertia::render('reports/customer-analytics', [
+685: return Inertia::render('reports/customer-analytics', [
+701: public function taxReport(Request $request)
+734: return Inertia::render('reports/tax', [
+786: return Inertia::render('reports/tax', [
+804: public function purchaseReport(Request $request)
+849: return Inertia::render('reports/purchase', [
+918: return Inertia::render('reports/purchase', [
+937: public function expenseReport(Request $request)
+977: return Inertia::render('reports/expense', [
+1066: return Inertia::render('reports/expense', [
+1094: public function vendorReport(Request $request)
+1130: return Inertia::render('reports/vendor', [
+1212: return Inertia::render('reports/vendor', [
+1231: public function exportSalesReport(Request $request)
+1244: public function exportInventoryReport(Request $request)
+1255: public function exportPurchaseReport(Request $request)
+1267: public function exportExpenseReport(Request $request)
+1280: public function exportFinancialReport(Request $request)
+1374: public function exportCustomerAnalytics(Request $request)
+1384: public function exportTaxReport(Request $request)
+1416: public function exportVendorReport(Request $request)
+
+### app/Http/Controllers/RoleController.php
+6: use App\Models\Permission;
+7: use App\Models\Role;
+14: public function index(\Illuminate\Http\Request $request)
+54: return Inertia::render('roles/index', [
+66: private function getFilteredPermissions()
+109: private function validatePermissions(array $permissionNames)
+146: public function show(Role $role)
+152: return Inertia::render('roles/show', [
+161: public function create()
+165: return Inertia::render('roles/create', [
+170: public function edit(Role $role)
+176: return Inertia::render('roles/edit', [
+185: public function store(RoleRequest $request)
+213: public function update(RoleRequest $request, Role $role)
+253: public function destroy(Role $role)
+
+### app/Http/Controllers/SSPayPaymentController.php
+5: use App\Models\Plan;
+10: public function processPayment(Request $request)
+45: public function createPayment(Request $request)
+95: public function success(Request $request)
+100: public function callback(Request $request)
+
+### app/Http/Controllers/SaleController.php
+5: use App\Models\Sale;
+6: use App\Models\SaleItem;
+7: use App\Models\Product;
+8: use App\Models\Customer;
+9: use App\Models\CashRegister;
+10: use App\Models\PosSession;
+11: use App\Models\PosCart;
+12: use App\Models\Setting;
+13: use App\Models\LoyaltyRule;
+14: use App\Models\LoyaltyPointTransaction;
+15: use App\Services\NotificationService;
+23: public function store(Request $request)
+300: public function index(Request $request)
+407: return \Inertia\Inertia::render('sales/index', [
+429: public function show(Sale $sale)
+447: public function fileExport(Request $request)
+
+### app/Http/Controllers/SaleReturnController.php
+5: use App\Models\SaleReturn;
+6: use App\Models\SaleReturnItem;
+7: use App\Models\Sale;
+8: use App\Models\SaleItem;
+9: use App\Models\Product;
+10: use App\Models\Customer;
+11: use App\Models\Branch;
+12: use App\Models\LoyaltyPointTransaction;
+13: use App\Services\NotificationService;
+18: use App\Events\SaleReturnCreated;
+23: public function index(Request $request)
+175: return Inertia::render('sale-returns/index', [
+194: public function create()
+258: return Inertia::render('sale-returns/create', [
+265: public function store(Request $request)
+381: public function show(SaleReturn $saleReturn)
+447: return Inertia::render('sale-returns/show', [
+453: public function edit(SaleReturn $saleReturn)
+548: return Inertia::render('sale-returns/edit', [
+556: public function update(Request $request, SaleReturn $saleReturn)
+705: public function destroy(SaleReturn $saleReturn)
+721: public function approve(SaleReturn $saleReturn)
+760: public function reject(SaleReturn $saleReturn)
+775: public function fileExport(Request $request)
+842: protected function deductLoyaltyPointsOnReturnApproval(SaleReturn $saleReturn)
+
+### app/Http/Controllers/Settings/CompanySettingController.php
+16: public function update(Request $request)
+
+### app/Http/Controllers/Settings/CurrencySettingController.php
+6: use App\Models\Currency;
+15: public function update(Request $request)
+
+### app/Http/Controllers/Settings/EmailSettingController.php
+7: use App\Models\Setting;
+20: public function getEmailSettings()
+47: public function updateEmailSettings(Request $request)
+85: public function sendTestEmail(Request $request)
+
+### app/Http/Controllers/Settings/GoogleCalendarSettingController.php
+6: use App\Models\Setting;
+12: public function update(Request $request)
+66: public function syncGoogleCalendar(Request $request)
+
+### app/Http/Controllers/Settings/LoyaltySettingController.php
+16: public function update(Request $request)
+
+### app/Http/Controllers/Settings/PasswordController.php
+19: public function edit(Request $request): Response
+21: return Inertia::render('settings/password', [
+30: public function update(Request $request): RedirectResponse
+
+### app/Http/Controllers/Settings/PaymentSettingController.php
+6: use App\Models\PaymentSetting;
+12: public function index()
+16: return Inertia::render('settings/index', [
+21: public function getPaymentMethods()
+41: public function store(Request $request)
+135: private function preparePaymentSettings(Request $request, array $validatedData): array
+249: private function validateEnabledPaymentMethods(Request $request, array $validatedData): void
+508: private function savePaymentSettings(array $settings): void
+515: public function getEnabledMethods()
+528: private function filterSensitiveData(array $settings): array
+
+### app/Http/Controllers/Settings/ProfileController.php
+18: public function edit(Request $request): Response
+20: return Inertia::render('settings/profile', [
+29: public function update(ProfileUpdateRequest $request): RedirectResponse
+75: public function destroy(Request $request): RedirectResponse
+
+### app/Http/Controllers/Settings/QuotationInvoiceSettingController.php
+6: use App\Models\Setting;
+15: public function store(Request $request)
+
+### app/Http/Controllers/Settings/SettingsController.php
+6: use App\Models\Setting;
+7: use App\Models\NotificationTemplate;
+10: use App\Models\Currency;
+11: use App\Models\PaymentSetting;
+12: use App\Models\EmailTemplate;
+13: use App\Models\UserEmailTemplate;
+23: public function index()
+87: return Inertia::render('settings/index', $data);
+95: public function getSettings()
+106: public function updateEmailNotifications(\Illuminate\Http\Request $request)
+
+### app/Http/Controllers/Settings/SlackSettingController.php
+6: use App\Models\Setting;
+7: use App\Models\NotificationTemplate;
+8: use App\Models\UserNotificationTemplate;
+9: use App\Services\SlackService;
+17: public function __construct(SlackService $slackService)
+22: public function getConfig()
+36: public function getNotifications()
+54: public function getAvailableNotifications()
+69: public function update(Request $request)
+107: public function testWebhook(Request $request)
+
+### app/Http/Controllers/Settings/SystemSettingsController.php
+6: use App\Models\Setting;
+10: use App\Services\StorageConfigService;
+26: public function update(Request $request)
+58: public function updateBrand(Request $request)
+97: public function updateRecaptcha(Request $request)
+123: public function updateChatgpt(Request $request)
+147: public function updateStorage(Request $request)
+212: public function updateCookie(Request $request)
+242: public function updateSeo(Request $request)
+288: public function updateEmailNotifications(Request $request)
+338: public function clearCache()
+
+### app/Http/Controllers/Settings/TwilioSettingController.php
+6: use App\Models\Setting;
+7: use App\Models\NotificationTemplate;
+8: use App\Models\UserNotificationTemplate;
+9: use App\Services\TwilioService;
+15: public function getAvailableNotifications()
+30: public function getNotifications()
+47: public function update(Request $request)
+103: public function test(Request $request)
+
+### app/Http/Controllers/Settings/ZoomSettingsController.php
+6: use App\Models\Setting;
+11: public function update(Request $request)
+
+### app/Http/Controllers/SkrillPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+7: use App\Models\Setting;
+8: use App\Models\PlanOrder;
+9: use App\Models\PaymentSetting;
+15: public function processPayment(Request $request)
+65: public function callback(Request $request)
+
+### app/Http/Controllers/SmsNotificationTemplateController.php
+5: use App\Models\SmsNotificationTemplate;
+10: public function index()
+16: public function update(Request $request, $id)
+28: public function toggle(Request $request, $templateName)
+
+### app/Http/Controllers/StripePaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+7: use App\Models\Setting;
+8: use App\Models\PlanOrder;
+9: use App\Models\PaymentSetting;
+17: public function processPayment(Request $request)
+
+### app/Http/Controllers/TapPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\User;
+11: public function createPayment(Request $request)
+81: public function success(Request $request)
+117: public function callback(Request $request)
+
+### app/Http/Controllers/TaxController.php
+5: use App\Models\Tax;
+11: public function index(Request $request)
+49: return Inertia::render('taxes/index', [
+61: public function store(Request $request)
+82: public function update(Request $request, $taxId)
+108: public function destroy($taxId)
+126: public function toggleStatus($taxId)
+
+### app/Http/Controllers/ToyyibPayPaymentController.php
+5: use App\Models\Plan;
+17: public function __construct()
+24: public function processPayment(Request $request)
+141: public function callback(Request $request)
+169: public function success(Request $request)
+
+### app/Http/Controllers/TranslationController.php
+10: use App\Models\Setting;
+11: use App\Models\User;
+16: public function getTranslations($locale)
+57: public function refreshLanguage($locale)
+98: public function getInitialLocale()
+
+### app/Http/Controllers/UnitController.php
+5: use App\Models\Unit;
+11: public function index(Request $request)
+50: return Inertia::render('units/index', [
+62: public function store(Request $request)
+82: public function update(Request $request, $unitId)
+107: public function destroy($unitId)
+125: public function toggleStatus($unitId)
+
+### app/Http/Controllers/UserController.php
+4: use App\Models\LoginHistory;
+5: use App\Models\Role;
+6: use App\Models\User;
+17: public function index(Request $request)
+157: return Inertia::render('users/index', [
+178: public function store(UserRequest $request)
+264: public function update(UserRequest $request, User $user)
+293: public function destroy(User $user)
+305: public function resetPassword(Request $request, User $user)
+320: public function toggleStatus(User $user)
+331: public function allUserLogs(Request $request)
+408: return Inertia::render('users/all-logs', [
+421: public function destroyLoginHistory(LoginHistory $loginHistory)
+
+### app/Http/Controllers/VendorController.php
+5: use App\Models\Vendor;
+15: public function index(Request $request)
+122: return Inertia::render('vendors/index', [
+139: public function create()
+162: return Inertia::render('vendors/create', [
+167: public function edit($vendorId)
+177: return Inertia::render('vendors/edit', [
+182: public function store(Request $request)
+253: public function update(Request $request, $vendorId)
+302: public function destroy($vendorId)
+320: public function toggleStatus($vendorId)
+340: public function parseFile(Request $request)
+435: public function importData(Request $request)
+489: public function downloadTemplate()
+498: public function export(Request $request)
+
+### app/Http/Controllers/WebhookController.php
+5: use App\Models\Webhook;
+11: public function index(Request $request)
+31: return Inertia::render('settings/webhooks/index', [
+44: public function store(Request $request)
+66: public function update(Request $request, Webhook $webhook)
+90: public function destroy(Webhook $webhook)
+
+### app/Http/Controllers/XenditPaymentController.php
+5: use App\Models\Plan;
+6: use App\Models\PlanOrder;
+11: public function createPayment(Request $request)
+69: public function success(Request $request)
+106: public function processPayment(Request $request)
+175: public function callback(Request $request)
+
+### app/Http/Controllers/YooKassaPaymentController.php
+5: use App\Models\Plan;
+11: public function createPayment(Request $request)
+70: public function success(Request $request)
+120: public function callback(Request $request)
+
+### app/Http/Controllers/refer-this-Controller.php
+5: use App\Models\Branch;
+13: public function index(Request $request)
+47: return Inertia::render('hr/branches/index', [
+58: public function store(Request $request)
+80: public function update(Request $request, $branchId)
+121: public function destroy($branchId)
+147: public function toggleStatus($branchId)
+
+### app/Listeners/SeedNotificationTemplatesForNewCompany.php
+5: use App\Events\UserCreated;
+10: public function handle(UserCreated $event): void
+
+### app/Listeners/SendBranchCreatedEmail.php
+5: use App\Events\BranchCreated;
+6: use App\Services\EmailTemplateService;
+13: public function __construct(
+18: public function handle(BranchCreated $event): void
+
+### app/Listeners/SendCustomerCreatedEmail.php
+5: use App\Events\CustomerCreated;
+6: use App\Services\EmailTemplateService;
+13: public function __construct(
+18: public function handle(CustomerCreated $event): void
+
+### app/Listeners/SendCustomerCreatedNotifications.php
+5: use App\Events\CustomerCreate;
+6: use App\Services\NotificationTemplateService;
+14: public function handle(CustomerCreate $event): void
+
+### app/Listeners/SendExpenseCreatedEmail.php
+5: use App\Events\ExpenseCreated;
+6: use App\Services\EmailTemplateService;
+11: public function __construct(
+16: public function handle(ExpenseCreated $event): void
+
+### app/Listeners/SendPurchaseCreatedEmail.php
+5: use App\Events\PurchaseCreated;
+6: use App\Services\EmailTemplateService;
+13: public function __construct(
+18: public function handle(PurchaseCreated $event): void
+
+### app/Listeners/SendPurchaseReturnCreatedEmail.php
+5: use App\Events\PurchaseReturnCreated;
+6: use App\Services\EmailTemplateService;
+13: public function __construct(
+18: public function handle(PurchaseReturnCreated $event): void
+
+### app/Listeners/SendQuotationCreatedEmail.php
+5: use App\Events\QuotationCreated;
+6: use App\Services\EmailTemplateService;
+13: public function __construct(
+18: public function handle(QuotationCreated $event): void
+
+### app/Listeners/SendQuotationEmail.php
+5: use App\Events\SendQuotation;
+6: use App\Services\EmailTemplateService;
+13: public function __construct(
+17: public function handle(SendQuotation $event): void
+
+### app/Listeners/SendSaleReturnCreatedEmail.php
+5: use App\Events\SaleReturnCreated;
+6: use App\Services\EmailTemplateService;
+13: public function __construct(
+18: public function handle(SaleReturnCreated $event): void
+
+### app/Listeners/SendUserCreatedEmail.php
+5: use App\Events\UserCreated;
+6: use App\Services\EmailTemplateService;
+14: public function __construct(
+19: public function handle(UserCreated $event): void
+
+### app/Listeners/SendVendorCreatedEmail.php
+5: use App\Events\VendorCreated;
+6: use App\Services\EmailTemplateService;
+13: public function __construct(
+18: public function handle(VendorCreated $event): void
+
+### app/Listeners/SlackCustomerCreateListener.php
+5: use App\Events\CustomerCreated;
+6: use App\Models\User;
+7: use App\Services\SlackService;
+12: public function __construct(
+18: public function handle(CustomerCreated $event): void
+
+### app/Listeners/SlackExpenseCreateListener.php
+5: use App\Events\ExpenseCreated;
+6: use App\Models\User;
+7: use App\Services\SlackService;
+12: public function __construct(
+18: public function handle(ExpenseCreated $event): void
+
+### app/Listeners/SlackPurchaseCreateListener.php
+5: use App\Events\PurchaseCreated;
+6: use App\Models\User;
+7: use App\Services\SlackService;
+12: public function __construct(
+18: public function handle(PurchaseCreated $event): void
+
+### app/Listeners/SlackQuotationCreateListener.php
+5: use App\Events\QuotationCreated;
+6: use App\Models\User;
+7: use App\Services\SlackService;
+12: public function __construct(
+18: public function handle(QuotationCreated $event): void
+
+### app/Listeners/SlackSaleCreateListener.php
+5: use App\Events\SaleCreate;
+6: use App\Models\User;
+7: use App\Services\SlackService;
+12: public function __construct(
+18: public function handle(SaleCreate $event): void
+
+### app/Listeners/SlackSendQuotationListener.php
+5: use App\Events\QuotationCreated;
+6: use App\Events\SendQuotation;
+7: use App\Models\User;
+8: use App\Services\SlackService;
+12: public function __construct(
+18: public function handle(SendQuotation $event): void
+
+### app/Listeners/SlackVendorCreateListener.php
+5: use App\Events\VendorCreated;
+6: use App\Models\User;
+7: use App\Services\SlackService;
+12: public function __construct(
+18: public function handle(VendorCreated $event): void
+
+### app/Listeners/TwilioCustomerCreateListener.php
+5: use App\Events\CustomerCreated;
+6: use App\Models\User;
+7: use App\Services\TwilioService;
+12: public function __construct(
+18: public function handle(CustomerCreated $event): void
+
+### app/Listeners/TwilioPurchaseCreateListener.php
+5: use App\Events\PurchaseCreated;
+6: use App\Models\User;
+7: use App\Services\TwilioService;
+12: public function __construct(
+18: public function handle(PurchaseCreated $event): void
+
+### app/Listeners/TwilioQuotationCreateListener.php
+5: use App\Events\QuotationCreated;
+6: use App\Models\User;
+7: use App\Services\TwilioService;
+12: public function __construct(
+18: public function handle(QuotationCreated $event): void
+
+### app/Listeners/TwilioSaleCreateListener.php
+5: use App\Events\SaleCreate;
+6: use App\Models\User;
+7: use App\Services\TwilioService;
+12: public function __construct(
+18: public function handle(SaleCreate $event): void
+
+### app/Listeners/TwilioSendQuotationListener.php
+5: use App\Events\QuotationCreated;
+6: use App\Events\SendQuotation;
+7: use App\Models\User;
+8: use App\Services\TwilioService;
+13: public function __construct(
+19: public function handle(SendQuotation $event): void
+
+### app/Listeners/TwilioVendorCreateListener.php
+5: use App\Events\VendorCreated;
+6: use App\Models\User;
+7: use App\Services\TwilioService;
+12: public function __construct(
+18: public function handle(VendorCreated $event): void
+
+### app/Models/Asset.php
+30: public function creator(): BelongsTo
+35: public function category(): BelongsTo
+40: public function branch(): BelongsTo
+45: public function scopeForCompany($query, $userId = null)
+50: public function scopeForBranch($query, $branchId)
+
+### app/Models/AssetCategory.php
+20: public function creator(): BelongsTo
+25: public function assets(): HasMany
+30: public function scopeForCompany($query, $userId = null)
+35: protected static function boot()
+50: private static function generateUniqueSlug($name, $userId, $excludeId = null)
+
+### app/Models/BaseAuthenticatable.php
+18: public function scopeWithPermissionCheck($query)
+
+### app/Models/BaseModel.php
+18: public function scopeWithPermissionCheck($query)
+
+### app/Models/BaseSpatiePermission.php
+18: public function scopeWithPermissionCheck($query)
+
+### app/Models/BaseSpatieRole.php
+18: public function scopeWithPermissionCheck($query)
+
+### app/Models/Branch.php
+16: public function creator(): BelongsTo
+21: public function manager(): BelongsTo
+26: public function cashRegisters(): HasMany
+31: public function scopeForUser($query, $userId)
+
+### app/Models/BranchSalesTarget.php
+16: public function scopeForUser($query, $userId)
+25: public function branch(): BelongsTo
+30: public function creator(): BelongsTo
+35: public function getActualSalesAttribute(): float
+44: public function getProgressPercentageAttribute(): float
+51: public function getProgressColorAttribute(): string
+
+### app/Models/Brand.php
+15: public function creator(): BelongsTo
+20: public function scopeForUser($query, $userId)
+25: protected static function boot()
+40: protected static function generateUniqueSlug($name, $createdBy, $ignoreId = null)
+
+### app/Models/CalendarEvent.php
+32: public function user(): BelongsTo
+37: public function creator(): BelongsTo
+
+### app/Models/CashRegister.php
+22: protected static function boot()
+33: public function creator(): BelongsTo
+38: public function branch(): BelongsTo
+43: public function scopeForUser($query, $userId)
+48: public function scopeForBranch($query, $branchId)
+
+### app/Models/Category.php
+18: public function creator(): BelongsTo
+23: public function products(): HasMany
+28: public function scopeForUser($query, $userId)
+33: protected static function boot()
+48: protected static function generateUniqueSlug($name, $createdBy, $ignoreId = null)
+
+### app/Models/Contact.php
+
+### app/Models/Coupon.php
+35: public function creator(): BelongsTo
+40: public function planOrders()
+45: public function approvedOrders()
+50: public function getUsedCountAttribute()
+
+### app/Models/Currency.php
+
+### app/Models/Customer.php
+27: public function creator(): BelongsTo
+32: public function sales(): HasMany
+37: public function loyaltyTransactions(): HasMany
+42: public function scopeForUser($query, $userId)
+47: public function getFullBillingAddressAttribute(): string
+60: public function getFullShippingAddressAttribute(): string
+
+### app/Models/EmailNotificationSetting.php
+25: public function user()
+
+### app/Models/EmailTemplate.php
+16: public function emailTemplateLangs(): HasMany
+21: public function userEmailTemplates(): HasMany
+
+### app/Models/EmailTemplateLang.php
+17: public function emailTemplate(): BelongsTo
+
+### app/Models/Expense.php
+20: public function creator(): BelongsTo
+25: public function branch(): BelongsTo
+30: public function expenseCategory(): BelongsTo
+35: public function scopeForUser($query, $userId)
+40: public function scopeForBranch($query, $branchId)
+
+### app/Models/ExpenseCategory.php
+16: public function creator(): BelongsTo
+21: public function expenses(): HasMany
+26: public function scopeForUser($query, $userId)
+31: protected static function boot()
+46: protected static function generateUniqueSlug($name, $createdBy, $ignoreId = null)
+
+### app/Models/LandingPageCustomPage.php
+25: public function scopeOrdered($query)
+30: public function scopeActive($query)
+35: protected static function boot()
+
+### app/Models/LandingPageSetting.php
+28: public static function getSettings()
+
+### app/Models/LoginHistory.php
+24: public function user(): BelongsTo
+29: public function creator(): BelongsTo
+
+### app/Models/LoyaltyPointTransaction.php
+26: public function creator(): BelongsTo
+31: public function customer(): BelongsTo
+36: public function sale(): BelongsTo
+41: public function loyaltyRule(): BelongsTo
+46: public function scopeForCompany($query, $userId = null)
+
+### app/Models/LoyaltyRule.php
+27: public function creator(): BelongsTo
+32: public function sales(): HasMany
+37: public function transactions(): HasMany
+42: public function scopeForCompany($query, $userId = null)
+47: public function scopeActive($query)
+
+### app/Models/MediaItem.php
+10: use App\Services\StorageConfigService;
+18: public function registerMediaCollections(): void
+45: public function registerMediaConversions(Media $media = null): void
+
+### app/Models/NewsletterSubscription.php
+
+### app/Models/Notification.php
+28: public function creator(): BelongsTo
+33: public function scopeActive($query)
+38: public function scopeCurrentlyActive($query)
+
+### app/Models/NotificationTemplate.php
+16: public function notificationTemplateLangs(): HasMany
+21: public static function getAvailableTypes()
+
+### app/Models/NotificationTemplateLang.php
+18: public function notificationTemplate(): BelongsTo
+
+### app/Models/PaymentSetting.php
+17: public function user(): BelongsTo
+22: public function setValueAttribute($value)
+84: public function getValueAttribute($value)
+159: public static function updateOrCreateSetting($userId, $key, $value)
+167: public static function getUserSettings($userId)
+
+### app/Models/PayoutRequest.php
+21: public function company(): BelongsTo
+
+### app/Models/Permission.php
+
+### app/Models/Plan.php
+40: public static function getDefaultPlan()
+50: public function isDefault()
+61: public function getPriceForCycle($cycle = 'monthly')
+74: public function setPriceAttribute($value)
+87: public function getYearlyPriceAttribute($value)
+98: public function getFormattedPriceForCycle($cycle = 'monthly')
+109: public function getPricingData()
+128: public function users()
+
+### app/Models/PlanOrder.php
+38: protected static function boot()
+52: public function user()
+57: public function plan()
+62: public function processedBy()
+67: public function coupon()
+72: public function approve($processedBy = null)
+92: public function reject($processedBy = null, $notes = null)
+102: public function activateSubscription()
+113: public function calculatePrices($planPrice, $coupon = null)
+
+### app/Models/PlanRequest.php
+27: public function user()
+32: public function plan()
+37: public function approver()
+42: public function rejector()
+
+### app/Models/PosCart.php
+20: public function posSession(): BelongsTo
+25: public function user(): BelongsTo
+30: public function creator(): BelongsTo
+35: public function customer(): BelongsTo
+40: public function items(): HasMany
+45: public function scopeActive($query)
+50: public function scopeHold($query)
+55: public function scopeForSession($query, int $sessionId)
+60: public function scopeForUser($query, int $userId)
+65: public function scopeForCompany($query, int $createdBy)
+
+### app/Models/PosCartItem.php
+20: public function cart(): BelongsTo
+25: public function product(): BelongsTo
+
+### app/Models/PosSession.php
+28: protected static function boot()
+42: public function user(): BelongsTo
+47: public function branch(): BelongsTo
+52: public function cashRegister(): BelongsTo
+57: public function sales(): HasMany
+63: public function scopeActive($query)
+68: public function scopeForUser($query, $userId)
+73: public function scopeForCashRegister($query, $cashRegisterId)
+78: public function close($closingBalance, $notes = null)
+
+### app/Models/Product.php
+23: public function creator(): BelongsTo
+28: public function category(): BelongsTo
+33: public function brand(): BelongsTo
+38: public function unit(): BelongsTo
+43: public function taxes(): BelongsToMany
+48: public function scopeForUser($query, $userId)
+53: public function getProfitMarginAttribute(): float
+61: public function getIsLowStockAttribute(): bool
+66: public function getImageAttribute($value): string
+74: public function purchaseItems(): HasMany
+79: public function getExpiryStatusAttribute(): ?string
+
+### app/Models/Purchase.php
+21: public function creator(): BelongsTo
+26: public function vendor(): BelongsTo
+31: public function items(): HasMany
+36: public function scopeForUser($query, $userId)
+41: // protected static function boot()
+67: public static function generatePurchaseNumber(): string
+74: protected static function boot()
+
+### app/Models/PurchaseItem.php
+21: public function purchase(): BelongsTo
+26: public function product(): BelongsTo
+
+### app/Models/PurchaseReturn.php
+35: public function purchase(): BelongsTo
+40: public function vendor(): BelongsTo
+45: public function branch(): BelongsTo
+50: public function creator(): BelongsTo
+55: public function items(): HasMany
+60: protected static function boot()
+
+### app/Models/PurchaseReturnItem.php
+31: public function purchaseReturn(): BelongsTo
+36: public function product(): BelongsTo
+41: public function purchaseItem(): BelongsTo
+
+### app/Models/Quotation.php
+41: protected static function boot()
+52: public static function generateQuotationNumber(): string
+69: public function customer(): BelongsTo
+74: public function branch(): BelongsTo
+79: public function creator(): BelongsTo
+84: public function items(): HasMany
+89: public function isExpired(): bool
+94: public function canBeConverted(): bool
+
+### app/Models/QuotationItem.php
+35: public function quotation(): BelongsTo
+40: public function product(): BelongsTo
+
+### app/Models/Referral.php
+23: public function user(): BelongsTo
+28: public function company(): BelongsTo
+33: public function plan(): BelongsTo
+
+### app/Models/ReferralSetting.php
+22: public static function current()
+
+### app/Models/Role.php
+18: public function creator()
+28: public function getIsSystemRoleAttribute()
+
+### app/Models/Sale.php
+33: protected static function boot()
+47: public function creator(): BelongsTo
+52: public function branch(): BelongsTo
+57: public function cashRegister(): BelongsTo
+62: public function customer(): BelongsTo
+67: public function loyaltyRule(): BelongsTo
+72: public function loyaltyTransactions(): HasMany
+77: public function items(): HasMany
+82: public function scopeForUser($query, $userId)
+87: public function scopeForBranch($query, $branchId)
+92: public function scopeForCashRegister($query, $cashRegisterId)
+97: public function scopeCompleted($query)
+102: public function getTotalItemsAttribute(): int
+
+### app/Models/SaleItem.php
+23: public function sale(): BelongsTo
+28: public function product(): BelongsTo
+33: public function getSubtotalAttribute(): float
+38: public function getTotalWithTaxAttribute(): float
+
+### app/Models/SaleReturn.php
+24: protected static function boot()
+35: public function sale(): BelongsTo
+40: public function customer(): BelongsTo
+45: public function branch(): BelongsTo
+50: public function creator(): BelongsTo
+55: public function items(): HasMany
+60: public function scopeForUser($query, $userId)
+65: public function scopeForBranch($query, $branchId)
+70: public function scopePending($query)
+75: public function scopeApproved($query)
+80: public function scopeRejected($query)
+85: public function getTotalItemsAttribute(): int
+
+### app/Models/SaleReturnItem.php
+22: public function saleReturn(): BelongsTo
+27: public function product(): BelongsTo
+32: public function saleItem(): BelongsTo
+37: public function getSubtotalAttribute(): float
+42: public function getTotalWithTaxAttribute(): float
+
+### app/Models/Setting.php
+21: public function user()
+26: public static function getUserSettings($userId)
+
+### app/Models/SmsNotificationTemplate.php
+
+### app/Models/Tax.php
+19: public function creator(): BelongsTo
+24: public function scopeForUser($query, $userId)
+29: public function products(): BelongsToMany
+34: public function getFormattedRateAttribute(): string
+
+### app/Models/Unit.php
+14: public function creator(): BelongsTo
+19: public function scopeForUser($query, $userId)
+
+### app/Models/User.php
+10: use App\Models\Plan;
+11: use App\Models\Referral;
+12: use App\Models\PayoutRequest;
+13: use App\Services\MailConfigService;
+72: protected function casts(): array
+90: public function creatorId()
+102: public function isSuperAdmin()
+110: public function isAdmin()
+120: public function plan()
+128: public function isOnFreePlan()
+136: public function getCurrentPlan()
+144: public function planOrders()
+152: public function hasActivePlan()
+166: public function isPlanExpired()
+174: public function isTrialExpired()
+182: public function needsPlanSubscription()
+218: public function canBeImpersonated()
+226: public function canImpersonate()
+234: public function referrals()
+242: public function referralCommissions()
+250: public function payoutRequests()
+258: public function creator()
+266: public function getReferralBalance()
+276: public function canManageBranches()
+284: public function canOperateCashRegisters()
+292: public function managedBranch()
+300: public function assignedBranch()
+308: public function branches()
+316: public function cashRegisters()
+324: public function sendEmailVerificationNotification()
+333: public function getStorageUsage()
+351: public function getStorageUsagePercentage()
+366: public function companyDefaultData($company)
+395: private function getManagerPermissions(): array
+429: protected static function boot()
+
+### app/Models/UserEmailTemplate.php
+20: public function emailTemplate(): BelongsTo
+
+### app/Models/UserNotificationTemplate.php
+21: public function notificationTemplate(): BelongsTo
+
+### app/Models/Vendor.php
+22: public function creator(): BelongsTo
+27: public function scopeForUser($query, $userId)
+32: public function getFullBillingAddressAttribute(): string
+45: public function getFullShippingAddressAttribute(): string
+62: public function purchases(): HasMany
+
+### app/Models/Webhook.php
+12: public function user(): BelongsTo
+
+### app/Observers/PlanObserver.php
+5: use App\Models\Plan;
+12: public function deleting(Plan $plan): bool
+
+### app/Observers/UserObserver.php
+5: use App\Models\User;
+6: use App\Models\Plan;
+13: public function creating(User $user): void
+29: public function created(User $user): void
+
+### app/Providers/AppServiceProvider.php
+5: use App\Models\User;
+6: use App\Models\Plan;
+17: public function register(): void
+28: public function boot(): void
+
+### app/Providers/AssetServiceProvider.php
+14: public function register(): void
+22: public function boot(): void
+
+### app/Providers/EventServiceProvider.php
+5: use App\Events\BranchCreated;
+6: use App\Events\CustomerCreated;
+7: use App\Events\ExpenseCreated;
+8: use App\Events\PurchaseCreate;
+9: use App\Events\PurchaseCreated;
+10: use App\Events\PurchaseReturnCreated;
+11: use App\Events\QuotationCreated;
+12: use App\Events\SaleCreate;
+13: use App\Events\SaleReturnCreated;
+14: use App\Events\SendQuotation;
+15: use App\Events\UserCreated;
+16: use App\Events\VendorCreate;
+17: use App\Events\VendorCreated;
+41: use App\Models\Customer;
+42: use App\Models\Vendor;
+43: use App\Models\Quotation;
+44: use App\Models\Purchase;
+45: use App\Models\Sale;
+46: use App\Services\NotificationTemplateService;
+111: public function boot(): void
+169: public function shouldDiscoverEvents(): bool
+
+### app/Services/DynamicStorageService.php
+13: public static function configureDynamicDisks(): void
+50: public static function getActiveDiskInstance()
+68: public static function testConnection(string $diskName): bool
+
+### app/Services/EmailTemplateService.php
+5: use App\Models\EmailTemplate;
+6: use App\Models\Business;
+13: public function sendTemplateEmail(string $templateName, array $variables, string $toEmail, Business $business = null, string $toName = null)
+66: private function replaceVariables(string $content, array $variables): string
+71: public function sendTemplateEmailWithLanguage(string $templateName, array $variables, string $toEmail, string $toName = null, string $language = 'en')
+137: private function configureBusinessSMTP(?Business $business = null)
+
+### app/Services/ExportImportService.php
+22: public function getSupportedTypes()
+27: public function getTypeConfig($type)
+32: public function createExportClass($type, $model = null, $columns = [], $relations = [])
+39: public function headings(): array
+46: public function createImportClass($type, $model = null, $fillable = [], $rules = [])
+55: public function __construct($model, $fillable, $rules = [])
+61: public function rules(): array
+
+### app/Services/GoogleCalendarService.php
+5: use App\Models\Setting;
+16: public function __construct()
+22: public function isEnabled($userId)
+27: public function isAuthorized($userId)
+36: private function findValidPath($jsonPath)
+55: private function setupClient($userId)
+74: private function getCalendarId($userId)
+81: private function setEventDateTime($item, $type)
+126: public function createEvent($item, $userId, $type = 'task')
+175: public function updateEvent($eventId, $item, $userId, $type = 'task')
+233: public function deleteEvent($eventId, $userId)
+249: public function createCalendarEvent($event, $userId)
+291: public function getEvents($userId, $maxResults = 100, $timeMin = null, $timeMax = null)
+
+### app/Services/MailConfigService.php
+6: use App\Models\User;
+10: public static function setDynamicConfig()
+
+### app/Services/SlackService.php
+5: use App\Models\UserNotificationTemplate;
+6: use App\Models\Setting;
+11: public static function send($templateName, $data = [], $userId = null)
+65: public function sendTemplateMessageWithLanguage($templateName, $variables, $webhookUrl, $language = 'en')
+83: private function getTemplateMessage($templateName, $variables, $language)
+117: private function replaceVariables(string $content, array $variables): string
+122: private function sendCurlRequest($webhookUrl, $payload)
+151: private static function formatMessage($templateName, $data)
+165: public function sendTestMessage($webhookUrl)
+
+### app/Services/SmsNotificationService.php
+5: use App\Models\SmsNotificationTemplate;
+9: public static function send($templateName, $data)
+28: private static function replaceVariables($message, $data)
+
+### app/Services/StorageConfigService.php
+5: use App\Models\User;
+17: public static function getActiveDisk(): string
+35: public static function getFileValidationRules(): array
+51: public static function getStorageConfig(): array
+67: public static function clearCache(): void
+78: private static function loadStorageConfigFromDB($userId = null): array
+145: private static function getDefaultConfig(): array
+
+### app/Services/TwilioService.php
+5: use App\Models\NotificationTemplate;
+6: use App\Models\User;
+15: public function sendTemplateMessageToPhone(string $templateName, array $variables, string $toPhone, string $language = 'en', int $userId = null)
+64: private function replaceVariables(string $content, array $variables): string
+69: private function isTwilioNotificationEnabled(string $templateName): bool
+76: private function sendSMS(string $toPhone, string $message): bool
+107: public function sendTestMessage(string $toPhone, int $userId = null): bool
+
+### app/Services/UserService.php
+5: use App\Models\User;
+16: public static function assignDefaultRole(User $user): bool
+38: public static function assignCompanyPermissions(User $user): bool
+
+### app/Services/WebhookService.php
+5: use App\Models\Webhook;
+10: public function triggerWebhooks(string $module, array $data, int $userId): void
+21: private function sendWebhook(Webhook $webhook, array $data): void
+
+### routes/auth.php
+13: Route::middleware(['guest', 'landing.enabled'])->group(function () {
+14: Route::get('register', [RegisteredUserController::class, 'create'])
+16: Route::post('register', [RegisteredUserController::class, 'store']);
+18: Route::get('login', [AuthenticatedSessionController::class, 'create'])
+21: Route::post('login', [AuthenticatedSessionController::class, 'store']);
+23: Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
+26: Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
+29: Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])
+32: Route::post('reset-password', [NewPasswordController::class, 'store'])
+36: Route::middleware('auth')->group(function () {
+37: Route::get('verify-email', EmailVerificationPromptController::class)
+40: Route::get('verify-email/{id}/{hash}', VerifyEmailController::class)
+44: Route::post('email/verification-notification', [EmailVerificationNotificationController::class, 'store'])
+48: Route::get('confirm-password', [ConfirmablePasswordController::class, 'show'])
+51: Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
+53: Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
+
+### routes/console.php
+
+### routes/settings.php
+16: use App\Models\NotificationTemplate;
+17: use App\Models\Setting;
+36: Route::middleware(['auth', 'verified'])->group(function () {
+37: Route::get('/payment-methods', [PaymentSettingController::class, 'getPaymentMethods'])->name('payment.methods');
+38: Route::get('/enabled-payment-methods', [PaymentSettingController::class, 'getEnabledMethods'])->name('payment.enabled-methods');
+39: Route::post('/plan-orders', [PlanOrderController::class, 'create'])->name('plan-orders.create');
+40: Route::post('/stripe-payment', [StripePaymentController::class, 'processPayment'])->name('settings.stripe.payment');
+43: Route::middleware(['auth', 'verified', 'plan.access'])->group(function () {
+45: Route::post('/payment-settings', [PaymentSettingController::class, 'store'])->name('payment.settings');
+48: Route::get('profile', function () {
+49: return Inertia::render('settings/profile-settings');
+53: Route::patch('profile', [ProfileController::class, 'update'])->name('profile.update');
+54: Route::post('profile', [ProfileController::class, 'update']); // For file uploads with method spoofing
+55: Route::delete('profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+56: Route::put('profile/password', [PasswordController::class, 'update'])->name('password.update');
+59: Route::get('settings/email', function () {
+60: return Inertia::render('settings/components/email-settings');
+64: Route::get('settings/email/get', [EmailSettingController::class, 'getEmailSettings'])->name('settings.email.get');
+65: Route::post('settings/email/update', [EmailSettingController::class, 'updateEmailSettings'])->name('settings.email.update');
+66: Route::post('settings/email/test', [EmailSettingController::class, 'sendTestEmail'])->name('settings.email.test');
+69: Route::post('settings/company', [CompanySettingController::class, 'update'])->name('settings.company.update');
+70: Route::post('settings/loyalty', [LoyaltySettingController::class, 'update'])->name('settings.loyalty.update');
+73: Route::get('settings', [SettingsController::class, 'index'])->name('settings');
+76: Route::post('settings/system', [SystemSettingsController::class, 'update'])->name('settings.system.update');
+77: Route::post('settings/brand', [SystemSettingsController::class, 'updateBrand'])
+80: Route::post('settings/storage', [SystemSettingsController::class, 'updateStorage'])->name('settings.storage.update');
+81: Route::post('settings/recaptcha', [SystemSettingsController::class, 'updateRecaptcha'])->name('settings.recaptcha.update');
+82: Route::post('settings/chatgpt', [SystemSettingsController::class, 'updateChatgpt'])->name('settings.chatgpt.update');
+83: Route::post('settings/cookie', [SystemSettingsController::class, 'updateCookie'])->name('settings.cookie.update');
+84: Route::post('settings/cookie', [SystemSettingsController::class, 'updateCookie'])->name('settings.cookie.update');
+85: Route::post('settings/seo', [SystemSettingsController::class, 'updateSeo'])->name('settings.seo.update');
+86: Route::post('settings/cache/clear', [SystemSettingsController::class, 'clearCache'])->name('settings.cache.clear');
+89: Route::post('settings/currency', [CurrencySettingController::class, 'update'])->name('settings.currency.update');
+92: Route::post('settings/email-notifications', [SettingsController::class, 'updateEmailNotifications'])->name('settings.email-notifications.update');
+95: Route::get('settings/slack-config/get', [SlackSettingController::class, 'getConfig'])->name('settings.slack-config.get');
+96: Route::get('settings/slack-notifications/get', [SlackSettingController::class, 'getNotifications'])->name('settings.slack-notifications.get');
+97: Route::get('settings/slack-notifications/available', [SlackSettingController::class, 'getAvailableNotifications'])->name('settings.slack-notifications.available');
+98: Route::post('settings/slack-notifications/update', [SlackSettingController::class, 'update'])->name('settings.slack-notifications.update');
+99: Route::post('slack/test-webhook', [SlackSettingController::class, 'testWebhook'])->name('slack.test-webhook');
+102: Route::get('settings/twilio-notifications/get', [TwilioSettingController::class, 'getNotifications'])->name('settings.twilio-notifications.get');
+103: Route::get('settings/twilio-notifications/available', [TwilioSettingController::class, 'getAvailableNotifications'])->name('settings.twilio-notifications.available');
+104: Route::post('settings/twilio/update', [TwilioSettingController::class, 'update'])->name('settings.twilio.update');
+105: Route::post('settings/twilio/test', [TwilioSettingController::class, 'test'])->name('settings.twilio.test');
+108: Route::post('settings/zoom', [\App\Http\Controllers\Settings\ZoomSettingsController::class, 'update'])->name('settings.zoom.update');
+111: Route::post('settings/google-calendar', [GoogleCalendarSettingController::class, 'update'])->name('settings.google-calendar.update');
+112: Route::post('settings/google-calendar/sync',[GoogleCalendarSettingController::class, 'syncGoogleCalendar'])->name('settings.google-calendar.sync');
+115: Route::post('settings/quotation-invoice', [\App\Http\Controllers\Settings\QuotationInvoiceSettingController::class, 'store'])->name('settings.quotation-invoice.store');
+118: Route::get('settings/get-settings', [SettingsController::class, 'getSettings'])->name('settings.getSettings');
+
+### routes/web.php
+57: Route::get('/', [LandingPageController::class, 'show'])->name('home');
+60: Route::get('quotations/public/{id}', [\App\Http\Controllers\PublicQuotationController::class, 'show'])->name('public.quotations.show');
+61: Route::post('quotations/public/{id}/approve', [\App\Http\Controllers\PublicQuotationController::class, 'approve'])->name('public.quotations.approve');
+62: Route::post('quotations/public/{id}/reject', [\App\Http\Controllers\PublicQuotationController::class, 'reject'])->name('public.quotations.reject');
+67: Route::post('cashfree/webhook', [CashfreeController::class, 'webhook'])->name('cashfree.webhook');
+70: Route::post('benefit/webhook', [BenefitPaymentController::class, 'webhook'])->name('benefit.webhook');
+71: Route::get('payments/benefit/success', [BenefitPaymentController::class, 'success'])->name('benefit.success');
+72: Route::post('payments/benefit/callback', [BenefitPaymentController::class, 'callback'])->name('benefit.callback');
+75: Route::match(['GET', 'POST'], 'payments/fedapay/callback', [FedaPayPaymentController::class, 'callback'])->name('fedapay.callback');
+78: Route::get('payments/yookassa/success', [YooKassaPaymentController::class, 'success'])->name('yookassa.success');
+79: Route::post('payments/yookassa/callback', [YooKassaPaymentController::class, 'callback'])->name('yookassa.callback');
+82: Route::get('payments/nepalste/success', [NepalstePaymentController::class, 'success'])->name('nepalste.success');
+83: Route::post('payments/nepalste/callback', [NepalstePaymentController::class, 'callback'])->name('nepalste.callback');
+86: Route::post('payments/paytr/callback', [PayTRPaymentController::class, 'callback'])->name('paytr.callback');
+89: Route::match(['GET', 'POST'], 'payments/paytabs/callback', [PayTabsPaymentController::class, 'callback'])->name('paytabs.callback');
+90: Route::get('payments/paytabs/success', [PayTabsPaymentController::class, 'success'])->name('paytabs.success');
+93: Route::get('payments/tap/success', [TapPaymentController::class, 'success'])->name('tap.success');
+94: Route::post('payments/tap/callback', [TapPaymentController::class, 'callback'])->name('tap.callback');
+97: Route::match(['GET', 'POST'], 'payments/aamarpay/success', [AamarpayPaymentController::class, 'success'])->name('aamarpay.success');
+98: Route::post('payments/aamarpay/callback', [AamarpayPaymentController::class, 'callback'])->name('aamarpay.callback');
+102: Route::get('payments/payfast/success', [PayfastPaymentController::class, 'success'])->name('payfast.success');
+103: Route::post('payments/payfast/callback', [PayfastPaymentController::class, 'callback'])->name('payfast.callback');
+106: Route::match(['GET', 'POST'], 'payments/coingate/callback', [CoinGatePaymentController::class, 'callback'])->name('coingate.callback');
+109: Route::get('payments/xendit/success', [XenditPaymentController::class, 'success'])->name('xendit.success');
+110: Route::post('payments/xendit/callback', [XenditPaymentController::class, 'callback'])->name('xendit.callback');
+113: Route::get('payments/cinetpay/success', [CinetPayPaymentController::class, 'success'])->name('cinetpay.success');
+114: Route::post('payments/cinetpay/callback', [CinetPayPaymentController::class, 'callback'])->name('cinetpay.callback');
+117: Route::middleware(['auth', 'verified'])->group(function () {
+119: Route::get('/landing-page', [LandingPageController::class, 'settings'])->name('landing-page');
+121: Route::get('email-templates', [\App\Http\Controllers\EmailTemplateController::class, 'index'])->name('email-templates.index');
+122: Route::get('email-templates/{emailTemplate}', [\App\Http\Controllers\EmailTemplateController::class, 'show'])->name('email-templates.show');
+123: Route::put('email-templates/{emailTemplate}/settings', [\App\Http\Controllers\EmailTemplateController::class, 'updateSettings'])->name('email-templates.update-settings');
+124: Route::put('email-templates/{emailTemplate}/content', [\App\Http\Controllers\EmailTemplateController::class, 'updateContent'])->name('email-templates.update-content');
+126: Route::post('/landing-page/contact', [LandingPageController::class, 'submitContact'])->name('landing-page.contact');
+127: Route::post('/landing-page/subscribe', [LandingPageController::class, 'subscribe'])->name('landing-page.subscribe');
+128: Route::post('newsletter/subscribe', [\App\Http\Controllers\NewsletterSubscriptionController::class, 'subscribe'])->name('newsletter.subscribe');
+129: Route::get('newsletter/unsubscribe/{email}', [\App\Http\Controllers\NewsletterSubscriptionController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
+130: Route::get('/page/{slug}', [CustomPageController::class, 'show'])->name('custom-page.show');
+131: Route::get('/translations/{locale}', [TranslationController::class, 'getTranslations'])->name('translations');
+132: Route::get('/refresh-language/{locale}', [TranslationController::class, 'refreshLanguage'])->name('refresh-language');
+133: Route::get('/initial-locale', [TranslationController::class, 'getInitialLocale'])->name('initial-locale');
+135: Route::middleware(['auth', 'verified'])->group(function () {
+137: Route::get('plans', [PlanController::class, 'index'])->name('plans.index');
+138: Route::post('plans/request', [PlanController::class, 'requestPlan'])->name('plans.request');
+139: Route::post('plans/cancel-request', [PlanController::class, 'cancelRequest'])->name('plans.cancel-request');
+140: Route::post('plans/trial', [PlanController::class, 'startTrial'])->name('plans.trial');
+141: Route::post('plans/subscribe', [PlanController::class, 'subscribe'])->name('plans.subscribe');
+142: Route::post('plans/coupons/validate', [CouponController::class, 'validate'])->name('coupons.validate');
+145: Route::get('payment/methods', [\App\Http\Controllers\Settings\PaymentSettingController::class, 'getPaymentMethods'])->name('payment.methods');
+148: Route::post('payments/stripe', [StripePaymentController::class, 'processPayment'])->name('stripe.payment');
+149: Route::post('payments/paypal', [PayPalPaymentController::class, 'processPayment'])->name('paypal.payment');
+150: Route::post('payments/bank', [BankPaymentController::class, 'processPayment'])->name('bank.payment');
+151: Route::post('payments/paystack', [PaystackPaymentController::class, 'processPayment'])->name('paystack.payment');
+152: Route::post('payments/flutterwave', [FlutterwavePaymentController::class, 'processPayment'])->name('flutterwave.payment');
+153: Route::post('payments/paytabs', [PayTabsPaymentController::class, 'processPayment'])->name('paytabs.payment');
+154: Route::post('payments/skrill', [SkrillPaymentController::class, 'processPayment'])->name('skrill.payment');
+155: Route::post('payments/coingate', [CoinGatePaymentController::class, 'processPayment'])->name('coingate.payment');
+156: Route::post('payments/payfast', [PayfastPaymentController::class, 'processPayment'])->name('payfast.payment');
+157: Route::post('payments/mollie', [MolliePaymentController::class, 'processPayment'])->name('mollie.payment');
+158: Route::post('payments/toyyibpay', [ToyyibPayPaymentController::class, 'processPayment'])->name('toyyibpay.payment');
+159: Route::post('payments/iyzipay', [IyzipayPaymentController::class, 'processPayment'])->name('iyzipay.payment');
+160: Route::post('payments/benefit', [BenefitPaymentController::class, 'processPayment'])->name('benefit.payment');
+161: Route::post('payments/ozow', [OzowPaymentController::class, 'processPayment'])->name('ozow.payment');
+162: Route::post('payments/easebuzz', [EasebuzzPaymentController::class, 'processPayment'])->name('easebuzz.payment');
+163: Route::post('payments/khalti', [KhaltiPaymentController::class, 'processPayment'])->name('khalti.payment');
+164: Route::post('payments/authorizenet', [AuthorizeNetPaymentController::class, 'processPayment'])->name('authorizenet.payment');
+165: Route::post('payments/fedapay', [FedaPayPaymentController::class, 'processPayment'])->name('fedapay.payment');
+166: Route::post('payments/payhere', [PayHerePaymentController::class, 'processPayment'])->name('payhere.payment');
+167: Route::post('payments/cinetpay', [CinetPayPaymentController::class, 'processPayment'])->name('cinetpay.payment');
+168: Route::post('payments/paiement', [PaiementPaymentController::class, 'processPayment'])->name('paiement.payment');
+169: Route::post('payments/nepalste', [NepalstePaymentController::class, 'processPayment'])->name('nepalste.payment');
+170: Route::post('payments/yookassa', [YooKassaPaymentController::class, 'processPayment'])->name('yookassa.payment');
+171: Route::post('payments/aamarpay', [AamarpayPaymentController::class, 'processPayment'])->name('aamarpay.payment');
+172: Route::post('payments/midtrans', [MidtransPaymentController::class, 'processPayment'])->name('midtrans.payment');
+175: Route::post('razorpay/create-order', [RazorpayController::class, 'createOrder'])->name('razorpay.create-order');
+176: Route::post('razorpay/verify-payment', [RazorpayController::class, 'verifyPayment'])->name('razorpay.verify-payment');
+177: Route::post('cashfree/create-session', [CashfreeController::class, 'createPaymentSession'])->name('cashfree.create-session');
+178: Route::post('cashfree/verify-payment', [CashfreeController::class, 'verifyPayment'])->name('cashfree.verify-payment');
+179: Route::post('mercadopago/create-preference', [MercadoPagoController::class, 'createPreference'])->name('mercadopago.create-preference');
+180: Route::post('mercadopago/process-payment', [MercadoPagoController::class, 'processPayment'])->name('mercadopago.process-payment');
+183: Route::post('tap/create-payment', [TapPaymentController::class, 'createPayment'])->name('tap.create-payment');
+184: Route::post('xendit/create-payment', [XenditPaymentController::class, 'createPayment'])->name('xendit.create-payment');
+185: Route::post('payments/paytr/create-token', [PayTRPaymentController::class, 'createPaymentToken'])->name('paytr.create-token');
+186: Route::post('iyzipay/create-form', [IyzipayPaymentController::class, 'createPaymentForm'])->name('iyzipay.create-form');
+187: Route::post('benefit/create-session', [BenefitPaymentController::class, 'createPaymentSession'])->name('benefit.create-session');
+188: Route::post('ozow/create-payment', [OzowPaymentController::class, 'createPayment'])->name('ozow.create-payment');
+189: Route::post('easebuzz/create-payment', [EasebuzzPaymentController::class, 'createPayment'])->name('easebuzz.create-payment');
+190: Route::post('khalti/create-payment', [KhaltiPaymentController::class, 'createPayment'])->name('khalti.create-payment');
+191: Route::post('authorizenet/create-form', [AuthorizeNetPaymentController::class, 'createPaymentForm'])->name('authorizenet.create-form');
+192: Route::post('fedapay/create-payment', [FedaPayPaymentController::class, 'createPayment'])->name('fedapay.create-payment');
+193: Route::post('payhere/create-payment', [PayHerePaymentController::class, 'createPayment'])->name('payhere.create-payment');
+194: Route::post('cinetpay/create-payment', [CinetPayPaymentController::class, 'createPayment'])->name('cinetpay.create-payment');
+195: Route::post('paiement/create-payment', [PaiementPaymentController::class, 'createPayment'])->name('paiement.create-payment');
+196: Route::post('nepalste/create-payment', [NepalstePaymentController::class, 'createPayment'])->name('nepalste.create-payment');
+197: Route::post('yookassa/create-payment', [YooKassaPaymentController::class, 'createPayment'])->name('yookassa.create-payment');
+198: Route::post('aamarpay/create-payment', [AamarpayPaymentController::class, 'createPayment'])->name('aamarpay.create-payment');
+199: Route::post('midtrans/create-payment', [MidtransPaymentController::class, 'createPayment'])->name('midtrans.create-payment');
+202: Route::post('payments/skrill/callback', [SkrillPaymentController::class, 'callback'])->name('skrill.callback');
+203: Route::get('payments/paytr/success', [PayTRPaymentController::class, 'success'])->name('paytr.success');
+204: Route::get('payments/paytr/failure', [PayTRPaymentController::class, 'failure'])->name('paytr.failure');
+205: Route::get('payments/mollie/success', [MolliePaymentController::class, 'success'])->name('mollie.success');
+206: Route::post('payments/mollie/callback', [MolliePaymentController::class, 'callback'])->name('mollie.callback');
+207: Route::match(['GET', 'POST'], 'payments/toyyibpay/success', [ToyyibPayPaymentController::class, 'success'])->name('toyyibpay.success');
+208: Route::post('payments/toyyibpay/callback', [ToyyibPayPaymentController::class, 'callback'])->name('toyyibpay.callback');
+209: Route::post('payments/iyzipay/callback', [IyzipayPaymentController::class, 'callback'])->name('iyzipay.callback');
+210: Route::get('payments/ozow/success', [OzowPaymentController::class, 'success'])->name('ozow.success');
+211: Route::post('payments/ozow/callback', [OzowPaymentController::class, 'callback'])->name('ozow.callback');
+212: Route::get('payments/payhere/success', [PayHerePaymentController::class, 'success'])->name('payhere.success');
+213: Route::post('payments/payhere/callback', [PayHerePaymentController::class, 'callback'])->name('payhere.callback');
+214: Route::get('payments/cinetpay/success', [CinetPayPaymentController::class, 'success'])->name('cinetpay.success');
+215: Route::post('payments/cinetpay/callback', [CinetPayPaymentController::class, 'callback'])->name('cinetpay.callback');
+216: Route::get('payments/paiement/success', [PaiementPaymentController::class, 'success'])->name('paiement.success');
+217: Route::post('payments/paiement/callback', [PaiementPaymentController::class, 'callback'])->name('paiement.callback');
+218: Route::post('payments/midtrans/callback', [MidtransPaymentController::class, 'callback'])->name('midtrans.callback');
+219: Route::get('mercadopago/success', [MercadoPagoController::class, 'success'])->name('mercadopago.success');
+220: Route::get('mercadopago/failure', [MercadoPagoController::class, 'failure'])->name('mercadopago.failure');
+221: Route::get('mercadopago/pending', [MercadoPagoController::class, 'pending'])->name('mercadopago.pending');
+222: Route::post('mercadopago/webhook', [MercadoPagoController::class, 'webhook'])->name('mercadopago.webhook');
+223: Route::post('authorizenet/test-connection', [AuthorizeNetPaymentController::class, 'testConnection'])->name('authorizenet.test-connection');
+226: Route::middleware(['plan.access', 'App\Http\Middleware\DemoModeMiddleware'])->group(function () {
+227: Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+228: Route::get('dashboard/redirect', [DashboardController::class, 'redirectToFirstAvailablePage'])->name('dashboard.redirect');
+230: Route::get('media-library', function () {
+231: return Inertia::render('media-library');
+235: Route::get('calendar', [CalendarController::class, 'index'])->name('calendar.index');
+236: Route::post('calendar/events', [CalendarController::class, 'store'])->name('calendar.events.store');
+237: Route::put('calendar/events/{event}', [CalendarController::class, 'update'])->name('calendar.events.update');
+238: Route::delete('calendar/events/{event}', [CalendarController::class, 'destroy'])->name('calendar.events.destroy');
+241: Route::post('api/google-calendar/sync', [\App\Http\Controllers\GoogleCalendarController::class, 'syncEvents'])->name('google-calendar.sync');
+246: Route::get('api/media', [MediaController::class, 'index'])->middleware('permission:manage-media')->name('api.media.index');
+247: Route::post('api/media/batch', [MediaController::class, 'batchStore'])->middleware('permission:create-media')->name('api.media.batch');
+248: Route::get('api/media/{id}/download', [MediaController::class, 'download'])->middleware('permission:download-media')->name('api.media.download');
+249: Route::delete('api/media/{id}', [MediaController::class, 'destroy'])->middleware('permission:delete-media')->name('api.media.destroy');
+252: Route::middleware('permission:manage-permissions')->group(function () {
+253: Route::get('permissions', [PermissionController::class, 'index'])->middleware('permission:manage-permissions')->name('permissions.index');
+254: Route::get('permissions/create', [PermissionController::class, 'create'])->middleware('permission:create-permissions')->name('permissions.create');
+255: Route::post('permissions', [PermissionController::class, 'store'])->middleware('permission:create-permissions')->name('permissions.store');
+256: Route::get('permissions/{permission}', [PermissionController::class, 'show'])->middleware('permission:view-permissions')->name('permissions.show');
+257: Route::get('permissions/{permission}/edit', [PermissionController::class, 'edit'])->middleware('permission:edit-permissions')->name('permissions.edit');
+258: Route::put('permissions/{permission}', [PermissionController::class, 'update'])->middleware('permission:edit-permissions')->name('permissions.update');
+259: Route::patch('permissions/{permission}', [PermissionController::class, 'update'])->middleware('permission:edit-permissions');
+260: Route::delete('permissions/{permission}', [PermissionController::class, 'destroy'])->middleware('permission:delete-permissions')->name('permissions.destroy');
+264: Route::middleware('permission:manage-roles')->group(function () {
+265: Route::get('roles', [RoleController::class, 'index'])->middleware('permission:manage-roles')->name('roles.index');
+266: Route::get('roles/create', [RoleController::class, 'create'])->middleware('permission:create-roles')->name('roles.create');
+267: Route::post('roles', [RoleController::class, 'store'])->middleware('permission:create-roles')->name('roles.store');
+268: Route::get('roles/{role}', [RoleController::class, 'show'])->middleware('permission:view-roles')->name('roles.show');
+269: Route::get('roles/{role}/edit', [RoleController::class, 'edit'])->middleware('permission:edit-roles')->name('roles.edit');
+270: Route::put('roles/{role}', [RoleController::class, 'update'])->middleware('permission:edit-roles')->name('roles.update');
+271: Route::patch('roles/{role}', [RoleController::class, 'update'])->middleware('permission:edit-roles');
+272: Route::delete('roles/{role}', [RoleController::class, 'destroy'])->middleware('permission:delete-roles')->name('roles.destroy');
+276: Route::middleware('permission:manage-users')->group(function () {
+277: Route::get('users', [UserController::class, 'index'])->middleware('permission:manage-users')->name('users.index');
+278: Route::get('users/create', [UserController::class, 'create'])->middleware('permission:create-users')->name('users.create');
+279: Route::post('users', [UserController::class, 'store'])->middleware('permission:create-users')->name('users.store');
+280: Route::get('users/{user}', [UserController::class, 'show'])->middleware('permission:view-users')->name('users.show');
+281: Route::get('users/{user}/edit', [UserController::class, 'edit'])->middleware('permission:edit-users')->name('users.edit');
+282: Route::put('users/{user}', [UserController::class, 'update'])->middleware('permission:edit-users')->name('users.update');
+283: Route::patch('users/{user}', [UserController::class, 'update'])->middleware('permission:edit-users');
+284: Route::delete('users/{user}', [UserController::class, 'destroy'])->middleware('permission:delete-users')->name('users.destroy');
+287: Route::put('users/{user}/reset-password', [UserController::class, 'resetPassword'])->middleware('permission:reset-password-users')->name('users.reset-password');
+288: Route::put('users/{user}/toggle-status', [UserController::class, 'toggleStatus'])->middleware('permission:toggle-status-users')->name('users.toggle-status');
+289: // Route::get('users-logs', [UserController::class, 'allUserLogs'])->middleware('permission:view-users')->name('users.all-logs');
+291: Route::middleware('permission:manage-login-history')->group(function () {
+292: Route::get('login-history', [UserController::class, 'allUserLogs'])->middleware('permission:show-login-history')->name('users.all-logs');
+293: Route::delete('login-history/{loginHistory}', [UserController::class, 'destroyLoginHistory'])->middleware('permission:delete-login-history')->name('login-history.destroy');
+297: Route::middleware('permission:manage-plans')->group(function () {
+298: Route::get('plans/create', [PlanController::class, 'create'])->middleware('permission:create-plans')->name('plans.create');
+299: Route::post('plans', [PlanController::class, 'store'])->middleware('permission:create-plans')->name('plans.store');
+300: Route::get('plans/{plan}/edit', [PlanController::class, 'edit'])->middleware('permission:edit-plans')->name('plans.edit');
+301: Route::put('plans/{plan}', [PlanController::class, 'update'])->middleware('permission:edit-plans')->name('plans.update');
+302: Route::delete('plans/{plan}', [PlanController::class, 'destroy'])->middleware('permission:delete-plans')->name('plans.destroy');
+303: Route::post('plans/{plan}/toggle-status', [PlanController::class, 'toggleStatus'])->name('plans.toggle-status');
+308: Route::middleware('permission:manage-plan-orders')->group(function () {
+309: Route::get('plan-orders', [PlanOrderController::class, 'index'])->middleware('permission:manage-plan-orders')->name('plan-orders.index');
+310: Route::post('plan-orders/{planOrder}/approve', [PlanOrderController::class, 'approve'])->middleware('permission:approve-plan-orders')->name('plan-orders.approve');
+311: Route::post('plan-orders/{planOrder}/reject', [PlanOrderController::class, 'reject'])->middleware('permission:reject-plan-orders')->name('plan-orders.reject');
+315: Route::get('plan-requests', function () {
+316: return Inertia::render('plans/plan-requests');
+320: Route::middleware('permission:manage-companies')->group(function () {
+321: Route::get('companies', [CompanyController::class, 'index'])->middleware('permission:manage-companies')->name('companies.index');
+322: Route::post('companies', [CompanyController::class, 'store'])->middleware('permission:create-companies')->name('companies.store');
+323: Route::put('companies/{company}', [CompanyController::class, 'update'])->middleware('permission:edit-companies')->name('companies.update');
+324: Route::delete('companies/{company}', [CompanyController::class, 'destroy'])->middleware('permission:delete-companies')->name('companies.destroy');
+325: Route::put('companies/{company}/reset-password', [CompanyController::class, 'resetPassword'])->middleware('permission:reset-password-companies')->name('companies.reset-password');
+326: Route::put('companies/{company}/toggle-status', [CompanyController::class, 'toggleStatus'])->middleware('permission:toggle-status-companies')->name('companies.toggle-status');
+327: Route::get('companies/{company}/plans', [CompanyController::class, 'getPlans'])->middleware('permission:manage-plans-companies')->name('companies.plans');
+328: Route::put('companies/{company}/upgrade-plan', [CompanyController::class, 'upgradePlan'])->middleware('permission:upgrade-plan-companies')->name('companies.upgrade-plan');
+333: Route::middleware('permission:manage-coupons')->group(function () {
+334: Route::get('coupons', [CouponController::class, 'index'])->middleware('permission:manage-coupons')->name('coupons.index');
+335: Route::get('coupons/{coupon}', [CouponController::class, 'show'])->middleware('permission:view-coupons')->name('coupons.show');
+336: Route::post('coupons', [CouponController::class, 'store'])->middleware('permission:create-coupons')->name('coupons.store');
+337: Route::put('coupons/{coupon}', [CouponController::class, 'update'])->middleware('permission:edit-coupons')->name('coupons.update');
+338: Route::match(['PUT', 'POST'], 'coupons/{coupon}/toggle-status', [CouponController::class, 'toggleStatus'])->middleware('permission:toggle-status-coupons')->name('coupons.toggle-status');
+339: Route::delete('coupons/{coupon}', [CouponController::class, 'destroy'])->middleware('permission:delete-coupons')->name('coupons.destroy');
+343: Route::middleware('permission:manage-plan-requests')->group(function () {
+344: Route::get('plan-requests', [PlanRequestController::class, 'index'])->middleware('permission:manage-plan-requests')->name('plan-requests.index');
+345: Route::post('plan-requests/{planRequest}/approve', [PlanRequestController::class, 'approve'])->middleware('permission:approve-plan-requests')->name('plan-requests.approve');
+346: Route::post('plan-requests/{planRequest}/reject', [PlanRequestController::class, 'reject'])->middleware('permission:reject-plan-requests')->name('plan-requests.reject');
+347: Route::delete('plan-requests/{planRequest}', [PlanRequestController::class, 'destroy'])->middleware('permission:delete-plan-requests')->name('plan-requests.destroy');
+353: Route::middleware('permission:manage-referral')->group(function () {
+354: Route::get('referral', [ReferralController::class, 'index'])->middleware('permission:manage-referral')->name('referral.index');
+355: Route::get('referral/referred-users', [ReferralController::class, 'getReferredUsers'])->middleware('permission:manage-users-referral')->name('referral.referred-users');
+356: Route::post('referral/settings', [ReferralController::class, 'updateSettings'])->middleware('permission:manage-setting-referral')->name('referral.settings.update');
+357: Route::post('referral/payout-request', [ReferralController::class, 'createPayoutRequest'])->middleware('permission:manage-payout-referral')->name('referral.payout-request.create');
+358: Route::post('referral/payout-request/{payoutRequest}/approve', [ReferralController::class, 'approvePayoutRequest'])->middleware('permission:approve-payout-referral')->name('referral.payout-request.approve');
+359: Route::post('referral/payout-request/{payoutRequest}/reject', [ReferralController::class, 'rejectPayoutRequest'])->middleware('permission:reject-payout-referral')->name('referral.payout-request.reject');
+363: Route::middleware('permission:manage-currencies')->group(function () {
+364: Route::get('currencies', [CurrencyController::class, 'index'])->middleware('permission:manage-currencies')->name('currencies.index');
+365: Route::post('currencies', [CurrencyController::class, 'store'])->middleware('permission:create-currencies')->name('currencies.store');
+366: Route::put('currencies/{currency}', [CurrencyController::class, 'update'])->middleware('permission:edit-currencies')->name('currencies.update');
+367: Route::delete('currencies/{currency}', [CurrencyController::class, 'destroy'])->middleware('permission:delete-currencies')->name('currencies.destroy');
+371: Route::post('api/chatgpt/generate', [\App\Http\Controllers\ChatGptController::class, 'generate'])->name('chatgpt.generate');
+374: Route::get('manage-language/{lang?}', [LanguageController::class, 'managePage'])->middleware('permission:manage-language')->name('manage-language');
+375: Route::get('language/load', [LanguageController::class, 'load'])->name('language.load');
+376: Route::match(['POST', 'PATCH'], 'language/save', [LanguageController::class, 'save'])->middleware('permission:edit-language')->name('language.save');
+377: Route::post('language/create', [LanguageController::class, 'createLanguage'])->middleware('permission:manage-language')->name('language.create');
+378: Route::delete('languages/{languageCode}', [LanguageController::class, 'deleteLanguage'])->middleware('permission:manage-language')->name('languages.delete');
+379: Route::patch('languages/{languageCode}/toggle', [LanguageController::class, 'toggleLanguageStatus'])->middleware('permission:manage-language')->name('languages.toggle');
+380: Route::post('languages/change', [LanguageController::class, 'changeLanguage'])->name('languages.change');
+383: Route::middleware('App\Http\Middleware\SuperAdminMiddleware')->group(function () {
+384: Route::get('landing-page/settings', [LandingPageController::class, 'settings'])->name('landing-page.settings');
+385: Route::post('landing-page/settings', [LandingPageController::class, 'updateSettings'])->name('landing-page.settings.update');
+387: Route::resource('custom-pages', CustomPageController::class)->names([
+397: Route::get('contacts', [\App\Http\Controllers\ContactController::class, 'index'])->name('contacts.index');
+398: Route::get('contacts/{contact}', [\App\Http\Controllers\ContactController::class, 'show'])->name('contacts.show');
+399: Route::delete('contacts/{contact}', [\App\Http\Controllers\ContactController::class, 'destroy'])->name('contacts.destroy');
+402: Route::get('newsletter-subscribers', [\App\Http\Controllers\NewsletterSubscriptionController::class, 'index'])->name('newsletter-subscribers.index');
+403: Route::post('newsletter-subscribers/send', [\App\Http\Controllers\NewsletterSubscriptionController::class, 'send'])->name('newsletter-subscribers.send');
+404: Route::delete('newsletter-subscribers/{newsletterSubscription}', [\App\Http\Controllers\NewsletterSubscriptionController::class, 'destroy'])->name('newsletter-subscribers.destroy');
+408: Route::middleware(['auth', 'permission:view-branches'])->group(function () {
+409: Route::get('/branches', [\App\Http\Controllers\BranchController::class, 'index'])->name('branches.index');
+410: Route::post('/branches', [\App\Http\Controllers\BranchController::class, 'store'])->name('branches.store')->middleware('permission:create-branches');
+411: Route::put('/branches/{branch}', [\App\Http\Controllers\BranchController::class, 'update'])->name('branches.update')->middleware('permission:edit-branches');
+412: Route::delete('/branches/{branch}', [\App\Http\Controllers\BranchController::class, 'destroy'])->name('branches.destroy')->middleware('permission:delete-branches');
+413: Route::put('/branches/{branch}/toggle-status', [\App\Http\Controllers\BranchController::class, 'toggleStatus'])->name('branches.toggle-status')->middleware('permission:manage-branch-status');
+417: Route::middleware(['auth', 'permission:view-cash-registers'])->group(function () {
+418: Route::get('/cash-registers', [\App\Http\Controllers\CashRegisterController::class, 'index'])->name('cash-registers.index');
+419: Route::post('/cash-registers', [\App\Http\Controllers\CashRegisterController::class, 'store'])->name('cash-registers.store')->middleware('permission:create-cash-registers');
+420: Route::put('/cash-registers/{cashRegister}', [\App\Http\Controllers\CashRegisterController::class, 'update'])->name('cash-registers.update')->middleware('permission:edit-cash-registers');
+421: Route::delete('/cash-registers/{cashRegister}', [\App\Http\Controllers\CashRegisterController::class, 'destroy'])->name('cash-registers.destroy')->middleware('permission:delete-cash-registers');
+422: Route::put('/cash-registers/{cashRegister}/toggle-status', [\App\Http\Controllers\CashRegisterController::class, 'toggleStatus'])->name('cash-registers.toggle-status')->middleware('permission:manage-cash-register-status');
+423: Route::put('/cash-registers/{cashRegister}/balance', [\App\Http\Controllers\CashRegisterController::class, 'updateBalance'])->name('cash-registers.update-balance')->middleware('permission:manage-cash-register-balance');
+427: Route::middleware(['auth', 'permission:view-customers'])->group(function () {
+428: Route::get('/customers', [\App\Http\Controllers\CustomerController::class, 'index'])->name('customers.index');
+429: Route::get('/customers/create', [\App\Http\Controllers\CustomerController::class, 'create'])->name('customers.create')->middleware('permission:create-customers');
+430: Route::get('/customers/{customer}', [\App\Http\Controllers\CustomerController::class, 'show'])->name('customers.show');
+431: Route::get('/customers/{customer}/edit', [\App\Http\Controllers\CustomerController::class, 'edit'])->name('customers.edit')->middleware('permission:edit-customers');
+432: Route::post('/customers', [\App\Http\Controllers\CustomerController::class, 'store'])->name('customers.store')->middleware('permission:create-customers');
+433: Route::put('/customers/{customer}', [\App\Http\Controllers\CustomerController::class, 'update'])->name('customers.update')->middleware('permission:edit-customers');
+434: Route::delete('/customers/{customer}', [\App\Http\Controllers\CustomerController::class, 'destroy'])->name('customers.destroy')->middleware('permission:delete-customers');
+435: Route::put('/customers/{customer}/toggle-status', [\App\Http\Controllers\CustomerController::class, 'toggleStatus'])->name('customers.toggle-status')->middleware('permission:manage-customer-status');
+436: Route::get('/customers/{customer}/loyalty-history', [\App\Http\Controllers\CustomerController::class, 'loyaltyHistory'])->name('customers.loyalty-history');
+439: Route::get('/customers/export', [\App\Http\Controllers\CustomerController::class, 'export'])->name('customers.export')->middleware('permission:export-customers');
+440: Route::get('/customers/download/template', [\App\Http\Controllers\CustomerController::class, 'downloadTemplate'])->name('customer.download.template');
+443: Route::post('/customers/parse', [\App\Http\Controllers\CustomerController::class, 'parseFile'])->name('customers.parse')->middleware('permission:import-customers');
+444: Route::post('/customers/import-data', [\App\Http\Controllers\CustomerController::class, 'importData'])->name('customers.import-data')->middleware('permission:import-customers');
+448: Route::middleware(['auth', 'permission:manage-loyalty-rules'])->group(function () {
+449: Route::get('/loyalty-rules', [\App\Http\Controllers\LoyaltyRuleController::class, 'index'])->name('loyalty-rules.index');
+450: Route::post('/loyalty-rules', [\App\Http\Controllers\LoyaltyRuleController::class, 'store'])->name('loyalty-rules.store')->middleware('permission:create-loyalty-rules');
+451: Route::put('/loyalty-rules/{loyaltyRule}', [\App\Http\Controllers\LoyaltyRuleController::class, 'update'])->name('loyalty-rules.update')->middleware('permission:edit-loyalty-rules');
+452: Route::delete('/loyalty-rules/{loyaltyRule}', [\App\Http\Controllers\LoyaltyRuleController::class, 'destroy'])->name('loyalty-rules.destroy')->middleware('permission:delete-loyalty-rules');
+453: Route::put('/loyalty-rules/{loyaltyRule}/toggle-status', [\App\Http\Controllers\LoyaltyRuleController::class, 'toggleStatus'])->name('loyalty-rules.toggle-status')->middleware('permission:manage-loyalty-rules-status');
+457: Route::middleware(['auth', 'permission:manage-assets-category'])->group(function () {
+458: Route::get('/asset-categories', [\App\Http\Controllers\AssetCategoryController::class, 'index'])->name('asset-categories.index');
+459: Route::post('/asset-categories', [\App\Http\Controllers\AssetCategoryController::class, 'store'])->name('asset-categories.store')->middleware('permission:create-assets-category');
+460: Route::put('/asset-categories/{assetCategory}', [\App\Http\Controllers\AssetCategoryController::class, 'update'])->name('asset-categories.update')->middleware('permission:edit-assets-category');
+461: Route::delete('/asset-categories/{assetCategory}', [\App\Http\Controllers\AssetCategoryController::class, 'destroy'])->name('asset-categories.destroy')->middleware('permission:delete-assets-category');
+462: Route::put('/asset-categories/{assetCategory}/toggle-status', [\App\Http\Controllers\AssetCategoryController::class, 'toggleStatus'])->name('asset-categories.toggle-status')->middleware('permission:manage-status-assets-category');
+465: Route::middleware(['auth', 'permission:manage-assets'])->group(function () {
+466: Route::get('/assets', [\App\Http\Controllers\AssetController::class, 'index'])->name('assets.index');
+467: Route::post('/assets', [\App\Http\Controllers\AssetController::class, 'store'])->name('assets.store')->middleware('permission:create-assets');
+468: Route::put('/assets/{asset}', [\App\Http\Controllers\AssetController::class, 'update'])->name('assets.update')->middleware('permission:edit-assets');
+469: Route::delete('/assets/{asset}', [\App\Http\Controllers\AssetController::class, 'destroy'])->name('assets.destroy')->middleware('permission:delete-assets');
+473: Route::middleware(['auth', 'permission:view-vendors'])->group(function () {
+474: Route::get('/vendors', [\App\Http\Controllers\VendorController::class, 'index'])->name('vendors.index');
+475: Route::get('/vendors/create', [\App\Http\Controllers\VendorController::class, 'create'])->name('vendors.create')->middleware('permission:create-vendors');
+476: Route::get('/vendors/{vendor}/edit', [\App\Http\Controllers\VendorController::class, 'edit'])->name('vendors.edit')->middleware('permission:edit-vendors');
+477: Route::post('/vendors', [\App\Http\Controllers\VendorController::class, 'store'])->name('vendors.store')->middleware('permission:create-vendors');
+478: Route::put('/vendors/{vendor}', [\App\Http\Controllers\VendorController::class, 'update'])->name('vendors.update')->middleware('permission:edit-vendors');
+479: Route::delete('/vendors/{vendor}', [\App\Http\Controllers\VendorController::class, 'destroy'])->name('vendors.destroy')->middleware('permission:delete-vendors');
+480: Route::put('/vendors/{vendor}/toggle-status', [\App\Http\Controllers\VendorController::class, 'toggleStatus'])->name('vendors.toggle-status')->middleware('permission:manage-vendor-status');
+482: Route::get('/vendors/export', [\App\Http\Controllers\VendorController::class, 'export'])->name('vendors.export')->middleware('permission:export-vendors');
+483: Route::get('/vendors/download/template', [\App\Http\Controllers\VendorController::class, 'downloadTemplate'])->name('vendor.download.template');
+486: Route::post('/vendors/parse', [\App\Http\Controllers\VendorController::class, 'parseFile'])->name('vendors.parse')->middleware('permission:import-vendors');
+487: Route::post('/vendors/import-data', [\App\Http\Controllers\VendorController::class, 'importData'])->name('vendors.import-data')->middleware('permission:import-vendors');
+491: Route::middleware(['auth', 'permission:view-brands'])->group(function () {
+492: Route::get('/brands', [\App\Http\Controllers\BrandController::class, 'index'])->name('brands.index');
+493: Route::post('/brands', [\App\Http\Controllers\BrandController::class, 'store'])->name('brands.store')->middleware('permission:create-brands');
+494: Route::put('/brands/{brand}', [\App\Http\Controllers\BrandController::class, 'update'])->name('brands.update')->middleware('permission:edit-brands');
+495: Route::delete('/brands/{brand}', [\App\Http\Controllers\BrandController::class, 'destroy'])->name('brands.destroy')->middleware('permission:delete-brands');
+496: Route::put('/brands/{brand}/toggle-status', [\App\Http\Controllers\BrandController::class, 'toggleStatus'])->name('brands.toggle-status')->middleware('permission:manage-brand-status');
+500: Route::middleware(['auth', 'permission:view-categories'])->group(function () {
+501: Route::get('/categories', [\App\Http\Controllers\CategoryController::class, 'index'])->name('categories.index');
+502: Route::post('/categories', [\App\Http\Controllers\CategoryController::class, 'store'])->name('categories.store')->middleware('permission:create-categories');
+503: Route::put('/categories/{category}', [\App\Http\Controllers\CategoryController::class, 'update'])->name('categories.update')->middleware('permission:edit-categories');
+504: Route::delete('/categories/{category}', [\App\Http\Controllers\CategoryController::class, 'destroy'])->name('categories.destroy')->middleware('permission:delete-categories');
+505: Route::put('/categories/{category}/toggle-status', [\App\Http\Controllers\CategoryController::class, 'toggleStatus'])->name('categories.toggle-status')->middleware('permission:manage-category-status');
+509: Route::middleware(['auth', 'permission:view-taxes'])->group(function () {
+510: Route::get('/taxes', [\App\Http\Controllers\TaxController::class, 'index'])->name('taxes.index');
+511: Route::post('/taxes', [\App\Http\Controllers\TaxController::class, 'store'])->name('taxes.store')->middleware('permission:create-taxes');
+512: Route::put('/taxes/{tax}', [\App\Http\Controllers\TaxController::class, 'update'])->name('taxes.update')->middleware('permission:edit-taxes');
+513: Route::delete('/taxes/{tax}', [\App\Http\Controllers\TaxController::class, 'destroy'])->name('taxes.destroy')->middleware('permission:delete-taxes');
+514: Route::put('/taxes/{tax}/toggle-status', [\App\Http\Controllers\TaxController::class, 'toggleStatus'])->name('taxes.toggle-status')->middleware('permission:manage-tax-status');
+518: Route::middleware(['auth', 'permission:view-units'])->group(function () {
+519: Route::get('/units', [\App\Http\Controllers\UnitController::class, 'index'])->name('units.index');
+520: Route::post('/units', [\App\Http\Controllers\UnitController::class, 'store'])->name('units.store')->middleware('permission:create-units');
+521: Route::put('/units/{unit}', [\App\Http\Controllers\UnitController::class, 'update'])->name('units.update')->middleware('permission:edit-units');
+522: Route::delete('/units/{unit}', [\App\Http\Controllers\UnitController::class, 'destroy'])->name('units.destroy')->middleware('permission:delete-units');
+523: Route::put('/units/{unit}/toggle-status', [\App\Http\Controllers\UnitController::class, 'toggleStatus'])->name('units.toggle-status')->middleware('permission:manage-unit-status');
+527: Route::middleware(['auth', 'permission:view-products'])->group(function () {
+528: Route::get('/products', [\App\Http\Controllers\ProductController::class, 'index'])->name('products.index');
+529: Route::get('/products/create', [\App\Http\Controllers\ProductController::class, 'create'])->name('products.create')->middleware('permission:create-products');
+530: Route::get('/products/{product}/edit', [\App\Http\Controllers\ProductController::class, 'edit'])->name('products.edit')->middleware('permission:edit-products');
+531: Route::post('/products', [\App\Http\Controllers\ProductController::class, 'store'])->name('products.store')->middleware('permission:create-products');
+532: Route::put('/products/{product}', [\App\Http\Controllers\ProductController::class, 'update'])->name('products.update')->middleware('permission:edit-products');
+533: Route::delete('/products/{product}', [\App\Http\Controllers\ProductController::class, 'destroy'])->name('products.destroy')->middleware('permission:delete-products');
+534: Route::put('/products/{product}/toggle-status', [\App\Http\Controllers\ProductController::class, 'toggleStatus'])->name('products.toggle-status')->middleware('permission:manage-product-status');
+535: Route::get('/products/file/export', [\App\Http\Controllers\ProductController::class, 'fileExport'])->name('product.export')->middleware('permission:export-products');
+536: Route::get('/products/export', [\App\Http\Controllers\ProductController::class, 'export'])->name('products.export')->middleware('permission:export-products');
+537: Route::post('/products/import', [\App\Http\Controllers\ProductController::class, 'import'])->name('products.import')->middleware('permission:import-products');
+538: Route::get('/products/{product}', [\App\Http\Controllers\ProductController::class, 'show'])->name('products.show');
+542: Route::middleware(['auth', 'permission:view-products'])->group(function () {
+543: Route::get('/barcode-print', [\App\Http\Controllers\BarcodePrintController::class, 'index'])->name('barcode-print.index');
+547: Route::middleware(['auth', 'permission:view-expense-categories'])->group(function () {
+548: Route::get('/expense-categories', [\App\Http\Controllers\ExpenseCategoryController::class, 'index'])->name('expense-categories.index');
+549: Route::post('/expense-categories', [\App\Http\Controllers\ExpenseCategoryController::class, 'store'])->name('expense-categories.store')->middleware('permission:create-expense-categories');
+550: Route::put('/expense-categories/{expenseCategory}', [\App\Http\Controllers\ExpenseCategoryController::class, 'update'])->name('expense-categories.update')->middleware('permission:edit-expense-categories');
+551: Route::delete('/expense-categories/{expenseCategory}', [\App\Http\Controllers\ExpenseCategoryController::class, 'destroy'])->name('expense-categories.destroy')->middleware('permission:delete-expense-categories');
+552: Route::put('/expense-categories/{expenseCategory}/toggle-status', [\App\Http\Controllers\ExpenseCategoryController::class, 'toggleStatus'])->name('expense-categories.toggle-status')->middleware('permission:manage-expense-category-status');
+556: Route::middleware(['auth', 'permission:view-expenses'])->group(function () {
+557: Route::get('/expenses', [\App\Http\Controllers\ExpenseController::class, 'index'])->name('expenses.index');
+558: Route::post('/expenses', [\App\Http\Controllers\ExpenseController::class, 'store'])->name('expenses.store')->middleware('permission:create-expenses');
+559: Route::put('/expenses/{expense}', [\App\Http\Controllers\ExpenseController::class, 'update'])->name('expenses.update')->middleware('permission:edit-expenses');
+560: Route::delete('/expenses/{expense}', [\App\Http\Controllers\ExpenseController::class, 'destroy'])->name('expenses.destroy')->middleware('permission:delete-expenses');
+561: Route::put('/expenses/{expense}/approve', [\App\Http\Controllers\ExpenseController::class, 'approve'])->name('expenses.approve')->middleware('permission:approve-expenses');
+562: Route::put('/expenses/{expense}/reject', [\App\Http\Controllers\ExpenseController::class, 'reject'])->name('expenses.reject')->middleware('permission:reject-expenses');
+563: Route::get('/expenses/file/export', [\App\Http\Controllers\ExpenseController::class, 'fileExport'])->name('expense.export')->middleware('permission:export-expenses');
+564: Route::get('/expenses/export', [\App\Http\Controllers\ExpenseController::class, 'export'])->name('expenses.export')->middleware('permission:export-expenses');
+565: Route::post('/expenses/import', [\App\Http\Controllers\ExpenseController::class, 'import'])->name('expenses.import')->middleware('permission:import-expenses');
+568: Route::middleware(['auth'])->group(function () {
+569: Route::get('/api/pos/today-summary', [\App\Http\Controllers\PosController::class, 'getTodaySummary'])->name('pos.today-summary');
+573: Route::middleware(['auth', 'permission:view-pos'])->group(function () {
+574: Route::get('/pos', [\App\Http\Controllers\PosController::class, 'index'])->name('pos.index');
+575: Route::get('/api/pos/products', [\App\Http\Controllers\PosController::class, 'getProducts'])->name('pos.products');
+576: Route::get('/api/pos/customers', [\App\Http\Controllers\PosController::class, 'getCustomers'])->name('pos.customers');
+577: Route::get('/api/pos/filters', [\App\Http\Controllers\PosController::class, 'getFilters'])->name('pos.filters');
+579: Route::post('/api/pos/sales', [\App\Http\Controllers\SaleController::class, 'store'])->name('pos.sales.store')->middleware('permission:create-sales');
+582: Route::post('/api/pos/cart', [\App\Http\Controllers\PosCartController::class, 'getOrCreate'])->name('pos.cart.get-or-create');
+583: Route::post('/api/pos/cart/{cart}/items', [\App\Http\Controllers\PosCartController::class, 'upsertItem'])->name('pos.cart.upsert-item');
+584: Route::delete('/api/pos/cart/{cart}/items/{item}', [\App\Http\Controllers\PosCartController::class, 'removeItem'])->name('pos.cart.remove-item');
+585: Route::patch('/api/pos/cart/{cart}', [\App\Http\Controllers\PosCartController::class, 'update'])->name('pos.cart.update');
+586: Route::post('/api/pos/cart/{cart}/customer', [\App\Http\Controllers\PosCartController::class, 'update'])->name('pos.cart.set-customer');
+587: Route::delete('/api/pos/cart/{cart}/items', [\App\Http\Controllers\PosCartController::class, 'clearItems'])->name('pos.cart.clear');
+588: Route::post('/api/pos/cart/{cart}/hold', [\App\Http\Controllers\PosCartController::class, 'hold'])->name('pos.cart.hold');
+589: Route::get('/api/pos/carts/held', [\App\Http\Controllers\PosCartController::class, 'getHeldCarts'])->name('pos.cart.held-list');
+590: Route::post('/api/pos/cart/{cart}/resume', [\App\Http\Controllers\PosCartController::class, 'resume'])->name('pos.cart.resume');
+591: Route::delete('/api/pos/cart/{cart}/hold', [\App\Http\Controllers\PosCartController::class, 'cancelHold'])->name('pos.cart.cancel-hold');
+593: Route::post('/api/pos/sessions', [\App\Http\Controllers\PosSessionController::class, 'store'])->name('pos.sessions.store')->middleware('permission:manage-pos-sessions');
+594: Route::put('/api/pos/sessions/{session}/close', [\App\Http\Controllers\PosSessionController::class, 'close'])->name('pos.sessions.close')->middleware('permission:manage-pos-sessions');
+595: Route::delete('/api/pos/sessions/{session}', [\App\Http\Controllers\PosSessionController::class, 'destroy'])->name('pos.sessions.destroy')->middleware('permission:manage-pos-sessions');
+596: Route::get('/api/pos/sessions', [\App\Http\Controllers\PosSessionController::class, 'index'])->name('pos.sessions.index')->middleware('permission:manage-pos-sessions');
+597: Route::get('/api/pos/sessions/{session}', [\App\Http\Controllers\PosSessionController::class, 'show'])->name('pos.sessions.show')->middleware('permission:manage-pos-sessions');
+601: Route::middleware(['auth', 'permission:view-sales'])->group(function () {
+602: Route::get('/sales', [\App\Http\Controllers\SaleController::class, 'index'])->name('sales.index');
+603: Route::get('/sales/{sale}', [\App\Http\Controllers\SaleController::class, 'show'])->name('sales.show')->middleware('permission:view-sales');
+604: Route::get('/sales/file/export', [\App\Http\Controllers\SaleController::class, 'fileExport'])->name('sale.export')->middleware('permission:export-sales');
+608: Route::middleware(['auth', 'permission:view-purchases'])->group(function () {
+609: Route::get('/purchases', [\App\Http\Controllers\PurchaseController::class, 'index'])->name('purchases.index');
+610: Route::get('/purchases/create', [\App\Http\Controllers\PurchaseController::class, 'create'])->name('purchases.create')->middleware('permission:create-purchases');
+611: Route::get('/purchases/file/export', [\App\Http\Controllers\PurchaseController::class, 'fileExport'])->name('purchase.export')->middleware('permission:export-purchases');
+612: Route::get('/purchases/export', [\App\Http\Controllers\PurchaseController::class, 'export'])->name('purchases.export')->middleware('permission:export-purchases');
+613: Route::get('/purchases/{purchase}', [\App\Http\Controllers\PurchaseController::class, 'show'])->name('purchases.show')->middleware('permission:view-purchases');
+614: Route::get('/purchases/{purchase}/edit', [\App\Http\Controllers\PurchaseController::class, 'edit'])->name('purchases.edit')->middleware('permission:edit-purchases');
+615: Route::post('/purchases', [\App\Http\Controllers\PurchaseController::class, 'store'])->name('purchases.store')->middleware('permission:create-purchases');
+616: Route::put('/purchases/{purchase}', [\App\Http\Controllers\PurchaseController::class, 'update'])->name('purchases.update')->middleware('permission:edit-purchases');
+617: Route::delete('/purchases/{purchase}', [\App\Http\Controllers\PurchaseController::class, 'destroy'])->name('purchases.destroy')->middleware('permission:delete-purchases');
+618: Route::put('/purchases/{purchase}/toggle-status', [\App\Http\Controllers\PurchaseController::class, 'toggleStatus'])->name('purchases.toggle-status')->middleware('permission:manage-purchase-status');
+622: Route::middleware(['auth', 'permission:view-purchase-returns'])->group(function () {
+623: Route::get('/purchase-returns', [\App\Http\Controllers\PurchaseReturnController::class, 'index'])->name('purchase-returns.index');
+624: Route::get('/purchase-returns/create', [\App\Http\Controllers\PurchaseReturnController::class, 'create'])->name('purchase-returns.create')->middleware('permission:create-purchase-returns');
+625: Route::post('/purchase-returns', [\App\Http\Controllers\PurchaseReturnController::class, 'store'])->name('purchase-returns.store')->middleware('permission:create-purchase-returns');
+626: Route::get('/purchase-returns/{purchaseReturn}', [\App\Http\Controllers\PurchaseReturnController::class, 'show'])->name('purchase-returns.show')->middleware('permission:view-purchase-returns');
+627: Route::get('/purchase-returns/{purchaseReturn}/edit', [\App\Http\Controllers\PurchaseReturnController::class, 'edit'])->name('purchase-returns.edit')->middleware('permission:edit-purchase-returns');
+628: Route::put('/purchase-returns/{purchaseReturn}', [\App\Http\Controllers\PurchaseReturnController::class, 'update'])->name('purchase-returns.update')->middleware('permission:edit-purchase-returns');
+629: Route::delete('/purchase-returns/{purchaseReturn}', [\App\Http\Controllers\PurchaseReturnController::class, 'destroy'])->name('purchase-returns.destroy')->middleware('permission:delete-purchase-returns');
+630: Route::post('/purchase-returns/{purchaseReturn}/approve', [\App\Http\Controllers\PurchaseReturnController::class, 'approve'])->name('purchase-returns.approve')->middleware(['permission:approve-purchase-returns', \App\Http\Middleware\DemoModeMiddleware::class]);
+631: Route::post('/purchase-returns/{purchaseReturn}/reject', [\App\Http\Controllers\PurchaseReturnController::class, 'reject'])->name('purchase-returns.reject')->middleware('permission:reject-purchase-returns');
+635: Route::middleware(['auth', 'permission:view-sale-returns'])->group(function () {
+636: Route::get('/sale-returns', [\App\Http\Controllers\SaleReturnController::class, 'index'])->name('sale-returns.index');
+637: Route::get('/sale-returns/create', [\App\Http\Controllers\SaleReturnController::class, 'create'])->name('sale-returns.create')->middleware('permission:create-sale-returns');
+638: Route::post('/sale-returns', [\App\Http\Controllers\SaleReturnController::class, 'store'])->name('sale-returns.store')->middleware('permission:create-sale-returns');
+639: Route::get('/sale-returns/{saleReturn}', [\App\Http\Controllers\SaleReturnController::class, 'show'])->name('sale-returns.show')->middleware('permission:view-sale-returns');
+640: Route::get('/sale-returns/{saleReturn}/edit', [\App\Http\Controllers\SaleReturnController::class, 'edit'])->name('sale-returns.edit')->middleware('permission:edit-sale-returns');
+641: Route::put('/sale-returns/{saleReturn}', [\App\Http\Controllers\SaleReturnController::class, 'update'])->name('sale-returns.update')->middleware('permission:edit-sale-returns');
+642: Route::delete('/sale-returns/{saleReturn}', [\App\Http\Controllers\SaleReturnController::class, 'destroy'])->name('sale-returns.destroy')->middleware('permission:delete-sale-returns');
+643: Route::post('/sale-returns/{saleReturn}/approve', [\App\Http\Controllers\SaleReturnController::class, 'approve'])->name('sale-returns.approve')->middleware(['permission:approve-sale-returns', \App\Http\Middleware\DemoModeMiddleware::class]);
+644: Route::post('/sale-returns/{saleReturn}/reject', [\App\Http\Controllers\SaleReturnController::class, 'reject'])->name('sale-returns.reject')->middleware('permission:reject-sale-returns');
+645: Route::get('/sale-returns/file/export', [\App\Http\Controllers\SaleReturnController::class, 'fileExport'])->name('sale-return.export')->middleware('permission:export-sale-returns');
+649: Route::middleware(['auth', 'permission:view-quotations'])->group(function () {
+650: Route::get('/quotations', [\App\Http\Controllers\QuotationController::class, 'index'])->name('quotations.index');
+651: Route::get('/quotations/create', [\App\Http\Controllers\QuotationController::class, 'create'])->name('quotations.create')->middleware('permission:create-quotations');
+652: Route::post('/quotations', [\App\Http\Controllers\QuotationController::class, 'store'])->name('quotations.store')->middleware('permission:create-quotations');
+653: Route::get('/quotations/{quotation}', [\App\Http\Controllers\QuotationController::class, 'show'])->name('quotations.show')->middleware('permission:view-quotations');
+654: Route::get('/quotations/{quotation}/edit', [\App\Http\Controllers\QuotationController::class, 'edit'])->name('quotations.edit')->middleware('permission:edit-quotations');
+655: Route::put('/quotations/{quotation}', [\App\Http\Controllers\QuotationController::class, 'update'])->name('quotations.update')->middleware('permission:edit-quotations');
+656: Route::delete('/quotations/{quotation}', [\App\Http\Controllers\QuotationController::class, 'destroy'])->name('quotations.destroy')->middleware('permission:delete-quotations');
+657: Route::post('/quotations/{quotation}/approve', [\App\Http\Controllers\QuotationController::class, 'approve'])->name('quotations.approve')->middleware('permission:approve-quotations');
+658: Route::post('/quotations/{quotation}/reject', [\App\Http\Controllers\QuotationController::class, 'reject'])->name('quotations.reject')->middleware('permission:reject-quotations');
+659: Route::post('/quotations/{quotation}/send', [\App\Http\Controllers\QuotationController::class, 'send'])->name('quotations.send')->middleware('permission:send-quotations');
+660: Route::post('/quotations/{quotation}/convert-to-sale', [\App\Http\Controllers\QuotationController::class, 'convertToSale'])->name('quotations.convert-to-sale')->middleware('permission:convert-quotations');
+661: Route::post('/quotations/{quotation}/share', [\App\Http\Controllers\QuotationController::class, 'share'])->name('quotations.share');
+662: Route::get('/quotations/file/export', [\App\Http\Controllers\QuotationController::class, 'fileExport'])->name('quotation.export')->middleware('permission:export-quotations');
+663: // Route::get('/quotations/export', [\App\Http\Controllers\QuotationController::class, 'export'])->name('quotations.export')->middleware('permission:export-quotations');
+667: Route::middleware(['auth', 'permission:view-reports'])->group(function () {
+668: Route::get('/reports/sales', [\App\Http\Controllers\ReportController::class, 'salesReport'])->name('reports.sales');
+669: Route::get('/reports/financial', [\App\Http\Controllers\ReportController::class, 'financialReport'])->name('reports.financial');
+670: Route::get('/reports/inventory', [\App\Http\Controllers\ReportController::class, 'inventoryReport'])->name('reports.inventory');
+671: Route::get('/reports/customer-analytics', [\App\Http\Controllers\ReportController::class, 'customerAnalytics'])->name('reports.customer-analytics');
+672: Route::get('/reports/tax', [\App\Http\Controllers\ReportController::class, 'taxReport'])->name('reports.tax');
+673: Route::get('/reports/purchase', [\App\Http\Controllers\ReportController::class, 'purchaseReport'])->name('reports.purchase');
+674: Route::get('/reports/expense', [\App\Http\Controllers\ReportController::class, 'expenseReport'])->name('reports.expense');
+675: Route::get('/reports/vendor', [\App\Http\Controllers\ReportController::class, 'vendorReport'])->name('reports.vendor');
+678: Route::get('/reports/sales/export', [\App\Http\Controllers\ReportController::class, 'exportSalesReport'])->name('reports.sales.export')->middleware('permission:export-reports');
+679: Route::get('/reports/financial/export', [\App\Http\Controllers\ReportController::class, 'exportFinancialReport'])->name('reports.financial.export')->middleware('permission:export-reports');
+680: Route::get('/reports/inventory/export', [\App\Http\Controllers\ReportController::class, 'exportInventoryReport'])->name('reports.inventory.export')->middleware('permission:export-reports');
+681: Route::get('/reports/customer-analytics/export', [\App\Http\Controllers\ReportController::class, 'exportCustomerAnalytics'])->name('reports.customer-analytics.export')->middleware('permission:export-reports');
+682: Route::get('/reports/tax/export', [\App\Http\Controllers\ReportController::class, 'exportTaxReport'])->name('reports.tax.export')->middleware('permission:export-reports');
+683: Route::get('/reports/purchase/export', [\App\Http\Controllers\ReportController::class, 'exportPurchaseReport'])->name('reports.purchase.export')->middleware('permission:export-reports');
+684: Route::get('/reports/expense/export', [\App\Http\Controllers\ReportController::class, 'exportExpenseReport'])->name('reports.expense.export')->middleware('permission:export-reports');
+685: Route::get('/reports/vendor/export', [\App\Http\Controllers\ReportController::class, 'exportVendorReport'])->name('reports.vendor.export')->middleware('permission:export-reports');
+689: // Route::middleware(['auth'])->group(function () {
+690: //     Route::get('/export/{type}', [\App\Http\Controllers\ExportImportController::class, 'export'])->name('export');
+691: //     Route::post('/import/{type}', [\App\Http\Controllers\ExportImportController::class, 'import'])->name('import');
+692: //     Route::get('/template/{type}', [\App\Http\Controllers\ExportImportController::class, 'getTemplate'])->name('template');
+695: //     Route::post('csv/import', [\App\Http\Controllers\ExportImportController::class, 'fileImport'])->name('csv.import');
+696: //     Route::get('import/csv/modal/', [\App\Http\Controllers\ExportImportController::class, 'fileImportModal'])->name('csv.import.modal');
+697: //     Route::post('/import/process', [\App\Http\Controllers\ExportImportController::class, 'processImport'])->name('import.process');
+698: //     Route::post('/customers/import/data', [\App\Http\Controllers\ExportImportController::class, 'importData'])->name('customers.import.data');
+699: //     Route::post('/products/import/data', [\App\Http\Controllers\ExportImportController::class, 'importData'])->name('products.import.data');
+700: //     Route::post('/vendors/import/data', [\App\Http\Controllers\ExportImportController::class, 'importData'])->name('vendors.import.data');
+703: //     Route::get('/sample-data/{action?}', [\App\Http\Controllers\ExportImportController::class, 'manageSampleData'])->name('sample-data.manage');
+704: //     Route::post('/sample-data/{action}', [\App\Http\Controllers\ExportImportController::class, 'manageSampleData'])->name('sample-data.action');
+708: Route::middleware(['auth', 'permission:view-notifications'])->group(function () {
+709: Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'index'])->name('notifications.index');
+710: Route::get('/notifications/create', [\App\Http\Controllers\NotificationController::class, 'create'])->name('notifications.create')->middleware('permission:create-notifications');
+711: Route::post('/notifications', [\App\Http\Controllers\NotificationController::class, 'store'])->name('notifications.store')->middleware('permission:create-notifications');
+712: Route::get('/notifications/{notification}', [\App\Http\Controllers\NotificationController::class, 'show'])->name('notifications.show')->middleware('permission:view-notifications');
+713: Route::get('/notifications/{notification}/edit', [\App\Http\Controllers\NotificationController::class, 'edit'])->name('notifications.edit')->middleware('permission:edit-notifications');
+714: Route::put('/notifications/{notification}', [\App\Http\Controllers\NotificationController::class, 'update'])->name('notifications.update')->middleware('permission:edit-notifications');
+715: Route::delete('/notifications/{notification}', [\App\Http\Controllers\NotificationController::class, 'destroy'])->name('notifications.destroy')->middleware('permission:delete-notifications');
+716: Route::put('/notifications/{notification}/toggle-status', [\App\Http\Controllers\NotificationController::class, 'toggleStatus'])->name('notifications.toggle-status')->middleware('permission:manage-notification-status');
+720: Route::middleware(['auth', 'permission:view-notification-templates'])->group(function () {
+721: Route::get('/notification-templates', [NotificationTemplateController::class, 'index'])->name('notification-templates.index');
+722: Route::get('/notification-templates/{notificationTemplate}', [NotificationTemplateController::class, 'show'])->name('notification-templates.show');
+723: Route::put('/notification-templates/{notificationTemplate}/settings', [NotificationTemplateController::class, 'updateSettings'])->name('notification-templates.update-settings')->middleware('permission:manage-notification-template-settings');
+724: Route::put('/notification-templates/{notificationTemplate}/content', [NotificationTemplateController::class, 'updateContent'])->name('notification-templates.update-content')->middleware('permission:edit-notification-templates');
+728: Route::middleware(['auth', 'permission:manage_branch_sales_target'])->group(function () {
+729: Route::get('/branch-sales-targets', [\App\Http\Controllers\BranchSalesTargetController::class, 'index'])->name('branch-sales-targets.index');
+730: Route::post('/branch-sales-targets', [\App\Http\Controllers\BranchSalesTargetController::class, 'store'])->name('branch-sales-targets.store')->middleware('permission:create_branch_sales_target');
+731: Route::put('/branch-sales-targets/{targetId}', [\App\Http\Controllers\BranchSalesTargetController::class, 'update'])->name('branch-sales-targets.update')->middleware('permission:edit_branch_sales_target');
+732: Route::delete('/branch-sales-targets/{targetId}', [\App\Http\Controllers\BranchSalesTargetController::class, 'destroy'])->name('branch-sales-targets.destroy')->middleware('permission:delete_branch_sales_target');
+736: Route::middleware('App\Http\Middleware\SuperAdminMiddleware')->group(function () {
+737: Route::get('impersonate/{userId}', [ImpersonateController::class, 'start'])->name('impersonate.start');
+742: Route::post('impersonate/leave', [ImpersonateController::class, 'leave'])->name('impersonate.leave');
+749: Route::middleware(['auth', 'verified', 'plan.access'])->group(function () {
+750: Route::get('settings/webhooks', [\App\Http\Controllers\WebhookController::class, 'index'])->name('settings.webhooks.index');
+751: Route::post('settings/webhooks', [\App\Http\Controllers\WebhookController::class, 'store'])->name('settings.webhooks.store');
+752: Route::put('settings/webhooks/{webhook}', [\App\Http\Controllers\WebhookController::class, 'update'])->name('settings.webhooks.update');
+753: Route::delete('settings/webhooks/{webhook}', [\App\Http\Controllers\WebhookController::class, 'destroy'])->name('settings.webhooks.destroy');
+756: Route::match(['GET', 'POST'], 'payments/easebuzz/success', [EasebuzzPaymentController::class, 'success'])->name('easebuzz.success');
+757: Route::post('payments/easebuzz/callback', [EasebuzzPaymentController::class, 'callback'])->name('easebuzz.callback');
+760: Route::post('cookie/consent', [\App\Http\Controllers\CookieConsentController::class, 'store'])->name('cookie.consent.store');
+761: Route::middleware(['auth', 'verified', 'plan.access'])->group(function () {
+762: Route::get('cookie/consent/download', [\App\Http\Controllers\CookieConsentController::class, 'download'])->name('cookie.consent.download');
