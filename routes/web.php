@@ -531,6 +531,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::middleware(['auth', 'permission:view-products'])->group(function () {
             Route::get('/products', [\App\Http\Controllers\ProductController::class, 'index'])->name('products.index');
             Route::get('/products/create', [\App\Http\Controllers\ProductController::class, 'create'])->name('products.create')->middleware('permission:create-products');
+            Route::get('/products/{product}/batches', [\App\Http\Controllers\InventoryBatchController::class, 'index'])
+                ->whereNumber('product')->name('products.batches.index');
+            Route::get('/inventory/transfer-drafts', [\App\Http\Controllers\InventoryTransferDraftController::class, 'index'])
+                ->name('inventory.transfer-drafts.index');
+            Route::post('/inventory/transfer-drafts', [\App\Http\Controllers\InventoryTransferDraftController::class, 'store'])
+                ->middleware('permission:edit-products')->name('inventory.transfer-drafts.store');
+            Route::post('/products/{product}/batches', [\App\Http\Controllers\InventoryBatchController::class, 'store'])
+                ->whereNumber('product')->middleware('permission:edit-products')->name('products.batches.store');
             Route::get('/products/{product}/edit', [\App\Http\Controllers\ProductController::class, 'edit'])->name('products.edit')->middleware('permission:edit-products');
             Route::post('/products', [\App\Http\Controllers\ProductController::class, 'store'])->name('products.store')->middleware('permission:create-products');
             Route::put('/products/{product}', [\App\Http\Controllers\ProductController::class, 'update'])->name('products.update')->middleware('permission:edit-products');
