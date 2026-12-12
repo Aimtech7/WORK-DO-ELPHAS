@@ -517,12 +517,14 @@ class DashboardController extends Controller
             $purchaseChartData = [];
             if ($purchasePeriod === 'today') {
                 for ($h = 0; $h < 24; $h++) {
+                    $hourStart = now()->startOfDay()->setHour($h);
+                    $hourEnd = $hourStart->copy()->addHour();
                     $amount = (\App\Models\Purchase::where('created_by', $createdBy)
-                        ->whereDate('created_at', now())
-                        ->whereRaw('HOUR(created_at) = ?', [$h])
+                        ->where('created_at', '>=', $hourStart)
+                        ->where('created_at', '<', $hourEnd)
                         ->sum('total_amount') ?? 0) - (\App\Models\PurchaseReturn::where('created_by', $createdBy)
-                        ->whereDate('created_at', now())
-                        ->whereRaw('HOUR(created_at) = ?', [$h])
+                        ->where('created_at', '>=', $hourStart)
+                        ->where('created_at', '<', $hourEnd)
                         ->sum('total_amount') ?? 0);
                     $purchaseChartData[] = ['label' => str_pad($h, 2, '0', STR_PAD_LEFT) . ':00', 'purchases' => max(0, $amount)];
                 }
@@ -621,12 +623,14 @@ class DashboardController extends Controller
             $salesChartData = [];
             if ($salesPeriod === 'today') {
                 for ($h = 0; $h < 24; $h++) {
+                    $hourStart = now()->startOfDay()->setHour($h);
+                    $hourEnd = $hourStart->copy()->addHour();
                     $amount = (\App\Models\Sale::where('created_by', $createdBy)
-                        ->whereDate('created_at', now())
-                        ->whereRaw('HOUR(created_at) = ?', [$h])
+                        ->where('created_at', '>=', $hourStart)
+                        ->where('created_at', '<', $hourEnd)
                         ->sum('total_amount') ?? 0) - (\App\Models\SaleReturn::where('created_by', $createdBy)
-                        ->whereDate('created_at', now())
-                        ->whereRaw('HOUR(created_at) = ?', [$h])
+                        ->where('created_at', '>=', $hourStart)
+                        ->where('created_at', '<', $hourEnd)
                         ->sum('total_amount') ?? 0);
                     $salesChartData[] = ['label' => str_pad($h, 2, '0', STR_PAD_LEFT) . ':00', 'sales' => max(0, $amount)];
                 }
@@ -814,18 +818,20 @@ class DashboardController extends Controller
                 $dayIdx  = (int)$date->format('N') - 1; // 0=Mon..6=Sun
                 $dayName = $dayNames[$dayIdx];
                 for ($h = 0; $h < 24; $h++) {
+                    $hourStart = $date->copy()->startOfDay()->setHour($h);
+                    $hourEnd = $hourStart->copy()->addHour();
                     $transactions = \App\Models\Sale::where('created_by', $createdBy)
-                        ->whereDate('created_at', $date)
-                        ->whereRaw('HOUR(created_at) = ?', [$h])
+                        ->where('created_at', '>=', $hourStart)
+                        ->where('created_at', '<', $hourEnd)
                         ->count();
-                    $itemsSold = \App\Models\SaleItem::whereHas('sale', function ($q) use ($createdBy, $date, $h) {
+                    $itemsSold = \App\Models\SaleItem::whereHas('sale', function ($q) use ($createdBy, $hourStart, $hourEnd) {
                         $q->where('created_by', $createdBy)
-                          ->whereDate('created_at', $date)
-                          ->whereRaw('HOUR(created_at) = ?', [$h]);
+                          ->where('created_at', '>=', $hourStart)
+                          ->where('created_at', '<', $hourEnd);
                     })->sum('quantity');
                     $totalAmount = \App\Models\Sale::where('created_by', $createdBy)
-                        ->whereDate('created_at', $date)
-                        ->whereRaw('HOUR(created_at) = ?', [$h])
+                        ->where('created_at', '>=', $hourStart)
+                        ->where('created_at', '<', $hourEnd)
                         ->sum('total_amount') ?? 0;
                     $salesHeatmap[] = [
                         'day'          => $dayName,
