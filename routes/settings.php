@@ -41,12 +41,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 Route::middleware(['auth', 'verified', 'plan.access'])->group(function () {
+    Route::get('security/sessions', [\App\Http\Controllers\SecuritySessionController::class, 'index'])
+        ->name('security.sessions.index');
+    Route::delete('security/sessions/others', [\App\Http\Controllers\SecuritySessionController::class, 'destroy'])
+        ->middleware(['password.confirm', 'throttle:5,1'])->name('security.sessions.destroy');
+
     // Payment Settings (admin only)
     Route::post('/payment-settings', [PaymentSettingController::class, 'store'])->name('payment.settings');
 
     // Profile settings page with profile and password sections
     Route::get('profile', function () {
-        return Inertia::render('settings/profile-settings');
+        return Inertia::render('settings/profile-settings', [
+            'securitySessionsEnabled' => app(\App\Services\SecuritySessions::class)->enabled()
+                && ! session()->has('impersonated_by'),
+        ]);
     })->name('profile');
 
     // Routes for form submissions

@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { type NavItem } from '@/types';
 import { useEffect, useRef, useState } from 'react';
 import { User, Lock, Camera } from 'lucide-react';
-import { useForm, usePage } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import { type SharedData } from '@/types';
 import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
@@ -29,7 +29,11 @@ const sidebarNavItems = (t:any) => [
   }
 ];
 
-export default function ProfileSettings({ mustVerifyEmail, status }: { mustVerifyEmail?: boolean; status?: string }) {
+export default function ProfileSettings({ mustVerifyEmail, status, securitySessionsEnabled }: {
+  mustVerifyEmail?: boolean;
+  status?: string;
+  securitySessionsEnabled?: boolean;
+}) {
   const { t } = useTranslation();
   const { auth, globalSettings } = usePage<SharedData>().props as any;
   const [activeSection, setActiveSection] = useState('profile');
@@ -160,6 +164,11 @@ export default function ProfileSettings({ mustVerifyEmail, status }: { mustVerif
       url="/profile"
       description={t("Manage your profile settings")}
     >
+      {securitySessionsEnabled && (
+        <Link href={route('security.sessions.index')} className="mb-4 inline-block text-sm underline">
+          {t('Security sessions')}
+        </Link>
+      )}
       <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
         {/* Sidebar Navigation: Horizontal scroll on mobile (< lg), sticky vertical list on desktop (>= lg) */}
         <div className="w-full lg:w-64 shrink-0">

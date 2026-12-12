@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->encryptCookies(except: ['appearance']);
 
         $middleware->web(append: [
+            \App\Http\Middleware\RejectRevokedSecuritySession::class,
             CheckInstallation::class,
             HandleAppearance::class,
             ShareGlobalSettings::class,

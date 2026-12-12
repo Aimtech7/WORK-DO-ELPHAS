@@ -66,7 +66,7 @@ class HandleInertiaRequests extends Middleware
             ];
         } else {
             // Get system settings
-            $settings = settings();
+            $settings = collect(settings())->all();
             // Get currency symbol
             $currencyCode = $settings['defaultCurrency'] ?? 'USD';
             $currency = Currency::where('code', $currencyCode)->first();
@@ -148,6 +148,7 @@ class HandleInertiaRequests extends Middleware
 
             // Get superadmin enableLogging setting for cookie consent
             $superAdminEnableLogging = false;
+            $registrationEnabled = false;
             try {
                 $superAdmin = User::where('type', 'superadmin')->first();
                 if ($superAdmin) {

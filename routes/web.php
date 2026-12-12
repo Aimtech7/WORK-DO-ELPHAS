@@ -290,6 +290,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         });
         Route::middleware('permission:manage-login-history')->group(function () {
             Route::get('login-history', [UserController::class, 'allUserLogs'])->middleware('permission:show-login-history')->name('users.all-logs');
+            Route::get('security/audit-events', [\App\Http\Controllers\SecurityAuditController::class, 'index'])
+                ->middleware('permission:show-login-history')->name('security.audit-events.index');
+            Route::get('security/audit', [\App\Http\Controllers\SecurityAuditController::class, 'dashboard'])
+                ->middleware('permission:show-login-history')->name('security.audit.dashboard');
             Route::delete('login-history/{loginHistory}', [UserController::class, 'destroyLoginHistory'])->middleware('permission:delete-login-history')->name('login-history.destroy');
         });
 
